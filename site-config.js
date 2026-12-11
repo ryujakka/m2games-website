@@ -37,19 +37,19 @@ window.SITE_CONFIG = {
   "team": [
     {
       "name": "RYU",
-      "role": "프로그래밍, 캐릭터 디자인",
-      "bio": "올림푸스 코리아 광학사업부, 신한은행 캐피탈 종로, 대한항공 F.I.Y ",
+      "role": "아트 및 블루프린트",
+      "bio": "프로필을 입력해 주세요.",
       "image": ""
     },
     {
       "name": "LEE",
-      "role": "VFX, ASSET 프로그래밍",
+      "role": "VFX 및 게임 밸런스",
       "bio": "프로필을 입력해 주세요.",
       "image": ""
     },
     {
       "name": "SONG",
-      "role": "시스템 개발, 프로그래밍",
+      "role": "프로그래밍",
       "bio": "프로필을 입력해 주세요.",
       "image": ""
     }
@@ -229,22 +229,13 @@ window.SITE_CONFIG = {
     {
       "title": "베타 테스트",
       "status": "진행 중",
-      "description": "2026년 12월 베타 버전 테스트 시작"
+      "description": "2026년 11월 베타 버전 테스트 시작"
     }
   ],
   "characters": [],
   "world": [],
   "press": [],
-  "pages": [
-    {
-      "title": "버그 신",
-      "id": "page-mwlukom3",
-      "description": "",
-      "menu": true,
-      "published": true,
-      "blocks": []
-    }
-  ],
+  "pages": [],
   "menu": [
     "home",
     "studio",
@@ -257,5 +248,17 @@ window.SITE_CONFIG = {
     "technology",
     "press",
     "contact"
+  ],
+  "additionalGames": [
+    {
+      "title": "콘보이23",
+      "description": "외부 프로젝트 전담 개발팀 제작 · PROJECT M2 STUDIO 퍼블리싱",
+      "image": "",
+      "href": "convoy23.html",
+      "status": "퍼블리싱 작품 / 2027년 2월 베타 예정",
+      "steam": "",
+      "screenshots": [],
+      "published": true
+    }
   ]
 };
