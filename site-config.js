@@ -260,5 +260,194 @@ window.SITE_CONFIG = {
       "screenshots": [],
       "published": true
     }
-  ]
+  ],
+  "convoyScreens": [
+    {
+      "image": "assets/convoy23/screenshot-01.webp",
+      "title": "콘보이23 실제 게임 화면 1",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/screenshot-02.webp",
+      "title": "콘보이23 실제 게임 화면 2",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/screenshot-03.webp",
+      "title": "콘보이23 실제 게임 화면 3",
+      "published": true
+    }
+  ],
+  "convoyTests": [
+    {
+      "image": "assets/convoy23/combat-test-01.webp",
+      "title": "전투 시스템 테스트 전용 화면 1",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/combat-test-02.webp",
+      "title": "전투 시스템 테스트 전용 화면 2",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/combat-test-03.webp",
+      "title": "전투 시스템 테스트 전용 화면 3",
+      "published": true
+    }
+  ],
+  "convoyCharacters": [
+    {
+      "image": "assets/convoy23/character-01.webp",
+      "title": "캐릭터 콘셉트 아트 01",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-02.webp",
+      "title": "캐릭터 콘셉트 아트 02",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-03.webp",
+      "title": "캐릭터 콘셉트 아트 03",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-04.webp",
+      "title": "캐릭터 콘셉트 아트 04",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-05.webp",
+      "title": "캐릭터 콘셉트 아트 05",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-06.webp",
+      "title": "캐릭터 콘셉트 아트 06",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-07.webp",
+      "title": "캐릭터 콘셉트 아트 07",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-08.webp",
+      "title": "캐릭터 콘셉트 아트 08",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/character-09.webp",
+      "title": "캐릭터 콘셉트 아트 09",
+      "published": true
+    }
+  ],
+  "convoyEnvironment": [
+    {
+      "image": "assets/convoy23/environment-01.webp",
+      "title": "기계 및 환경 콘셉트 아트 01",
+      "published": true
+    },
+    {
+      "image": "assets/convoy23/environment-02.webp",
+      "title": "기계 및 환경 콘셉트 아트 02",
+      "published": true
+    }
+  ],
+  "convoyCover": "assets/convoy23/cover.webp",
+  "convoyVideo": "assets/convoy23/mainmenu.webm",
+  "convoyYoutube": "https://youtu.be/uBhlBf0yiKg",
+  "convoySteam": "",
+  "convoyDescription": "외부 프로젝트 전담 개발팀의 작품으로, PROJECT M2 STUDIO가 퍼블리싱을 담당합니다.",
+  "convoyRelease": "2027년 2월 베타 서비스 예정",
+  "convoyTeam": "팀장 전은해를 중심으로 구성된 8인의 프로젝트 전담 개발팀입니다.",
+  "toonImages": [
+    {
+      "image": "assets/software/toon-menu.webp",
+      "title": "언리얼 콘텐츠 브라우저 TOON ONE-CLICK 실제 메뉴",
+      "published": true
+    }
+  ],
+  "toonMarket": "",
+  "toonText0": "TOON ONE-CLICK",
+  "toonText1": "하나의 메시, 서로 다른 스타일.",
+  "toonText2": "콘텐츠 브라우저에서 스태틱 메시를 우클릭하여 카툰 셰이딩을 적용합니다. 원본 에셋 전체를 변환하거나 레벨에 배치된 개별 액터만 변환할 수 있습니다.",
+  "toonText3": "Apply Toon — 외곽선을 포함한 카툰 셰이딩",
+  "toonText4": "Apply Toon (No Outline) — 외곽선 없이 적용",
+  "toonText5": "Rebuild Outline — 외곽선 재생성",
+  "toonText6": "Revert Toon — 셰이딩 되돌리기",
+  "toonText7": "차세대 엔진 대응",
+  "toonText8": "C++ 기반으로 개발되었으며, Unreal Engine 6 및 Verse 기반 환경으로의 이식을 고려하여 설계했습니다. UE6 및 Verse 빌드 호환성은 향후 검증 대상입니다.",
+  "toonText9": "에셋 단위 적용",
+  "toonText10": "스태틱 메시 자체에 셰이딩을 적용하여 해당 에셋을 사용하는 모든 액터에 반영합니다.",
+  "toonText11": "액터 단위 적용",
+  "toonText12": "동일한 원본 메시를 사용하는 액터 중 선택한 액터에만 셰이딩을 적용합니다. 원본 에셋은 변경하지 않습니다.",
+  "blenderImages": [
+    {
+      "image": "assets/software/asset-folder-preview.webp",
+      "title": "Windows 파일 탐색기에서 3D 에셋 외형이 표시된 두 폴더",
+      "published": true
+    },
+    {
+      "image": "assets/software/blender-toon.webp",
+      "title": "Blender Toon One-Click 실제 작업 화면",
+      "published": true
+    }
+  ],
+  "blenderMarket": "",
+  "blenderText0": "Blender 카툰 셰이딩 및 에셋 관리",
+  "blenderText1": "셰이딩부터 저장, 엔진 전송까지.",
+  "blenderText2": "원클릭 카툰 셰이딩과 Unreal Engine 전송 기능을 제공하는 자매 제품입니다. 전송 전 작업 파일을 사용자 지정 경로에 자동 저장합니다.",
+  "blenderText3": "Blender 5.0 이상 지원 (개발사 확인)",
+  "blenderText4": "원본 텍스처와 생성된 셰이딩 텍스처 함께 전송",
+  "blenderText5": "월드 좌표 기준 유지",
+  "blenderText6": "한 번에 하나의 메시 처리",
+  "blenderText7": "중복 이름에 0~999 숫자 부여, 덮어쓰기 방지",
+  "blenderText8": "연동 기술",
+  "blenderText9": "Python과 C++ 기반으로 개발되었으며 자체 C++ 엔진 추적 기능을 내장합니다. Unreal Engine 6.0 연동을 고려한 설계로, 향후 UVX 기반 실행 환경 업데이트만으로 대응하는 구조를 개발 중입니다. UE6 연동은 아직 검증되지 않았습니다.",
+  "blenderText10": "에셋별 자동 저장",
+  "blenderText11": "○ 메시 파일",
+  "blenderText12": "○ Blender 원본 파일 (.blend)",
+  "blenderText13": "○ 미리보기 스크린샷",
+  "blenderText14": "스크린샷으로 에셋을 식별하여 원본 파일을 직접 열지 않고도 작업 결과를 확인할 수 있습니다.",
+  "blenderText15": "Windows 파일 탐색기에서 폴더 미리보기로 에셋의 외형을 쉽게 식별할 수 있습니다.",
+  "chaosImages": [
+    {
+      "image": "assets/software/chaos-menu.webp",
+      "title": "Chaos Tools 실제 에디터 상단 메뉴",
+      "published": true
+    },
+    {
+      "image": "assets/software/chaos-sequence.webp",
+      "title": "카오스 캐시 시퀀서 작업 화면",
+      "published": true
+    }
+  ],
+  "chaosMarket": "",
+  "chaosText0": "Chaos Tools",
+  "chaosText1": "Chaos 캐시 및 파편 관리",
+  "chaosText2": "Unreal Engine 5.6의 Chaos Cache Manager 재생 문제에 대응하기 위해 개발된 우회 플러그인입니다. 기록된 캐시를 추적하여 최소한의 클릭으로 시퀀서에서 재생할 수 있도록 지원합니다.",
+  "chaosText3": "세 버전에서 우회 재생을 확인했습니다. 엔진 자체의 버그를 근본적으로 수정하는 패치는 아니며 모든 오류의 해결을 보장하지 않습니다.",
+  "chaosText4": "시퀀스 캐시 연결 (게임용)",
+  "chaosText5": "시퀀스 캐시 되돌리기 (미리보기용)",
+  "chaosText6": "파편 무작위 배치 (Debris Field)",
+  "chaosText7": "캐시 점검 (Cache Doctor): 선택한 Chaos Cache Manager/Player 점검 및 흔한 문제 자동 수정",
+  "kkongjiScreens": [
+    {
+      "image": "assets/uploads/mwi39a3z-u18d2z--2026-11-14-181537.png",
+      "title": "",
+      "published": true
+    },
+    {
+      "image": "assets/uploads/mwi3j0no-pg8hmh-2.jpg",
+      "title": "",
+      "published": true
+    },
+    {
+      "image": "assets/screen-3.svg",
+      "title": "",
+      "published": true
+    }
+  ],
+  "kkongjiConcepts": []
 };
