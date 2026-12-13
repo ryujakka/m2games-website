@@ -254,7 +254,7 @@ window.SITE_CONFIG = {
       "title": "콘보이23",
       "description": "외부 프로젝트 전담 개발팀 제작 · PROJECT M2 STUDIO 퍼블리싱",
       "image": "assets/convoy23/cover.webp",
-      "href": "convoy23.html",
+      "href": "convoy23",
       "status": "퍼블리싱 작품 / 2027년 2월 베타 예정",
       "steam": "",
       "screenshots": [],
