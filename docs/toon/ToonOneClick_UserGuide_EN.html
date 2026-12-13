@@ -108,7 +108,7 @@
   <div class="card"><h3>Static Mesh asset <span class="badge">Recommended</span></h3>
   <p>Right-click the mesh in the <strong>Content Browser</strong> &gt; Toon One-Click &gt; Apply Toon. The toon materials and the outline go into the mesh itself, so every placed copy, Blueprint and runtime spawn turns toon, <strong>Nanite included</strong>, with <strong>no extra actors</strong> in your level.</p></div>
   <div class="card"><h3>Placed actor (per instance)</h3>
-  <p>Right-click actors in the <strong>viewport or Outliner</strong>. Only those actors change. Unreal does not draw Overlay Materials on Nanite meshes, so <strong>for a Nanite actor Toon One-Click automatically generates a black outline mesh and attaches it as a child actor</strong> named <code>&lt;Actor&gt;_ToonOutline</code>. This is the outline itself: it moves with its parent and Revert Toon removes it. Do not move or delete it on its own.</p></div>
+  <p>Right-click actors in the <strong>viewport or Outliner</strong>. Only those actors change, so the shared mesh asset must stay untouched: building the outline into it would change every actor that uses it. Non-Nanite actors therefore get the outline through an Overlay Material, but Unreal does not draw Overlay Materials on Nanite meshes, so <strong>for a Nanite actor Toon One-Click automatically generates a black outline mesh and attaches it as a child actor</strong> named <code>&lt;Actor&gt;_ToonOutline</code>. This is the outline itself: it moves with its parent and Revert Toon removes it. Do not move or delete it on its own.</p></div>
 </div>
 </section>
 
@@ -197,11 +197,11 @@
 
 <section id="outline">
 <h2><span class="num">06</span>Outlines</h2>
-<p>All outlines are inverted hulls: a slightly larger copy of the mesh, facing inward, so only its edge shows around the silhouette. One setting, <strong>Width</strong> in <code>MI_ToonOneClick_Outline</code> (default 2.5), controls every outline.</p>
+<p>All outlines are inverted hulls: a slightly larger copy of the mesh, facing inward, so only its edge shows around the silhouette. One setting, <strong>Width</strong> in <code>MI_ToonOneClick_Outline</code> (default 5), controls every outline.</p>
 <ul>
   <li><strong>Static Mesh assets (recommended):</strong> the outline is built into the mesh in a <code>ToonOutline</code> slot with <code>MI_ToonOneClick_ShellOutline</code> (<strong>OutlineColor</strong>). Its thickness scales with the mesh size (Width thousandths of the mesh diagonal), so a 1 m prop and a 100 m vehicle look alike. After changing Width, select the meshes and choose <strong>Rebuild Outline</strong>.</li>
   <li><strong>Placed actors, non-Nanite:</strong> the outline is the component's <strong>Overlay Material</strong>, <code>MI_ToonOneClick_Outline</code> (<strong>OutlineColor</strong>, <strong>Width</strong>, <strong>DistanceScale</strong>). With DistanceScale 1 (default) the line keeps about the same thickness on screen at any distance; Width is roughly its thickness in pixels. DistanceScale 0 makes Width a fixed thickness in cm.</li>
-  <li><strong>Placed actors, Nanite:</strong> Unreal does not draw Overlay Materials on Nanite meshes, so Toon One-Click generates a black outline-only mesh (<code>Outlines/SM_&lt;Mesh&gt;_ToonOutline</code>, shared by every actor using that mesh) and attaches it as the child actor <code>&lt;Actor&gt;_ToonOutline</code>. Its thickness scales with the mesh size like built outlines. After changing Width, choose <strong>Rebuild Outline</strong> on the actor.</li>
+  <li><strong>Placed actors, Nanite:</strong> a per-actor change cannot build the outline into the shared mesh asset, and Unreal does not draw Overlay Materials on Nanite meshes, so Toon One-Click generates a black outline-only mesh (<code>Outlines/SM_&lt;Mesh&gt;_ToonOutline</code>, shared by every actor using that mesh) and attaches it as the child actor <code>&lt;Actor&gt;_ToonOutline</code>. Its thickness scales with the mesh size like built outlines. After changing Width, choose <strong>Rebuild Outline</strong> on the actor.</li>
   <li><strong>Hard edges:</strong> built outlines and Nanite outline meshes average normals, so they stay closed on hard-edged meshes such as crates and buildings.</li>
 </ul>
 </section>

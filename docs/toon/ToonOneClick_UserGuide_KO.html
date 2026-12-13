@@ -109,7 +109,7 @@
   <div class="card"><h3>스태틱메시 에셋에 적용 <span class="badge">권장</span></h3>
   <p><strong>콘텐츠 브라우저</strong>에서 메시를 우클릭 &gt; Toon One-Click &gt; Apply Toon. 툰 머티리얼과 외곽선이 메시 자체에 들어가서, 레벨에 배치된 모든 사본과 블루프린트, 런타임 스폰까지 <strong>Nanite 메시도 포함해</strong> 툰으로 바뀝니다. 레벨에 <strong>추가 액터가 생기지 않습니다</strong>.</p></div>
   <div class="card"><h3>레벨에 배치한 액터에 개별 적용</h3>
-  <p><strong>뷰포트나 아웃라이너</strong>에서 액터를 우클릭합니다. 선택한 액터만 바뀝니다. 언리얼은 Nanite 메시에 Overlay Material을 그리지 않기 때문에, <strong>Nanite 액터에는 검은색 외곽선 메시를 자동으로 만들어 자식 액터로 붙입니다</strong>(이름: <code>&lt;액터 이름&gt;_ToonOutline</code>). 이것이 외곽선 자체이며, 부모 액터를 따라 움직이고 Revert Toon을 하면 함께 지워집니다. 따로 옮기거나 지우지 마세요.</p></div>
+  <p><strong>뷰포트나 아웃라이너</strong>에서 액터를 우클릭합니다. 선택한 액터만 바뀌므로, 여러 액터가 함께 쓰는 메시 에셋은 건드리면 안 됩니다. 메시에 외곽선을 구우면 같은 메시를 쓰는 모든 액터가 바뀌기 때문입니다. 그래서 Nanite가 아닌 액터는 Overlay Material로 외곽선을 붙이는데, 언리얼은 Nanite 메시에 Overlay Material을 그리지 않기 때문에 <strong>Nanite 액터에는 검은색 외곽선 메시를 자동으로 만들어 자식 액터로 붙입니다</strong>(이름: <code>&lt;액터 이름&gt;_ToonOutline</code>). 이것이 외곽선 자체이며, 부모 액터를 따라 움직이고 Revert Toon을 하면 함께 지워집니다. 따로 옮기거나 지우지 마세요.</p></div>
 </div>
 </section>
 
@@ -198,11 +198,11 @@
 
 <section id="outline">
 <h2><span class="num">06</span>외곽선</h2>
-<p>모든 외곽선은 인버티드 헐(inverted hull)입니다. 메시보다 조금 크고 안쪽을 향하는 사본을 만들어, 실루엣 둘레에만 가장자리가 보이게 합니다. <code>MI_ToonOneClick_Outline</code>의 <strong>Width</strong>(기본값 2.5) 하나로 모든 외곽선 두께를 조절합니다.</p>
+<p>모든 외곽선은 인버티드 헐(inverted hull)입니다. 메시보다 조금 크고 안쪽을 향하는 사본을 만들어, 실루엣 둘레에만 가장자리가 보이게 합니다. <code>MI_ToonOneClick_Outline</code>의 <strong>Width</strong>(기본값 5) 하나로 모든 외곽선 두께를 조절합니다.</p>
 <ul>
   <li><strong>스태틱메시 에셋(권장):</strong> 외곽선이 <code>ToonOutline</code> 슬롯에 <code>MI_ToonOneClick_ShellOutline</code>(<strong>OutlineColor</strong>)과 함께 메시에 구워집니다. 두께는 메시 크기에 비례해서(메시 대각선 길이의 Width/1000), 1m짜리 소품과 100m짜리 차량이 비슷한 느낌으로 보입니다. Width를 바꾼 뒤에는 메시를 선택하고 <strong>Rebuild Outline</strong>을 선택합니다.</li>
   <li><strong>배치된 액터(Nanite 아님):</strong> 외곽선은 컴포넌트의 <strong>Overlay Material</strong>인 <code>MI_ToonOneClick_Outline</code>입니다(<strong>OutlineColor</strong>, <strong>Width</strong>, <strong>DistanceScale</strong>). DistanceScale이 1(기본값)이면 거리와 상관없이 화면에서 비슷한 굵기로 보이고, Width는 대략 화면상 픽셀 두께입니다. DistanceScale이 0이면 Width가 cm 단위 고정 두께가 됩니다.</li>
-  <li><strong>배치된 액터(Nanite):</strong> 언리얼은 Nanite 메시에 Overlay Material을 그리지 않기 때문에, 검은색 외곽선 전용 메시(<code>Outlines/SM_&lt;메시&gt;_ToonOutline</code>, 같은 메시를 쓰는 액터끼리 공유)를 만들어 자식 액터 <code>&lt;액터 이름&gt;_ToonOutline</code>으로 붙입니다. 두께는 구운 외곽선처럼 메시 크기에 비례합니다. Width를 바꾼 뒤에는 액터에서 <strong>Rebuild Outline</strong>을 선택합니다.</li>
+  <li><strong>배치된 액터(Nanite):</strong> 개별 적용은 공유 중인 메시 에셋에 외곽선을 구울 수 없고, 언리얼은 Nanite 메시에 Overlay Material을 그리지 않기 때문에, 검은색 외곽선 전용 메시(<code>Outlines/SM_&lt;메시&gt;_ToonOutline</code>, 같은 메시를 쓰는 액터끼리 공유)를 만들어 자식 액터 <code>&lt;액터 이름&gt;_ToonOutline</code>으로 붙입니다. 두께는 구운 외곽선처럼 메시 크기에 비례합니다. Width를 바꾼 뒤에는 액터에서 <strong>Rebuild Outline</strong>을 선택합니다.</li>
   <li><strong>하드 엣지:</strong> 구운 외곽선과 Nanite 외곽선 메시는 법선을 평균하기 때문에, 상자나 건물처럼 하드 엣지가 있는 메시에서도 끊기지 않습니다.</li>
 </ul>
 </section>
