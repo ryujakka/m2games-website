@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code typing replay</title>
+<meta name="claude:search" content="A dark-theme code editor screen that types out a C++ file one character at a time, line by line, for screen recording. It shows a menu bar, file tab, line numbers, syntax colors, a blinking caret and a status bar, with hideable controls for speed, pause and restart. Similar to a fake live-coding or hacker typer screen.">
+<style>
+:root{color-scheme:dark;--bg:#1e1e1e;--chrome:#2d2d30;--bar:#007acc;--ink:#d4d4d4;--gut:#858585}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="rec">
+<style>
+.top{background:var(--chrome);display:flex;align-items:center;gap:2px;padding:0 8px;height:32px;flex:none;color:#ccc}
+.top span{padding:4px 8px;border-radius:3px}
+.top .ttl{margin-left:auto;color:#999}
+.tool{background:#2d2d30;border-top:1px solid #3f3f46;height:30px;flex:none;display:flex;align-items:center;gap:14px;padding:0 12px;color:#aaa;font-size:12px}
+.tool b{color:#89d185;font-weight:600}
+.tabs{background:#252526;height:30px;flex:none;display:flex}
+.tab{background:var(--bg);border-top:2px solid var(--bar);padding:5px 14px;color:#fff;display:flex;gap:10px;align-items:center}
+.tab i{font-style:normal;color:#999}
+.nav{background:#252526;border-bottom:1px solid #3f3f46;height:24px;flex:none;display:flex;gap:30px;padding:3px 12px;color:#bbb;font-size:12px}
+</style>
+<div class="top"><span>File</span><span>Edit</span><span>View</span><span>Git</span><span>Project</span><span>Build</span><span>Debug</span><span>Test</span><span>Analyze</span><span>Tools</span><span>Extensions</span><span>Window</span><span>Help</span><span class="ttl">TaskScheduler</span></div>
+<div class="tool"><span>Debug</span><span>x64</span><b>▶ Local Windows Debugger</b></div>
+<div class="tabs"><div class="tab">TaskScheduler.cpp <i id="dirty">×</i></div></div>
+<div class="nav"><span>TaskScheduler</span><span>(Global Scope)</span><span id="scope">main()</span></div>
+<style>
+.ed{flex:1;overflow:hidden;position:relative;font:15px/21px Consolas,"Cascadia Mono","Courier New",monospace}
+#lines{position:absolute;left:0;right:0;top:0;padding:4px 0 40vh;will-change:transform}
+.ln{display:flex;height:21px;white-space:pre}
+.ln b{width:60px;flex:none;text-align:right;padding-right:22px;color:var(--gut);font-weight:400}
+.ln.cur{background:#ffffff08;outline:1px solid #282828}
+.ln.cur b{color:#c6c6c6}
+.k{color:#569cd6}.c{color:#d8a0df}.t{color:#4ec9b0}.f{color:#dcdcaa}.s{color:#d69d85}.n{color:#b5cea8}.p{color:#9b9b9b}.h{color:#e8c9bb}.m{color:#dadada}.v{color:#9cdcfe}.ns{color:#c8c8c8}
+.caret{display:inline-block;width:2px;height:19px;background:#aeafad;vertical-align:-4px;margin-right:-2px;animation:bl 1.06s steps(1) infinite}
+.typing .caret{animation:none}
+@keyframes bl{50%{opacity:0}}
+.stat{background:var(--bar);color:#fff;height:24px;flex:none;display:flex;gap:22px;align-items:center;padding:0 12px;font-size:12px}
+.stat .r{margin-left:auto;display:flex;gap:22px}
+</style>
+<div class="ed" id="ed"><div id="lines"></div></div>
+<div class="stat"><span id="st">Ready</span><span class="r"><span id="pos">Ln 1, Ch 1</span><span>SPC</span><span>CRLF</span></span></div>
+<style>
+#ctl{position:fixed;right:16px;bottom:36px;background:#252526ee;border:1px solid #454545;border-radius:8px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#ddd;font-size:13px;max-width:calc(100vw - 32px);box-shadow:0 8px 24px #0008}
+#ctl button{background:#0e639c;color:#fff;border:0;border-radius:4px;min-height:36px;padding:0 14px;font:inherit;cursor:pointer}
+#ctl button.g{background:#3a3d41}
+#ctl button:focus-visible,#ctl input:focus-visible{outline:2px solid #4fc1ff}
+#ctl label{display:flex;gap:6px;align-items:center}
+#ctl small{width:100%;color:#999}
+body.rec #ctl{display:none}
+</style>
+<div id="ctl">
+<button id="play">▶ 시작</button><button class="g" id="reset">처음부터</button>
+<label>속도 <input id="spd" type="range" min="1" max="20" value="18"></label>
+<button class="g" id="full">전체화면</button><button class="g" id="hide">컨트롤 숨기기</button>
+<small>녹화 중: Space 시작/일시정지 · H 컨트롤 표시/숨김 · R 처음부터 · F 전체화면</small>
+</div>
+<script>
+{
+const SRC="#include <iostream>\n#include <vector>\n#include <queue>\n#include <thread>\n#include <mutex>\n#include <condition_variable>\n#include <functional>\n#include <future>\n#include <atomic>\n#include <chrono>\n#include <unordered_map>\n#include <list>\n#include <string>\n#include <memory>\n#include <random>\n#include <algorithm>\n#include <numeric>\n\nnamespace engine\n{\n    class ThreadPool\n    {\n    public:\n        explicit ThreadPool(size_t workerCount)\n            : m_stop(false)\n        {\n            for (size_t i = 0; i < workerCount; ++i)\n            {\n                m_workers.emplace_back([this]\n                {\n                    while (true)\n                    {\n                        std::function<void()> task;\n                        {\n                            std::unique_lock<std::mutex> lock(m_mutex);\n                            m_condition.wait(lock, [this] { return m_stop || !m_tasks.empty(); });\n                            if (m_stop && m_tasks.empty())\n                            {\n                                return;\n                            }\n                            task = std::move(m_tasks.front());\n                            m_tasks.pop();\n                        }\n                        task();\n                        ++m_completed;\n                    }\n                });\n            }\n        }\n\n        ~ThreadPool()\n        {\n            {\n                std::lock_guard<std::mutex> lock(m_mutex);\n                m_stop = true;\n            }\n            m_condition.notify_all();\n            for (auto& worker : m_workers)\n            {\n                if (worker.joinable())\n                {\n                    worker.join();\n                }\n            }\n        }\n\n        template <typename F, typename... Args>\n        auto Enqueue(F&& func, Args&&... args) -> std::future<std::invoke_result_t<F, Args...>>\n        {\n            using ReturnType = std::invoke_result_t<F, Args...>;\n            auto task = std::make_shared<std::packaged_task<ReturnType()>>(\n                std::bind(std::forward<F>(func), std::forward<Args>(args)...));\n            std::future<ReturnType> result = task->get_future();\n            {\n                std::lock_guard<std::mutex> lock(m_mutex);\n                if (m_stop)\n                {\n                    throw std::runtime_error(\"Enqueue on stopped ThreadPool\");\n                }\n                m_tasks.emplace([task] { (*task)(); });\n            }\n            m_condition.notify_one();\n            return result;\n        }\n\n        size_t CompletedCount() const\n        {\n            return m_completed.load();\n        }\n\n    private:\n        std::vector<std::thread> m_workers;\n        std::queue<std::function<void()>> m_tasks;\n        std::mutex m_mutex;\n        std::condition_variable m_condition;\n        std::atomic<size_t> m_completed{ 0 };\n        bool m_stop;\n    };\n\n    template <typename Key, typename Value>\n    class LRUCache\n    {\n    public:\n        explicit LRUCache(size_t capacity)\n            : m_capacity(capacity)\n        {\n        }\n\n        bool Get(const Key& key, Value& outValue)\n        {\n            std::lock_guard<std::mutex> lock(m_mutex);\n            auto it = m_lookup.find(key);\n            if (it == m_lookup.end())\n            {\n                ++m_misses;\n                return false;\n            }\n            m_items.splice(m_items.begin(), m_items, it->second);\n            outValue = it->second->second;\n            ++m_hits;\n            return true;\n        }\n\n        void Put(const Key& key, const Value& value)\n        {\n            std::lock_guard<std::mutex> lock(m_mutex);\n            auto it = m_lookup.find(key);\n            if (it != m_lookup.end())\n            {\n                it->second->second = value;\n                m_items.splice(m_items.begin(), m_items, it->second);\n                return;\n            }\n            if (m_items.size() >= m_capacity)\n            {\n                auto& last = m_items.back();\n                m_lookup.erase(last.first);\n                m_items.pop_back();\n            }\n            m_items.emplace_front(key, value);\n            m_lookup[key] = m_items.begin();\n        }\n\n        double HitRate() const\n        {\n            size_t total = m_hits + m_misses;\n            return total == 0 ? 0.0 : static_cast<double>(m_hits) / total;\n        }\n\n    private:\n        size_t m_capacity;\n        std::list<std::pair<Key, Value>> m_items;\n        std::unordered_map<Key, typename std::list<std::pair<Key, Value>>::iterator> m_lookup;\n        std::mutex m_mutex;\n        size_t m_hits = 0;\n        size_t m_misses = 0;\n    };\n\n    class Stopwatch\n    {\n    public:\n        Stopwatch()\n            : m_start(std::chrono::high_resolution_clock::now())\n        {\n        }\n\n        double ElapsedMs() const\n        {\n            auto now = std::chrono::high_resolution_clock::now();\n            return std::chrono::duration<double, std::milli>(now - m_start).count();\n        }\n\n    private:\n        std::chrono::high_resolution_clock::time_point m_start;\n    };\n}\n\nstatic uint64_t Fibonacci(uint32_t n, engine::LRUCache<uint32_t, uint64_t>& cache)\n{\n    if (n < 2)\n    {\n        return n;\n    }\n    uint64_t cached = 0;\n    if (cache.Get(n, cached))\n    {\n        return cached;\n    }\n    uint64_t result = Fibonacci(n - 1, cache) + Fibonacci(n - 2, cache);\n    cache.Put(n, result);\n    return result;\n}\n\nint main()\n{\n    const size_t workerCount = std::max<size_t>(2, std::thread::hardware_concurrency());\n    engine::ThreadPool pool(workerCount);\n    engine::LRUCache<uint32_t, uint64_t> cache(128);\n    engine::Stopwatch timer;\n\n    std::vector<std::future<uint64_t>> results;\n    std::mt19937 rng(42);\n    std::uniform_int_distribution<uint32_t> dist(20, 90);\n\n    for (int i = 0; i < 64; ++i)\n    {\n        uint32_t n = dist(rng);\n        results.push_back(pool.Enqueue([n, &cache] { return Fibonacci(n, cache); }));\n    }\n\n    uint64_t checksum = 0;\n    for (auto& future : results)\n    {\n        checksum ^= future.get();\n    }\n\n    std::cout << \"Workers   : \" << workerCount << '\\n';\n    std::cout << \"Completed : \" << pool.CompletedCount() << '\\n';\n    std::cout << \"Checksum  : \" << checksum << '\\n';\n    std::cout << \"Hit rate  : \" << cache.HitRate() * 100.0 << \"%\\n\";\n    std::cout << \"Elapsed   : \" << timer.ElapsedMs() << \" ms\\n\";\n    return 0;\n}";
+const LINES=SRC.split('\n');
+const KW=new Set('namespace class public private protected explicit template typename using auto const static return true false this throw new delete operator virtual override inline constexpr noexcept sizeof struct enum'.split(' '));
+const CK=new Set('if else for while do switch case break continue return try catch'.split(' '));
+const TY=new Set('void bool int char double float size_t uint32_t uint64_t int64_t long short unsigned signed'.split(' '));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(s){
+ if(/^\s*#/.test(s)){const m=s.match(/^(\s*#\w*)(.*)$/);if(!m)return'<span class="p">'+esc(s)+'</span>';return'<span class="p">'+esc(m[1])+'</span><span class="h">'+esc(m[2])+'</span>'}
+ const re=/("(?:[^"\\]|\\.)*"?)|('(?:[^'\\]|\\.)*'?)|(\b\d[\w.]*\b)|([A-Za-z_]\w*)|(\s+)|(.)/g;let o='',m;
+ while(m=re.exec(s)){
+  if(m[1]||m[2]){o+='<span class="s">'+esc(m[0])+'</span>';continue}
+  if(m[3]){o+='<span class="n">'+m[0]+'</span>';continue}
+  if(m[4]){const w=m[4],rest=s.slice(re.lastIndex);let c='';
+   if(CK.has(w))c='c';else if(KW.has(w)||TY.has(w))c='k';
+   else if(/^\s*::/.test(rest)&&/^[a-z]/.test(w))c='ns';
+   else if(/^\s*\(/.test(rest))c='f';
+   else if(/^[A-Z]/.test(w)||/^(vector|queue|thread|mutex|condition_variable|function|future|atomic|unordered_map|list|string|pair|unique_lock|lock_guard|packaged_task|shared_ptr|mt19937|uniform_int_distribution|invoke_result_t|runtime_error|time_point|high_resolution_clock|milli|ostream)$/.test(w))c='t';
+   else if(/^m_/.test(w))c='m';else c='v';
+   o+='<span class="'+c+'">'+w+'</span>';continue}
+  o+=esc(m[0]);
+ }return o}
+const box=document.getElementById('lines'),ed=document.getElementById('ed'),pos=document.getElementById('pos'),st=document.getElementById('st'),dirty=document.getElementById('dirty'),scope=document.getElementById('scope');
+let li=0,ci=0,run=false,tmr=null,cur=null,off=0;
+function newLine(){const d=document.createElement('div');d.className='ln cur';d.innerHTML='<b>'+(li+1)+'</b><span></span>';if(cur)cur.classList.remove('cur');box.appendChild(d);cur=d;follow()}
+function paint(){const t=LINES[li].slice(0,ci);cur.lastChild.innerHTML=hl(t)+'<span class="caret"></span>';pos.textContent='Ln '+(li+1)+', Ch '+(ci+1)}
+function follow(){const y=box.children.length*21,h=ed.clientHeight;const want=Math.max(0,y-h*0.62);off=want;box.style.transform='translateY('+(-off)+'px)'}
+function sc(){for(let i=li;i>=0;i--){const m=LINES[i].match(/^(?:static\s+)?[\w:<>,\s]+?\b(\w+)\s*\(/);if(m&&!/^\s/.test(LINES[i])&&!/^#/.test(LINES[i])){scope.textContent=m[1]+'()';return}const c=LINES[i].match(/^\s*(?:class|namespace)\s+(\w+)/);if(c){scope.textContent=c[1];return}}}
+function spd(){return +document.getElementById('spd').value}
+function step(){
+ if(!run)return;
+ if(li>=LINES.length){reset();start();return}
+ const L=LINES[li];
+ if(ci===0){const ind=L.match(/^\s*/)[0].length;ci=ind;if(L.trim()===''){ci=L.length}}
+ if(ci<L.length){ci++;paint();const ch=L[ci-1];let d=(55+Math.random()*90)/(spd()/4);if(ch===' ')d*=1.3;if(/[;{}(),]/.test(ch))d*=1.6;tmr=setTimeout(step,d);return}
+ paint();li++;ci=0;
+ const pause=(L.trim()===''?250:180+Math.random()*350)/(spd()/4);
+ tmr=setTimeout(()=>{if(li<LINES.length){cur.lastChild.innerHTML=hl(LINES[li-1]);newLine();paint();sc()}step()},pause);
+}
+function start(){if(run)return;if(li>=LINES.length)reset();else if(ci===0 && li>0 && box.children.length===li){cur.lastChild.innerHTML=hl(LINES[li-1]);newLine();paint();sc()}run=true;document.body.classList.add('typing');st.textContent='Typing preview';dirty.textContent='●';document.getElementById('play').textContent='❚❚ 일시정지';step()}
+function stop(){run=false;clearTimeout(tmr);document.body.classList.remove('typing');document.getElementById('play').textContent='▶ 시작'}
+function reset(){stop();box.innerHTML='';cur=null;li=0;ci=0;newLine();paint();dirty.textContent='×';st.textContent='Ready';scope.textContent=""}
+document.getElementById('play').onclick=()=>run?stop():start();
+document.getElementById('reset').onclick=reset;
+document.getElementById('hide').onclick=()=>document.body.classList.add('rec');
+document.getElementById('full').onclick=()=>{try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();run?stop():start()}else if(k==='h')document.body.classList.toggle('rec');else if(k==='r')reset();else if(k==='f')document.getElementById('full').click()});
+const ro=new ResizeObserver(follow);ro.observe(ed);
+reset();
+start();
+}
+</script>
+<style>.top{overflow:hidden;white-space:nowrap;height:26px;font-size:10px}.top span{padding:3px 5px}.top .ttl{display:none}.tool{height:24px;font-size:10px}.tabs{height:26px;font-size:11px}.nav{height:22px;font-size:10px;gap:12px}.ed{font-size:clamp(8px,2vw,12px);line-height:21px}.ln b{width:32px;padding-right:9px}.stat{height:20px;font-size:10px;gap:8px}.stat .r{gap:8px}#ctl{display:none!important}</style></body></html>
