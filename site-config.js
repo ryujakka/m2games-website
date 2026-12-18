@@ -368,7 +368,11 @@ window.SITE_CONFIG = {
       "published": true
     }
   ],
-  "toonMarket": "",
+  "keasyMarket": "",
+  "abyssMarket": "",
+  "abyssText0": "AbyssBlast: Underwater Explosion VFX",
+  "abyssText1": "물속 폭발 특유의 빠른 확산과 감속, 기포와 연기의 느린 상승을 구현한 Niagara 이펙트 팩입니다. 게임 플레이와 시네마틱에 맞춰 제작된 6종의 효과를 레벨에 배치하고 크기, 지속 시간, 색상 등을 조절할 수 있습니다.",
+  "toonMarket": "https://www.fab.com/listings/a6f575de-677e-40d2-8c98-67d62f8eab09",
   "toonText0": "TOON ONE-CLICK",
   "toonText1": "하나의 메시, 서로 다른 스타일.",
   "toonText2": "콘텐츠 브라우저에서 스태틱 메시를 우클릭하여 카툰 셰이딩을 적용합니다. 원본 에셋 전체를 변환하거나 레벨에 배치된 개별 액터만 변환할 수 있습니다.",
