@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AbyssBlast 수중 폭발 VFX · 사용설명서</title>
-<meta name="claude:search" content="Product and user-manual page for an Unreal Engine 5 Niagara underwater explosion effects pack, switchable between Korean and English. Visitors watch demo videos, browse six effects with images, and read setup steps, Details-panel parameters, material settings, performance notes and FAQ. Deep-ocean teal design with rising bubbles, like a game asset store listing or online documentation.">
+<meta name="description" content="AbyssBlast 수중 폭발 Niagara VFX 사용설명서 / Underwater Explosion VFX User Manual">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,8 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .sub{font-size:clamp(17px,2vw,21px);color:#d4f1f3;max-width:640px}
 .badges span{display:inline-block;margin:6px 8px 0 0;padding:4px 12px;border:1px solid rgba(95,224,230,.55);border-radius:999px;font-size:14px;color:#c9f5f7;background:rgba(4,29,39,.45)}
 .maker{margin-top:16px;color:var(--soft)}.maker b{color:#fff;font-size:18px}
-.bar-top{position:fixed;top:12px;right:14px;z-index:20}
+.bar-top{background:var(--deep);padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+.bar-top strong{font-size:16px;color:#fff}
 .bar-top button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);background:rgba(4,29,39,.8);color:#fff;cursor:pointer}
 .bar-top button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
 .bubbles{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -48,7 +49,8 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 @keyframes rise{to{transform:translateY(-110vh) translateX(20px)}}
 
 .toc{position:sticky;top:0;z-index:10;background:rgba(4,29,39,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.toc .scroll{display:flex;gap:4px;white-space:nowrap;padding-block:8px}
+.toc .scroll{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;white-space:nowrap;padding-block:8px}
+@media(max-width:650px){.toc{position:static}html{scroll-padding-top:12px}.toc a{padding:6px 8px}}
 .toc a{flex:none;color:var(--soft);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14.5px}
 .toc a:hover,.toc a:focus-visible{background:rgba(95,224,230,.14);color:#fff}
 .band{padding:64px 0;background:var(--bg)}
@@ -85,9 +87,19 @@ figcaption{color:var(--soft);font-size:14px;margin-top:8px}
 .lang[data-l=en]{display:none}
 html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-l=ko]{display:none}
 </style>
-</head>
+<style>.vfx-animation{position:relative;margin:0}.vfx-animation img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#07151e;display:block;border:1px solid #36505a}.vfx-animation button{position:absolute;bottom:9px;right:9px;padding:7px 13px;background:#101216e8;color:white;border:1px solid #a9bec9;border-radius:4px;font:600 13px/1.4 Arial,'Malgun Gothic',sans-serif;cursor:pointer}.vfx-animation button:focus-visible{outline:2px solid #9cb9ff;outline-offset:3px}</style></head>
 <body>
-<div class="bar-top"><button id="lt" type="button" aria-label="Language">English</button></div>
+<style>
+.m2-vfx-header{background:#101114;color:#f4f4f4;border-bottom:1px solid #30343c;font:16px/1.65 Arial,'Malgun Gothic',sans-serif}
+.m2-vfx-bar{max-width:1280px;margin:auto;padding:16px 40px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.m2-vfx-brand{font-size:19px;font-weight:800;white-space:nowrap;letter-spacing:-.5px}
+.m2-vfx-brand small{display:block;font-size:10px;letter-spacing:2px;color:#a5adb9}
+.m2-vfx-header nav{display:flex;flex-wrap:wrap;gap:12px 18px;font-size:14px}
+.m2-vfx-header a{color:inherit;text-decoration:none;white-space:nowrap}.m2-vfx-header a:hover,.m2-vfx-header a[aria-current]{color:#9cb9ff}
+.m2-vfx-header a:focus-visible{outline:2px solid #9cb9ff;outline-offset:4px}
+@media(max-width:800px){.m2-vfx-bar{padding:18px 22px;align-items:flex-start;flex-direction:column;gap:12px}.m2-vfx-header nav{gap:12px 15px}}
+</style><header class="m2-vfx-header"><div class="m2-vfx-bar"><a class="m2-vfx-brand" href="../../">PROJECT M2 STUDIO<small>GAME &amp; SOFTWARE DEVELOPMENT</small></a><nav aria-label="사이트 주 메뉴"><a href="../../studio">회사 소개</a><a href="../../games">프로젝트</a><a href="../../software">소프트웨어</a><a href="../../keasycameraone">KeasyCAmeraONE</a><a aria-current="page" href="../../vfx">VFX 에셋</a><a href="../../technology">개발 기술</a><a href="../../news">개발일지</a><a href="../../report">버그 신고</a><a href="../../acquisition">게임 매입 문의</a><a href="../../contact">문의</a></nav></div></header>
+<div class="bar-top"><strong>AbyssBlast · User Manual</strong><button id="lt" type="button" aria-label="Language">English</button></div>
 
 <div class="lang" lang="ko" data-l="ko">
 <header class="hero">
@@ -96,7 +108,7 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
     <p class="kick">Unreal Engine 5 · Niagara VFX</p>
     <h1>AbyssBlast<br><span style="font-size:.55em;color:#9ff0f2">수중 폭발 VFX</span></h1>
     <p class="sub">물속에서 터지는 폭발, 레벨에 끌어다 놓기만 하면 됩니다</p>
-    <p class="badges"><span>UE 5.6 – 5.9 지원</span><span>엔진 기본 나이아가라만 사용</span><span>코드·플러그인 필요 없음</span><span>텍스처 전부 자체 제작</span></p>
+    <p class="badges"><span>UE 5.6 제작</span><span>엔진 기본 나이아가라만 사용</span><span>코드·플러그인 필요 없음</span><span>텍스처 전부 자체 제작</span></p>
     <p class="maker">나이아가라 이펙트 제작 <b>김한나</b></p>
   </div>
 </header>
@@ -104,8 +116,8 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
 <section class="band video"><div class="wrap">
   <h2>영상으로 보기</h2>
   <div class="vids">
-    <figure><video src="showcase.mp4" controls muted playsinline preload="metadata" poster="img/lineup.jpg"></video><figcaption>6종 전체 비교</figcaption></figure>
-    <figure><video src="submarine.mp4" controls muted playsinline preload="metadata" poster="img/sub_example.jpg"></video><figcaption>잠수함 연출 예시 · 예시에 나오는 잠수함 모델은 팩에 들어 있지 않습니다.</figcaption></figure>
+    <figure><div class="vfx-animation" data-animated-webp><img src="img/lineup.jpg" data-animation="showcase.webp" alt="수중 폭발 효과 6종 비교" loading="lazy"><button type="button" aria-pressed="false" data-play="미리보기 재생" data-pause="미리보기 정지">미리보기 재생</button></div><figcaption>6종 전체 비교</figcaption></figure>
+    <figure><div class="vfx-animation" data-animated-webp><img src="img/sub_example.jpg" data-animation="submarine.webp" alt="잠수함 주변 폭발 연출 예시" loading="lazy"><button type="button" aria-pressed="false" data-play="미리보기 재생" data-pause="미리보기 정지">미리보기 재생</button></div><figcaption>잠수함 연출 예시 · 예시에 나오는 잠수함 모델은 팩에 들어 있지 않습니다.</figcaption></figure>
   </div>
 </div></section>
 <section id="ko-about" class="band"><div class="wrap two">
@@ -148,7 +160,7 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
   <h2>자주 묻는 질문</h2><div class="faq"><details><summary>놓았는데 아무것도 안 보여요</summary><p>Auto Activate가 꺼져 있지 않은지, User Parameters의 Scale·Opacity·Density가 0으로 되어 있지 않은지 확인하세요.</p></details><details><summary>너무 어둡거나 너무 밝아요</summary><p>연기 머티리얼은 조명을 받지 않는 Unlit 방식입니다. 장면 노출에 맞춰 Brightness로 맞춰 주세요.</p></details><details><summary>바닥에 닿은 부분이 칼로 자른 듯해요</summary><p>머티리얼 인스턴스에서 SoftFadeDistance를 올리세요.</p></details><details><summary>시퀀서에서 계속 다시 터져요</summary><p>나이아가라 트랙 섹션의 Section Evaluate Behavior를 None으로 바꾸세요.</p></details></div>
 </div></section>
 <section id="ko-license" class="band deep"><div class="wrap">
-  <h2>호환성과 라이선스</h2><p>Unreal Engine 5.6에서 만들었고, 5.7·5.8·5.9에서도 직접 열어 폭발 재생과 크기·재생 시간 조절이 그대로 되는 것을 확인했습니다. 엔진에 기본으로 들어 있는 나이아가라 모듈과 머티리얼 노드만 썼고, C++ 코드나 별도 플러그인은 필요 없습니다.</p><p>텍스처는 모두 이 팩을 위해 직접 생성했습니다. 다른 마켓 에셋은 들어 있지도, 참조하지도 않습니다.</p><p>모든 파일이 <code>/Game/AbyssBlastVFX</code> 폴더 하나에 들어 있어서, 폴더째 다른 프로젝트로 옮겨도 그대로 동작합니다.</p><p class="credit">나이아가라 이펙트, 머티리얼, 텍스처 제작은 김한나가 맡았습니다. 이 팩의 저작권과 라이선스는 판매자(퍼블리셔)에게 있습니다.</p>
+  <h2>호환성과 라이선스</h2><p>Unreal Engine 5.6에서 만들었습니다. 엔진에 기본으로 들어 있는 나이아가라 모듈과 머티리얼 노드만 썼고, C++ 코드나 별도 플러그인은 필요 없습니다.</p><p>텍스처는 모두 이 팩을 위해 직접 생성했습니다. 다른 마켓 에셋은 들어 있지도, 참조하지도 않습니다.</p><p>모든 파일이 <code>/Game/AbyssBlastVFX</code> 폴더 하나에 들어 있어서, 폴더째 다른 프로젝트로 옮겨도 그대로 동작합니다.</p><p class="credit">나이아가라 이펙트, 머티리얼, 텍스처 제작은 김한나가 맡았습니다. 이 팩의 저작권과 라이선스는 판매자(퍼블리셔)에게 있습니다.</p><p class="note">PDF 설명서는 팩의 Docs 폴더에 함께 들어 있습니다.</p>
 </div></section>
 <footer class="wrap foot"><span>AbyssBlast: Underwater VFX · 나이아가라 이펙트 제작 김한나</span><a href="#top">맨 위로</a></footer>
 </div>
@@ -160,7 +172,7 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
     <p class="kick">Unreal Engine 5 · Niagara VFX</p>
     <h1>AbyssBlast<br><span style="font-size:.55em;color:#9ff0f2">Underwater Explosion VFX</span></h1>
     <p class="sub">Six Niagara underwater explosion effects for both gameplay and cinematics</p>
-    <p class="badges"><span>UE 5.6 – 5.9</span><span>Engine Niagara modules only</span><span>No code, no plugins</span><span>100% original textures</span></p>
+    <p class="badges"><span>Made in UE 5.6</span><span>Engine Niagara modules only</span><span>No code, no plugins</span><span>100% original textures</span></p>
     <p class="maker">Niagara effects by <b>Hanna Kim</b></p>
   </div>
 </header>
@@ -168,8 +180,8 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
 <section class="band video"><div class="wrap">
   <h2>Watch it</h2>
   <div class="vids">
-    <figure><video src="showcase.mp4" controls muted playsinline preload="metadata" poster="img/lineup.jpg"></video><figcaption>All six side by side</figcaption></figure>
-    <figure><video src="submarine.mp4" controls muted playsinline preload="metadata" poster="img/sub_example.jpg"></video><figcaption>Submarine scene example · The submarine model shown in this example is not included in the pack.</figcaption></figure>
+    <figure><div class="vfx-animation" data-animated-webp><img src="img/lineup.jpg" data-animation="showcase.webp" alt="Six effects demonstration" loading="lazy"><button type="button" aria-pressed="false" data-play="Play preview" data-pause="Stop preview">Play preview</button></div><figcaption>All six side by side</figcaption></figure>
+    <figure><div class="vfx-animation" data-animated-webp><img src="img/sub_example.jpg" data-animation="submarine.webp" alt="Submarine demonstration" loading="lazy"><button type="button" aria-pressed="false" data-play="Play preview" data-pause="Stop preview">Play preview</button></div><figcaption>Submarine scene example · The submarine model shown in this example is not included in the pack.</figcaption></figure>
   </div>
 </div></section>
 <section id="en-about" class="band"><div class="wrap two">
@@ -212,7 +224,7 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
   <h2>Troubleshooting</h2><div class="faq"><details><summary>The effect doesn't show up</summary><p>Check that Auto Activate is on and that Scale, Opacity and Density are not 0.</p></details><details><summary>Too dark or too bright</summary><p>The smoke material is unlit. Adjust Brightness to match your scene exposure.</p></details><details><summary>Hard edges where it meets geometry</summary><p>Increase SoftFadeDistance in a material instance.</p></details><details><summary>It keeps re-firing in Sequencer</summary><p>Set the Niagara track section's Section Evaluate Behavior to None.</p></details></div>
 </div></section>
 <section id="en-license" class="band deep"><div class="wrap">
-  <h2>Compatibility and License</h2><p>Made in Unreal Engine 5.6 and tested in 5.7, 5.8 and 5.9: every effect plays, and Scale and Duration work the same in each version. Built using only engine Niagara modules and material nodes. No C++ code or extra plugins are required.</p><p>All textures were procedurally generated for this pack and are original. No other marketplace content is included or referenced.</p><p>Everything lives in the single <code>/Game/AbyssBlastVFX</code> folder, so you can move the folder into another project as is.</p><p class="credit">The Niagara effects, materials and textures were created by Hanna Kim. Copyright and license for this pack belong to its publisher.</p>
+  <h2>Compatibility and License</h2><p>Made in Unreal Engine 5.6 using only engine Niagara modules and material nodes. No C++ code or extra plugins are required.</p><p>All textures were procedurally generated for this pack and are original. No other marketplace content is included or referenced.</p><p>Everything lives in the single <code>/Game/AbyssBlastVFX</code> folder, so you can move the folder into another project as is.</p><p class="credit">The Niagara effects, materials and textures were created by Hanna Kim. Copyright and license for this pack belong to its publisher.</p><p class="note">The PDF manual ships in the pack's Docs folder.</p>
 </div></section>
 <footer class="wrap foot"><span>AbyssBlast: Underwater VFX · Niagara effects by Hanna Kim</span><a href="#top">Back to top</a></footer>
 </div>
@@ -224,7 +236,9 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
     document.title = l === 'ko' ? 'AbyssBlast 수중 폭발 VFX · 사용설명서' : 'AbyssBlast: Underwater VFX · User Manual';
     try { localStorage.setItem('uwx-lang', l) } catch (e) {} };
   let saved = 'ko'; try { saved = localStorage.getItem('uwx-lang') || 'ko' } catch (e) {}
-  set(saved);
+  const fromHash=()=>{const h=location.hash.toLowerCase();return h==='#ko'||h.startsWith('#ko-')?'ko':h==='#en'||h.startsWith('#en-')?'en':null};
+  set(fromHash()||saved);
+  window.addEventListener('hashchange',()=>{const l=fromHash();if(l)set(l)});
   btn.addEventListener('click', () => set(root.dataset.lang === 'ko' ? 'en' : 'ko'));
   document.querySelectorAll('.bubbles').forEach(b => {
     for (let i = 0; i < 18; i++) { const s = 4 + Math.random() * 14, e = document.createElement('i');
@@ -234,4 +248,4 @@ html[data-lang=en] .lang[data-l=en]{display:block}html[data-lang=en] .lang[data-
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
-</body></html>
+<script src="../../vfx-preview.js"></script></body></html>
