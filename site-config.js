@@ -453,5 +453,6 @@ window.SITE_CONFIG = {
       "published": true
     }
   ],
-  "kkongjiConcepts": []
+  "kkongjiConcepts": [],
+  "abyssweaveMarket": ""
 };
