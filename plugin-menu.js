@@ -1,14 +1,57 @@
 (()=>{'use strict';
-const cfg=window.SITE_CONFIG||{}, en=document.documentElement.lang==='en';
-const menus=[...document.querySelectorAll('.m2-plugin-nav')];
-function close(menu,focus=false){const b=menu.querySelector('.m2-plugin-trigger'),p=menu.querySelector('.m2-plugin-panel');menu.classList.remove('is-open');b.setAttribute('aria-expanded','false');p.inert=true;if(focus)b.focus()}
-for(const menu of menus){
- const button=menu.querySelector('.m2-plugin-trigger'),panel=menu.querySelector('.m2-plugin-panel');
- function position(){panel.style.left='0px';const r=panel.getBoundingClientRect();const shift=Math.min(0,window.innerWidth-12-r.right)+Math.max(0,12-r.left);panel.style.left=shift+'px'}
- button.addEventListener('click',()=>{if(menu.classList.contains('is-open')){close(menu);return}for(const m of menus)if(m!==menu)close(m);position();panel.inert=false;menu.classList.add('is-open');button.setAttribute('aria-expanded','true')});
- for(const link of panel.querySelectorAll('[data-plugin]')){const key=link.dataset.plugin;if(key!=='toon'&&typeof cfg[key+'Market']==='string'&&/^https:\/\//i.test(cfg[key+'Market'])){const status=link.querySelector('.m2-plugin-status');status.textContent=en?'On sale':'판매 중';status.classList.add('is-live')}}
- window.addEventListener('resize',()=>{if(menu.classList.contains('is-open'))position()});
+// Shared, delegated disclosure controller: independent of page content scripts.
+if(window.__M2_MENU_V52__)return;
+window.__M2_MENU_V52__=true;
+const list=()=>[...document.querySelectorAll('.m2-plugin-nav')];
+const parts=m=>({b:m.querySelector('.m2-plugin-trigger'),p:m.querySelector('.m2-plugin-panel')});
+function position(m){
+ const {p}=parts(m);if(!p)return;
+ p.style.left='0px';
+ const r=p.getBoundingClientRect(), w=document.documentElement.clientWidth||window.innerWidth;
+ const dx=Math.max(12-r.left,Math.min(0,w-12-r.right));
+ p.style.left=dx+'px';
 }
-document.addEventListener('click',e=>{for(const menu of menus)if(!menu.contains(e.target))close(menu)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of menus)if(menu.classList.contains('is-open'))close(menu,true)});
+function set(m,open,focus=false){
+ const {b,p}=parts(m);if(!b||!p)return;
+ if(open)position(m);
+ m.classList.toggle('is-open',open);
+ b.setAttribute('aria-expanded',String(open));
+ p.toggleAttribute('inert',!open);
+ p.setAttribute('aria-hidden',String(!open));
+ if(focus)b.focus();
+}
+function syncStatuses(m){
+ const cfg=window.SITE_CONFIG||{},en=document.documentElement.lang==='en';
+ for(const a of m.querySelectorAll('[data-plugin]')){
+  const key=a.dataset.plugin, status=a.querySelector('.m2-plugin-status');
+  if(!status)continue;
+  if(key==='skystrike'||(key!=='toon'&&typeof cfg[key+'Market']==='string'&&/^https:\/\//i.test(cfg[key+'Market']))){
+   status.textContent=en?'On sale':'판매 중';status.classList.add('is-live');
+  }
+ }
+}
+function init(){
+ for(const m of list()){
+  set(m,false);syncStatuses(m);
+ }
+}
+document.addEventListener('click',event=>{
+ const target=event.target instanceof Element?event.target:null;
+ const b=target?.closest('.m2-plugin-trigger');
+ if(b){
+  const m=b.closest('.m2-plugin-nav');if(!m)return;
+  const {p}=parts(m);if(!p)return;
+  event.preventDefault();
+  const open=!m.classList.contains('is-open');
+  for(const n of list())if(n!==m)set(n,false);
+  syncStatuses(m);set(m,open);
+  return;
+ }
+ for(const m of list())if(!target||!m.contains(target))set(m,false);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){for(const m of list())if(m.classList.contains('is-open'))set(m,false,true);}
+});
+window.addEventListener('resize',()=>{for(const m of list())if(m.classList.contains('is-open'))position(m)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
