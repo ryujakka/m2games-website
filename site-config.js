@@ -454,5 +454,9 @@ window.SITE_CONFIG = {
     }
   ],
   "kkongjiConcepts": [],
-  "abyssweaveMarket": ""
+  "abyssweaveMarket": "",
+  "skystrikeMarket": "https://www.fab.com/listings/6510b3a3-713d-46ae-b357-7a4868dc4f18",
+  "skystrikeText1": "하늘에서 떨어지는 운석, 미사일, 파편과 지면 충돌 장면을 연출하는 Unreal Engine Niagara VFX 에셋입니다. 게임 플레이와 시네마틱에서 낙하 및 충격 효과를 표현하는 데 활용할 수 있습니다.",
+  "skystrikeGuideKo": "docs/abyssskystrike/index.html#ko",
+  "skystrikeGuideEn": "docs/abyssskystrike/index.html#en"
 };
