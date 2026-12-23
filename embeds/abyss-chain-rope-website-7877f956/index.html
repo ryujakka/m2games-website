@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ko" data-g="en"><head><script data-m2-embed>(()=>{for(const k of['localStorage','sessionStorage'])try{window[k].length}catch{const m=new Map();Object.defineProperty(window,k,{value:{getItem:x=>m.has(String(x))?m.get(String(x)):null,setItem:(x,v)=>{m.set(String(x),String(v))},removeItem:x=>{m.delete(String(x))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}if(parent!==window){const f=()=>{const b=document.body;if(b)parent.postMessage({m2EmbedHeight:Math.max(b.scrollHeight,Math.ceil(b.getBoundingClientRect().height))},'*')};const say=y=>{if(navigator.userActivation&&navigator.userActivation.hasBeenActive){f();parent.postMessage({m2EmbedScroll:Math.max(0,y)},'*')}},own=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){let p=this.parentElement;while(p&&p!==document.body){const o=getComputedStyle(p);if(/auto|scroll/.test(o.overflowX+o.overflowY)&&(p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1))return own.apply(this,a);p=p.parentElement}say(this.getBoundingClientRect().top+scrollY)};const to=(x,y)=>say(typeof x==='object'&&x?x.top||0:y||0);window.scrollTo=to;window.scroll=to;addEventListener('load',()=>{f();new ResizeObserver(f).observe(document.body)});addEventListener('hashchange',()=>setTimeout(()=>{const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&t.getClientRects().length)say(t.getBoundingClientRect().top+scrollY)},60))}})()</script><meta charset="utf-8">
+<title>ABYSS Chain & Rope</title>
+<meta name="description" content="툭 치면 출렁이는 언리얼 엔진 5.4~5.9용 체인과 밧줄 블루프린트 에셋. 소개와 사용 가이드.">
+<meta property="og:title" content="ABYSS Chain &amp; Rope">
+<meta property="og:description" content="툭 치면 출렁이는 체인과 밧줄. 언리얼 엔진 5.4~5.9">
+<meta property="og:image" content="media/preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17110d;--up:#231a14;--line:#46362a;--ink:#f4ece1;--soft:#c9b9a6;--rust:#ff8a4c;--rope:#d8b888}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Poppins,"Noto Sans KR",sans-serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}p{margin:0}a{color:var(--rust)}img,video{display:block;max-width:100%;height:auto}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}.band{padding-block:clamp(56px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;background:var(--rust);color:#1d0f06;font-weight:700;text-decoration:none}
+.btn.two{background:#17110dcc;color:var(--ink);box-shadow:inset 0 0 0 1px #8d7763}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}[tabindex="-1"]:focus{outline:0}[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#17110df2;border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:8px;min-height:64px}
+.nav b{font:700 18px/1.1 Poppins,sans-serif;margin-right:auto}.nav b a{color:var(--ink);text-decoration:none}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--soft);text-decoration:none;font-weight:500}
+.nav nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--rust)}
+@media(max-width:430px){.nav b{font-size:15px}.nav nav a{padding:0 10px}}
+</style>
+<header class="nav"><div class="in"><b><a href="#intro">ABYSS Chain & Rope</a></b><nav aria-label="페이지"><a href="#intro" data-v="intro">소개</a><a href="#guide" data-v="guide">가이드</a></nav></div></header>
+
+<main id="v-intro">
+<style>
+.hero{position:relative;display:grid;align-items:end;min-height:min(760px,86vh);overflow:hidden}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17110d 2%,#17110dc4 34%,#17110d00 72%)}
+.hero .in{position:relative;z-index:1;padding-block:200px 56px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.16;max-width:15em}
+.hero p{max-width:35em;margin:18px 0 28px;font-size:18px}.go{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="hero"><video data-auto muted loop playsinline preload="metadata" poster="media/hall.webp" src="media/hall.mp4" aria-hidden="true"></video>
+<div class="in"><h1>툭 치면 출렁이는 체인과 밧줄</h1><p>기둥 사이에 걸고, 천장에서 늘어뜨리고, 끝에는 원하는 걸 매달아 보세요. 언리얼 엔진 5.4~5.9용 블루프린트 에셋입니다.</p><div class="go"><a class="btn " data-fab href="https://www.fab.com/search?q=ABYSS%20Chain%20%26%20Rope" target="_blank" rel="noopener">Fab에서 구매하기</a><a class="btn two" href="#film">영상 보기</a><a class="btn two" href="#guide">사용 가이드</a></div></div></section>
+
+<style>.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}.film p{margin-top:14px;color:var(--soft);font-size:15px}</style>
+<section class="film in" id="film" style="padding-top:24px"><video controls playsinline preload="none" poster="media/film.webp" src="media/film.mp4"></video><p>32초짜리 영상이고 소리는 없습니다. 전부 언리얼 엔진 5.4에서 찍은 화면입니다. 영상 속 마네킹은 에셋에 들어 있지 않습니다.</p></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px;margin-top:44px}
+.feat .clip{position:relative}.feat video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+.feat small{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:4px;background:#17110dd9;font-size:13px}
+.feat h3{font-size:24px;margin:18px 0 6px}.feat p{color:var(--soft);max-width:32em}.feat a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:680px){.feat{grid-template-columns:minmax(0,1fr);gap:36px}}
+</style>
+<section class="band in"><h2>주요 기능</h2><div class="feat"><article><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/link.webp" src="media/link.mp4" aria-label="액터와 액터 연결"></video><small>마네킹 미포함</small></div><h3>액터와 액터 연결</h3><p>스포이트로 양쪽 액터만 찍으면 체인이 걸립니다. 적당히 늘어지고, 액터가 움직이면 끝도 따라 움직입니다.</p><a href="#two-actors">설정 방법 보기</a></article><article><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/ceiling.webp" src="media/ceiling.mp4" aria-label="천장에 매달기"></video><small>마네킹 미포함</small></div><h3>천장에 매달기</h3><p>길이만 넣으면 위쪽 천장에 자동으로 붙습니다. 캐릭터가 지나가다 건드리면 출렁거립니다.</p><a href="#ceiling">설정 방법 보기</a></article><article><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/multi.webp" src="media/multi.mp4" aria-label="한 번에 여러 줄 걸기"></video></div><h3>한 번에 여러 줄 걸기</h3><p>연결할 액터를 박스로 감싸고 버튼만 누르세요. 한 줄로 쭉 이을 수도 있고, 거미줄처럼 얽을 수도 있습니다.</p><a href="#multi-anchor">설정 방법 보기</a></article><article><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/rope.webp" src="media/rope.mp4" aria-label="밧줄"></video></div><h3>밧줄</h3><p>쓰는 법은 체인과 똑같습니다. 굵기를 바꾸면 꼬임 무늬도 거기에 맞게 바뀝니다.</p><a href="#ropes">설정 방법 보기</a></article><article><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/hang.webp" src="media/hang.mp4" aria-label="끝에 뭐든 매달기"></video><small>마네킹 미포함</small></div><h3>끝에 뭐든 매달기</h3><p>갈고리, 창, 칼날, 못 박힌 철봉, 천에 싸인 시체가 들어 있습니다. 갖고 계신 메시나 액터를 매달아도 됩니다.</p><a href="#hang-anything">설정 방법 보기</a></article><article><div class="clip"><video data-auto muted loop playsinline preload="none" poster="media/bone.webp" src="media/bone.mp4" aria-label="캐릭터 거꾸로 매달기"></video><small>마네킹 미포함</small></div><h3>캐릭터 거꾸로 매달기</h3><p>뼈 이름만 적으면 발목이든 손목이든 원하는 곳에 걸립니다. 건드리면 팔다리까지 덜렁거립니다.</p><a href="#hang-anything">설정 방법 보기</a></article></div></section>
+
+<style>
+.rope{background:var(--rope);color:#21160c}.rope .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px}
+.rope ol{margin:0;padding:0;list-style:none;counter-reset:n}.rope li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;padding:20px 0;border-top:2px solid #21160c}
+.rope li::before{content:counter(n);font:700 30px/1.2 Poppins,sans-serif}.rope li b{display:block;font-size:20px}.rope .btn{background:#21160c;color:#fff4e4;margin-top:24px}.rope h2+p{margin-top:16px}
+@media(max-width:820px){.rope .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="rope band"><div class="in"><div><h2>세 단계면 끝</h2><p>코드를 몰라도 됩니다. 설정에 마우스를 올리면 짧은 영어 설명이 나옵니다.</p><a class="btn" href="#quick-start">시작하는 법 보기</a></div>
+<ol><li><span><b>레벨에 놓기</b>체인, 밧줄, 멀티앵커 중에서 필요한 걸 끌어다 놓습니다.</span></li><li><span><b>걸 곳 고르기</b>연결할 액터를 스포이트로 찍거나, 천장에 매다는 옵션을 켭니다.</span></li><li><span><b>플레이</b>직접 부딪혀 보세요. 바로 출렁입니다.</span></li></ol></div></section>
+
+<style>
+.perf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.perf strong{display:block;font:700 clamp(72px,12vw,150px)/1 Poppins,sans-serif;color:var(--rust);white-space:nowrap}.perf strong span{font-size:.36em;margin-left:.12em}
+.perf h2+p{margin-top:16px}.perf h3{font-size:24px;margin:32px 0 8px}.soft{color:var(--soft)}
+@media(max-width:820px){.perf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band in perf"><div><strong>6.4<span>ms</span></strong><p class="soft">체인과 밧줄 54개를 걸어 둔 맵에서 한 프레임에 걸린 시간입니다. UE 5.4로 패키징해서 1920×1080, 체인이 멈춘 상태로 쟀습니다. PC 사양에 따라 달라집니다.</p></div>
+<div><h2>많이 걸어도 부담이 적습니다</h2><p>가만히 있는 체인은 고리 위치를 다시 계산하지 않습니다. 누가 건드리면 그때부터 다시 움직입니다. 화면에 안 보이는 체인도 계산을 줄였습니다.</p><h3>시네마틱에서도 됩니다</h3><p>시퀀서로 캐릭터를 움직이면 체인도 같이 흔들립니다. 위에 있는 홍보 영상도 그렇게 찍었습니다.</p></div></section>
+
+<style>
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,(100vw - 1240px)/2) 12px;scroll-padding-inline:max(20px,(100vw - 1240px)/2)}
+.gal figure{flex:0 0 min(820px,84vw);margin:0;scroll-snap-align:start}.gal img{border-radius:8px;width:100%}.gal figcaption{padding-top:8px;color:var(--soft);font-size:15px}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:24px}.gh h2{margin-right:auto}.gh button{width:48px;height:48px;border:1px solid #8d7763;border-radius:6px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section style="padding-bottom:clamp(56px,8vw,112px)"><div class="in gh"><h2>스크린샷</h2><button type="button" id="prev" aria-label="이전 스크린샷">←</button><button type="button" id="next" aria-label="다음 스크린샷">→</button></div><div class="gal" id="gal" tabindex="0" role="region" aria-label="스크린샷"><figure><img loading="lazy" width="1600" height="900" src="media/s2_multi_anchor.webp" alt="쇠기둥 사이에 거미줄처럼 건 체인"><figcaption>쇠기둥 사이에 거미줄처럼 건 체인</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s1_hall.webp" alt="쇼케이스 맵 입구"><figcaption>쇼케이스 맵 입구</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s3_ropes.webp" alt="밧줄 구역"><figcaption>밧줄 구역</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s4_hanging_props.webp" alt="체인 끝에 매단 소품"><figcaption>체인 끝에 매단 소품</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s6_ceiling_chains.webp" alt="천장 체인"><figcaption>천장 체인</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s8_web_close.webp" alt="가까이서 본 체인"><figcaption>가까이서 본 체인</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s5_link_actors.webp" alt="벽과 벽 사이에 건 체인"><figcaption>벽과 벽 사이에 건 체인</figcaption></figure><figure><img loading="lazy" width="1600" height="900" src="media/s7_blade_close.webp" alt="녹슨 칼날"><figcaption>녹슨 칼날</figcaption></figure></div></section>
+
+<style>
+.box{background:var(--up)}.box .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 72px}
+.box dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);margin:24px 0 0}.box dt,.box dd{padding:12px 0;margin:0;border-top:1px solid var(--line)}.box dt{font-weight:700}.box dd{color:var(--soft)}
+.box h2+p{margin-top:24px}.box p+p{margin-top:14px}
+@media(max-width:820px){.box .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="box band"><div class="in"><div><h2>구성품</h2><dl>
+<dt>블루프린트</dt><dd>3개. 체인, 밧줄, 멀티앵커</dd>
+<dt>메시</dt><dd>7개. 체인 고리, 밧줄 매듭, 매달 소품 5개</dd>
+<dt>머티리얼</dt><dd>8개, 인스턴스 1개. 텍스처는 쓰지 않았습니다</dd>
+<dt>맵</dt><dd>5개. 쇼케이스 1개, 예제 4개</dd>
+<dt>엔진</dt><dd>언리얼 엔진 5.4~5.9. 여섯 버전 모두 테스트했습니다</dd>
+<dt>플랫폼</dt><dd>Windows에서 테스트했습니다</dd>
+<dt>게임 종류</dt><dd>싱글 플레이 게임용입니다</dd></dl></div>
+<div><h2>만든 이유</h2><p>개발 중인 게임 〈콩쥐전〉에 체인이 필요해서 2025년 11월에 처음 만들었고, 지금도 콩쥐전에서 쓰고 있습니다.</p><p>쓰다 보니 아쉬운 점이 많았습니다. 그래서 기능을 대폭 늘려 2026년 12월에 새로 만든 것이 이 에셋입니다.</p></div></div></section>
+
+<style>.end{position:relative;background:url(media/s8_web_close.webp) center/cover}.end::before{content:"";position:absolute;inset:0;background:#17110db8}.end .in{position:relative}.end p{margin:14px 0 26px}</style>
+<section class="end band"><div class="in"><h2>직접 걸어 보세요</h2><p>사용법이 궁금하시면 가이드를 먼저 보셔도 됩니다.</p><div class="go"><a class="btn " data-fab href="https://www.fab.com/search?q=ABYSS%20Chain%20%26%20Rope" target="_blank" rel="noopener">Fab에서 구매하기</a><a class="btn two" href="#guide">가이드 보기</a></div></div></section>
+</main>
+
+<main id="v-guide" hidden>
+<style>
+html[data-g=en] .ko,html[data-g=ko] .en{display:none}
+.gt{position:relative;background:url(media/s2_multi_anchor.webp) center 60%/cover}.gt::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17110df0,#17110d8c)}
+.gt .in{position:relative;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;padding-block:72px 40px}.gt h1{font-size:clamp(32px,5vw,50px)}
+.lang{display:flex;border:1px solid #8d7763;border-radius:6px;overflow:hidden;background:#17110d}.lang button{min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);font:500 16px "Noto Sans KR",sans-serif;cursor:pointer}.lang button[aria-pressed=true]{background:var(--rust);color:#1d0f06;font-weight:700}
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding-block:40px 96px}
+.toc a{display:flex;align-items:center;min-height:40px;color:var(--soft);text-decoration:none;font-size:15px;line-height:1.35}.toc a:hover,.toc a.on{color:var(--rust)}
+.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+.md{max-width:820px}.md>p:first-child{font-size:20px;line-height:1.6}
+.md h2{font-size:32px;margin:72px 0 16px}.md h3{font-size:21px;margin:36px 0 10px}
+.md p,.md ul,.md ol{margin:0 0 16px}.md li{margin-bottom:8px}.md ul,.md ol{padding-left:1.5em}.md li::marker{color:var(--rust);font-weight:700}
+.md img{border-radius:8px;margin:4px 0 20px;width:100%}
+.md code{padding:.1em .35em;border-radius:4px;background:#33261c;font:.88em/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.md table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:16px;line-height:1.5}.md th{text-align:left;padding:8px 14px 8px 0;border-bottom:2px solid var(--rope)}.md td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.code{position:relative;margin-bottom:16px}.code pre{margin:0;padding:20px 100px 20px 20px;background:#33261c;border-radius:8px;overflow-x:auto}.code code{background:none;padding:0;overflow-wrap:normal}.copy{position:absolute;top:10px;right:10px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--rust);color:#1d0f06;font-weight:700;font-size:15px;cursor:pointer}
+@media(max-width:900px){html{scroll-padding-top:132px}.doc{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0}.toc{top:65px;z-index:4;display:flex;gap:22px;overflow-x:auto;max-height:none;margin-inline:-20px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line)}html[data-g=en] .toc.ko,html[data-g=ko] .toc.en{display:none}.toc a{flex:none;min-height:48px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.md .stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);color:var(--soft);float:left;width:7em;margin-left:-7.5em}.code pre{padding:16px 16px 72px}.copy{top:auto;bottom:12px;right:12px}.pair thead{display:none}.pair tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.md .pair td{display:block;border:0;padding:2px 0}.pair td:first-child{font-weight:700}}
+</style>
+<div class="gt"><div class="in"><h1><span class="en" lang="en">User guide</span><span class="ko">사용 가이드</span></h1><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" id="l-en">English</button><button type="button" data-l="ko" id="l-ko">한국어</button></div></div></div>
+<div class="in doc"><div style="display:contents"><nav class="toc en" lang="en" aria-label="Contents"><a href="#why">Why it was made</a><a href="#quick-start">Quick start</a><a href="#maps">Example maps</a><a href="#two-actors">Connect two actors</a><a href="#ceiling">Hang from a ceiling</a><a href="#multi-anchor">Connect many actors automatically</a><a href="#ropes">Ropes</a><a href="#hang-anything">Hang anything from the end</a><a href="#cinematics">Use in cinematics</a><a href="#options">Settings</a><a href="#performance">Performance</a><a href="#troubleshooting">Troubleshooting</a><a href="#support">Support</a></nav><nav class="toc ko" aria-label="목차"><a href="#why">만든 이유</a><a href="#quick-start">빠른 시작</a><a href="#maps">예제 맵</a><a href="#two-actors">액터 두 개를 한 줄로 연결</a><a href="#ceiling">천장에서 내려오는 체인</a><a href="#multi-anchor">멀티앵커로 자동 연결</a><a href="#ropes">밧줄</a><a href="#hang-anything">끝에 무엇이든 매달기</a><a href="#cinematics">시네마틱에 쓰기</a><a href="#options">설정값 표</a><a href="#performance">성능</a><a href="#troubleshooting">문제 해결</a><a href="#support">지원 범위</a></nav></div>
+<div><article class="md en" lang="en"><p>ABYSS Chain &amp; Rope adds chains and ropes that sag, swing when characters bump into them, and carry anything you hang from them. It is a content pack made entirely with Blueprints and supports Unreal Engine 5.4 to 5.9.</p>
+<h2 data-s="why" tabindex="-1">Why it was made</h2>
+<p>The first version was made in November 2025 for <em>Kongji-jeon</em>, our game in development, and has been used in that project. This pack was newly built in December 2026 from that experience, with far more features. It was tested in six engine versions, 5.4 through 5.9.</p>
+<h2 data-s="quick-start" tabindex="-1">Quick start</h2>
+<ol>
+<li>Open <code>L_AbyssShowcase</code> in <code>Content/AbyssChainRope/Maps</code> and press Play. You fly with the default camera. Move into a chain to make it swing.</li>
+<li>In your own level, drag in one of the three Blueprints from <code>Content/AbyssChainRope/Blueprints</code>.</li>
+<li>Set its options in the Details panel. Hover over an option to read a short description.</li>
+</ol>
+<table class="pair">
+<thead>
+<tr>
+<th>Blueprint</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BP_AbyssChain</code></td>
+<td>One chain: between two actors, or hanging from a ceiling</td>
+</tr>
+<tr>
+<td><code>BP_AbyssRope</code></td>
+<td>One rope, used the same way as the chain</td>
+</tr>
+<tr>
+<td><code>BP_AbyssChainMulti</code></td>
+<td>Many chains or ropes at once, connected automatically</td>
+</tr>
+</tbody>
+</table>
+<h2 data-s="maps" tabindex="-1">Example maps</h2>
+<p><img loading="lazy" width="1600" height="900" alt="The showcase hall with chains and ropes" src="media/s1_hall.webp" /></p>
+<table class="pair">
+<thead>
+<tr>
+<th>Map</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L_AbyssShowcase</code></td>
+<td>Every feature in one dungeon hall, with 54 chains and ropes</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_TwoActors</code></td>
+<td>Linked chains and ceiling chains</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_MultiAnchor</code></td>
+<td>Automatic line and spider web</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_Ropes</code></td>
+<td>Linked, hanging and automatic ropes</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_Hanging</code></td>
+<td>Hook, spear, blade, nailed bar and shrouded bodies</td>
+</tr>
+</tbody>
+</table>
+<p>The pack does not include a walking character. To test with your own, set your Game Mode in World Settings.</p>
+<h2 data-s="two-actors" tabindex="-1">Connect two actors</h2>
+<p><img loading="lazy" width="1600" height="900" alt="Chains linked between two walls" src="media/s5_link_actors.webp" /></p>
+<ol>
+<li>Place <code>BP_AbyssChain</code> anywhere in the level.</li>
+<li>Click the eyedropper next to <strong>Start Actor</strong>, then click the first actor.</li>
+<li>Click the eyedropper next to <strong>End Actor</strong>, then click the second actor.</li>
+<li>Leave <strong>Hang From Ceiling</strong> off.</li>
+</ol>
+<p>Adjust it with these options:</p>
+<ul>
+<li><strong>Sag:</strong> a <strong>Slack Percent</strong> of 0 to 1 is almost tight. About 12 looks natural.</li>
+<li><strong>Attach point:</strong> the chain attaches at each actor’s pivot. Move it with <strong>Start Offset</strong> and <strong>End Offset</strong>.</li>
+<li><strong>Scaled actors:</strong> offsets are multiplied by the actor’s scale. On a pillar with a Z scale of 2.5, a Z offset of 40 equals 100 cm.</li>
+<li><strong>No end actor:</strong> drag the <strong>End Point</strong> widget in the viewport to set the end by hand.</li>
+<li><strong>Moving actors:</strong> the ends follow during play. After moving an actor in the editor, nudge the chain so it updates.</li>
+</ul>
+<h2 data-s="ceiling" tabindex="-1">Hang from a ceiling</h2>
+<p><img loading="lazy" width="1600" height="900" alt="Chains hanging from a ceiling" src="media/s6_ceiling_chains.webp" /></p>
+<ol>
+<li>Place <code>BP_AbyssChain</code> below a ceiling.</li>
+<li>Turn on <strong>Hang From Ceiling</strong>.</li>
+<li>Set <strong>Chain Length</strong> in centimeters.</li>
+</ol>
+<p>Good to know:</p>
+<ul>
+<li><strong>Snap To Ceiling</strong> attaches the chain to the first surface within 50 m above. Turn it off to hang from the chain’s own position.</li>
+<li>If the chain is longer than the distance to the floor, the extra length lies along the floor. It does not form a pile.</li>
+</ul>
+<p>Chains and ropes never block the player. They are only pushed aside.</p>
+<h2 data-s="multi-anchor" tabindex="-1">Connect many actors automatically</h2>
+<p><img loading="lazy" width="1600" height="900" alt="A web of chains between iron posts" src="media/s2_multi_anchor.webp" /></p>
+<ol>
+<li>Place <code>BP_AbyssChainMulti</code> in the level.</li>
+<li>Increase the Box Extent of <strong>AnchorBox</strong> until it surrounds the actors you want to connect.</li>
+<li>Click <strong>Build Chains</strong> in the Details panel. <strong>Clear Chains</strong> removes them.</li>
+</ol>
+<p>Click <strong>Build Chains</strong> again after you move or add actors.</p>
+<h3>Pattern</h3>
+<ul>
+<li><strong>Web Mode off:</strong> one line, nearest actor first. It starts at the box’s -X end, so rotating the box changes the starting side.</li>
+<li><strong>Web Mode on:</strong> a spider web. Change the amount with <strong>Web Density</strong> and the layout with <strong>Seed</strong>.</li>
+<li>Actors farther apart than <strong>Max Distance</strong> are not connected.</li>
+<li>With only two actors in the box you get one chain, with no offsets to set.</li>
+</ul>
+<h3>Choose which actors connect</h3>
+<ul>
+<li><strong>Anchor Class:</strong> StaticMeshActor by default. If your pillars are Blueprints, change it to Actor or to that Blueprint.</li>
+<li><strong>Anchor Tag:</strong> when set, only actors with that tag connect.</li>
+<li><strong>Exclude:</strong> add the tag <code>AbyssIgnore</code> to any actor you want to skip.</li>
+<li><strong>Max Anchor Size:</strong> larger floors and walls are skipped. The default is 400 cm.</li>
+<li><strong>Anchor Height:</strong> attach height in line mode, from 0 (bottom) to 1 (top). Web mode picks random heights.</li>
+</ul>
+<h3>Chain or rope</h3>
+<p>Set <strong>Chain Class</strong> to <code>BP_AbyssChain</code> for chains or <code>BP_AbyssRope</code> for ropes. Nothing is built if it is empty. <strong>Slack Min</strong> and <strong>Slack Max</strong> set the random range of sag.</p>
+<h2 data-s="ropes" tabindex="-1">Ropes</h2>
+<p><img loading="lazy" width="1600" height="900" alt="Ropes strung across the hall" src="media/s3_ropes.webp" /></p>
+<p>Connect and hang <code>BP_AbyssRope</code> exactly like a chain. <strong>Chain Length</strong> sets the rope’s length.</p>
+<ul>
+<li><strong>Rope Width:</strong> thickness in cm, 5 by default. The twist pattern adjusts to the width and length.</li>
+<li><strong>Link Scale:</strong> multiplies the width.</li>
+<li><strong>Show Knots:</strong> turns the knot at each end on or off.</li>
+<li><strong>Link Pitch:</strong> for chains only. It has no effect on ropes.</li>
+</ul>
+<h3>Change the color</h3>
+<ol>
+<li>Create a Material Instance from <code>M_AbyssRope</code>.</li>
+<li>Adjust <strong>RopeColor</strong>, <strong>GrooveColor</strong>, <strong>TwistDepth</strong> and <strong>FiberAmount</strong>.</li>
+<li>Assign the instance to the <strong>Cable</strong>, <strong>StartKnot</strong> and <strong>EndKnot</strong> components.</li>
+</ol>
+<p>In the editor, the end knot of a rope touching the floor can appear slightly apart from the rope. It lines up when you play.</p>
+<h2 data-s="hang-anything" tabindex="-1">Hang anything from the end</h2>
+<p><img loading="lazy" width="1600" height="900" alt="Hanging hook, blade and shrouded body" src="media/s4_hanging_props.webp" /></p>
+<p>Turn on <strong>Hang From Ceiling</strong>, then set one of these options. If you set more than one, the higher row wins.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>Option</th>
+<th>What it hangs</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hang Actor</strong></td>
+<td>An actor placed in the level</td>
+<td>Mobility set to Movable. It moves to the chain end</td>
+</tr>
+<tr>
+<td><strong>Hang Skeletal Mesh</strong></td>
+<td>A character mesh, as a ragdoll</td>
+<td>A Physics Asset</td>
+</tr>
+<tr>
+<td><strong>Hang Mesh</strong></td>
+<td>A static mesh</td>
+<td>Its pivot becomes the attach point</td>
+</tr>
+</tbody>
+</table>
+<p>The included props are in <code>Meshes/Hang</code>: <code>SM_Hang_Hook</code>, <code>SM_Hang_Spear</code>, <code>SM_Hang_Blade</code>, <code>SM_Hang_NailBar</code> and <code>SM_Hang_ShroudBody</code>.</p>
+<h3>Replace the body with a character you own</h3>
+<ol>
+<li>Clear <strong>Hang Mesh</strong> and put your character in <strong>Hang Skeletal Mesh</strong>. For a rigid mesh, use <strong>Hang Mesh</strong> instead.</li>
+<li>In <strong>Hang Bone</strong>, type the bone the chain holds. On the Unreal mannequin, try <code>foot_l</code>, <code>hand_r</code> or <code>spine_03</code>.</li>
+<li>Set the starting pose with <strong>Hang Rotation</strong>. To hang by the ankle, use a Roll of 180.</li>
+</ol>
+<p>The bone needs a body in the Physics Asset.</p>
+<h3>Fine-tune</h3>
+<ul>
+<li><strong>Hang Offset:</strong> moves the attach point. If a mesh has its pivot at the bottom, raise Z by the mesh’s height.</li>
+<li><strong>Hang Scale:</strong> size. It does not affect Hang Actor.</li>
+<li><strong>Hang Mass:</strong> weight in kg, or 0 for automatic. Heavier objects are harder to push. About 180 feels heavy for the shrouded body. Use 0 for character meshes.</li>
+<li><strong>Damping:</strong> higher values stop the swinging sooner.</li>
+<li><strong>Hang Physics:</strong> when off, the object follows the chain end without weight. This suits lamps and other decoration.</li>
+</ul>
+<p>Hanging objects block the player and can be pushed. If one is buried in the floor it may bounce, so shorten <strong>Chain Length</strong> to lift it clear.</p>
+<h2 data-s="cinematics" tabindex="-1">Use in cinematics</h2>
+<p>Chains and ropes react to characters and objects moved by Sequencer. This was checked with a Movie Render Queue render in UE 5.4.</p>
+<ol>
+<li>Set the moving object’s Mobility to Movable and its collision to BlockAllDynamic.</li>
+<li>Animate it in Sequencer.</li>
+<li>In the Anti-aliasing settings of Movie Render Queue, set <strong>Engine Warm Up Count</strong> to about 90. Chains and ropes settle before the first frame.</li>
+<li>Render.</li>
+</ol>
+<p>Chains do not move when you scrub or play Sequencer in the editor alone. Press Play or render to see them react. The motion is physics-based, so it can differ slightly between renders.</p>
+<h3>If a hanging ragdoll flies up in the render</h3>
+<p>Movie Render Queue can run one extremely short frame when warm-up ends, and that frame can throw a hanging ragdoll upward. To prevent it:</p>
+<ol>
+<li>Close the editor and open <code>Config/DefaultEngine.ini</code> in your project.</li>
+<li>Add the two lines below. If the section already exists, add only the second line to it.</li>
+<li>Open the project and render again.</li>
+</ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>[/Script/Engine.PhysicsSettings]
+MinPhysicsDeltaTime=0.001
+</code></pre></div>
+<p>Edit the file directly, because Project Settings limits this value to 0.0001. This fix was checked in UE 5.4. Normal gameplay does not need it.</p>
+<h2 data-s="options" tabindex="-1">Settings</h2>
+<h3>Chain and rope</h3>
+<table class="stack">
+<thead>
+<tr>
+<th>Category</th>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain Connection</td>
+<td>Start Actor / End Actor</td>
+<td>None</td>
+<td>The two actors to connect</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>End Point</td>
+<td>500, 0, 0</td>
+<td>End location when End Actor is empty</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>Start Offset / End Offset</td>
+<td>0</td>
+<td>Moves the attach points</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>Hang From Ceiling</td>
+<td>Off</td>
+<td>Leaves one end free</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>Snap To Ceiling</td>
+<td>On</td>
+<td>Attaches to the ceiling above</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Chain Length</td>
+<td>600 cm</td>
+<td>Length when hanging</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Slack Percent</td>
+<td>15</td>
+<td>Sag between two points</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Link Pitch</td>
+<td>9.6</td>
+<td>Link spacing. Change only with a custom link mesh</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Link Scale</td>
+<td>1</td>
+<td>Link size, or a width multiplier on ropes</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Damping</td>
+<td>1.2</td>
+<td>How soon swinging stops</td>
+</tr>
+<tr>
+<td>Hanging</td>
+<td>Hang Mass</td>
+<td>0 (automatic)</td>
+<td>Weight of the hanging object</td>
+</tr>
+<tr>
+<td>Hanging</td>
+<td>Hang Physics</td>
+<td>On</td>
+<td>Physics on the hanging object</td>
+</tr>
+<tr>
+<td>Rope</td>
+<td>Rope Width</td>
+<td>5 cm</td>
+<td>Rope thickness</td>
+</tr>
+<tr>
+<td>Rope</td>
+<td>Show Knots</td>
+<td>On</td>
+<td>Knots at both ends</td>
+</tr>
+</tbody>
+</table>
+<h3>Multi anchor</h3>
+<table class="stack">
+<thead>
+<tr>
+<th>Category</th>
+<th>Setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain Settings</td>
+<td>Chain Class</td>
+<td>BP_AbyssChain</td>
+</tr>
+<tr>
+<td>Chain Settings</td>
+<td>Slack Min / Slack Max</td>
+<td>6 / 14</td>
+</tr>
+<tr>
+<td>Chain Settings</td>
+<td>Link Scale</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Anchor Class</td>
+<td>StaticMeshActor</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Anchor Tag</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Max Anchor Size</td>
+<td>400 cm</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Anchor Height</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Web Mode</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Web Density</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Max Distance</td>
+<td>1000 cm</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Seed</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Values under <strong>Internal</strong> fill in automatically, so leave them as they are. In the multi anchor, <strong>Spawned</strong> is the list of chains it has built.</p>
+<h2 data-s="performance" tabindex="-1">Performance</h2>
+<p>A chain at rest skips its link update and resumes as soon as it moves 0.1 cm. Off-screen chains only run their physics.</p>
+<p>A packaged UE 5.4 build of <code>L_AbyssShowcase</code> (54 chains and ropes) ran at 6.4 ms per frame at 1920×1080 once the chains had settled. Results depend on your hardware.</p>
+<h2 data-s="troubleshooting" tabindex="-1">Troubleshooting</h2>
+<table class="pair">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The multi anchor builds nothing</td>
+<td>Check that <strong>Chain Class</strong> is set, the actors are inside the box, and <strong>Anchor Class</strong> and <strong>Max Anchor Size</strong> match them</td>
+</tr>
+<tr>
+<td>A chain does not update after you move an actor in the editor</td>
+<td>Nudge the chain, or click <strong>Build Chains</strong> again</td>
+</tr>
+<tr>
+<td>Changing Link Scale during play does not affect a chain at rest</td>
+<td>Call the <strong>Rebuild Chain</strong> function from Blueprint</td>
+</tr>
+<tr>
+<td>A hanging object bounces</td>
+<td>Shorten <strong>Chain Length</strong> to keep it clear of floors and walls</td>
+</tr>
+<tr>
+<td>A hanging object falls to the floor</td>
+<td>Clear Component Name 1 on the <strong>PayloadJoint</strong> component</td>
+</tr>
+<tr>
+<td>A character mesh drops slightly at the start</td>
+<td>This is normal. It dips 2 to 12 cm, then returns to about 1 cm</td>
+</tr>
+</tbody>
+</table>
+<h2 data-s="support" tabindex="-1">Support</h2>
+<ul>
+<li><strong>Engine:</strong> Unreal Engine 5.4 to 5.9, tested on Windows.</li>
+<li><strong>Game type:</strong> made for single-player games.</li>
+<li><strong>Tested versions:</strong> 5.4.4, 5.5.4, 5.6.1, 5.7.4, 5.8.4 and 5.9.0 (December 2026)</li>
+</ul></article><article class="md ko" lang="ko"><p>ABYSS Chain &amp; Rope는 처지고, 캐릭터가 부딪히면 흔들리고, 끝에 무엇이든 매달 수 있는 체인과 밧줄입니다. 블루프린트로만 만든 콘텐츠 팩이며 언리얼 엔진 5.4부터 5.9까지 지원합니다.</p>
+<h2 data-s="why" tabindex="-1">만든 이유</h2>
+<p>첫 버전은 개발 중인 게임 〈콩쥐전〉에 쓰려고 2025년 11월에 만들었고, 콩쥐전에 넣어 사용해 왔습니다. 이 팩은 그 경험을 바탕으로 2026년 12월에 새로 만들어 기능을 크게 넓힌 버전입니다. 언리얼 엔진 5.4부터 5.9까지 6개 버전에서 시험했습니다.</p>
+<h2 data-s="quick-start" tabindex="-1">빠른 시작</h2>
+<ol>
+<li><code>Content/AbyssChainRope/Maps</code>의 <code>L_AbyssShowcase</code>를 열고 플레이합니다. 날아다니는 기본 카메라로 체인에 부딪히면 흔들립니다.</li>
+<li>여러분의 레벨에는 <code>Content/AbyssChainRope/Blueprints</code>의 블루프린트 셋 중 하나를 끌어다 놓습니다.</li>
+<li>디테일 창에서 값을 정합니다. 값 이름에 마우스를 올리면 짧은 영어 설명이 나옵니다.</li>
+</ol>
+<table class="pair">
+<thead>
+<tr>
+<th>블루프린트</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BP_AbyssChain</code></td>
+<td>체인 한 줄: 액터 두 개를 잇거나 천장에서 내려옴</td>
+</tr>
+<tr>
+<td><code>BP_AbyssRope</code></td>
+<td>밧줄 한 줄: 사용법은 체인과 같음</td>
+</tr>
+<tr>
+<td><code>BP_AbyssChainMulti</code></td>
+<td>여러 줄을 한 번에 자동으로 연결</td>
+</tr>
+</tbody>
+</table>
+<h2 data-s="maps" tabindex="-1">예제 맵</h2>
+<p><img loading="lazy" width="1600" height="900" alt="체인과 밧줄이 있는 전시용 지하 감옥" src="media/s1_hall.webp" /></p>
+<table class="pair">
+<thead>
+<tr>
+<th>맵</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L_AbyssShowcase</code></td>
+<td>지하 감옥 한 곳에 모든 기능. 체인과 밧줄 54개</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_TwoActors</code></td>
+<td>연결 체인과 천장 체인</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_MultiAnchor</code></td>
+<td>자동 한 줄과 거미줄</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_Ropes</code></td>
+<td>연결 밧줄, 천장 밧줄, 자동 연결</td>
+</tr>
+<tr>
+<td><code>L_AbyssExample_Hanging</code></td>
+<td>갈고리, 창, 칼날, 못 박힌 철봉, 천에 감싼 시체</td>
+</tr>
+</tbody>
+</table>
+<p>걸어 다니는 캐릭터는 들어 있지 않습니다. 여러분이 소유하신 캐릭터로 시험하려면 World Settings에서 Game Mode를 지정합니다.</p>
+<h2 data-s="two-actors" tabindex="-1">액터 두 개를 한 줄로 연결</h2>
+<p><img loading="lazy" width="1600" height="900" alt="두 벽 사이를 잇는 체인" src="media/s5_link_actors.webp" /></p>
+<ol>
+<li><code>BP_AbyssChain</code>을 레벨에 놓습니다. 위치는 상관없습니다.</li>
+<li><strong>Start Actor</strong> 옆 스포이트를 누르고 첫 번째 액터를 클릭합니다.</li>
+<li><strong>End Actor</strong> 옆 스포이트를 누르고 두 번째 액터를 클릭합니다.</li>
+<li><strong>Hang From Ceiling</strong>은 꺼 둡니다.</li>
+</ol>
+<p>아래 값으로 조절합니다.</p>
+<ul>
+<li><strong>처짐:</strong> <strong>Slack Percent</strong>가 0~1이면 거의 팽팽하고, 12 정도면 자연스럽게 처집니다.</li>
+<li><strong>붙는 위치:</strong> 기본은 액터의 피벗입니다. <strong>Start Offset</strong>과 <strong>End Offset</strong>으로 옮깁니다.</li>
+<li><strong>크기를 바꾼 액터:</strong> 오프셋에 액터 스케일이 곱해집니다. 높이 스케일이 2.5인 기둥에 Z 40을 넣으면 100cm입니다.</li>
+<li><strong>끝 액터가 없을 때:</strong> 뷰포트의 <strong>End Point</strong> 위젯을 끌어 끝점을 정합니다.</li>
+<li><strong>움직이는 액터:</strong> 플레이 중에는 끝이 따라갑니다. 에디터에서 액터를 옮겼다면 체인을 살짝 움직여 갱신합니다.</li>
+</ul>
+<h2 data-s="ceiling" tabindex="-1">천장에서 내려오는 체인</h2>
+<p><img loading="lazy" width="1600" height="900" alt="천장에서 내려온 체인" src="media/s6_ceiling_chains.webp" /></p>
+<ol>
+<li><code>BP_AbyssChain</code>을 천장 아래에 놓습니다.</li>
+<li><strong>Hang From Ceiling</strong>을 켭니다.</li>
+<li><strong>Chain Length</strong>에 길이를 cm로 넣습니다.</li>
+</ol>
+<p>알아 두면 좋습니다.</p>
+<ul>
+<li><strong>Snap To Ceiling</strong>이 켜져 있으면 위쪽 50m 안의 첫 표면에 자동으로 붙습니다. 끄면 놓은 위치에서 바로 내려옵니다.</li>
+<li>바닥까지의 거리보다 길면 남는 부분이 바닥에 눕습니다. 뭉친 더미는 만들지 않습니다.</li>
+</ul>
+<p>체인과 밧줄은 플레이어를 막지 않고 밀려나기만 합니다.</p>
+<h2 data-s="multi-anchor" tabindex="-1">멀티앵커로 자동 연결</h2>
+<p><img loading="lazy" width="1600" height="900" alt="쇠기둥 사이를 거미줄처럼 이은 체인" src="media/s2_multi_anchor.webp" /></p>
+<ol>
+<li><code>BP_AbyssChainMulti</code>를 레벨에 놓습니다.</li>
+<li><strong>AnchorBox</strong>의 Box Extent를 키워 연결할 액터들을 감쌉니다.</li>
+<li>디테일 창의 <strong>Build Chains</strong> 버튼을 누릅니다. 지울 때는 <strong>Clear Chains</strong>를 누릅니다.</li>
+</ol>
+<p>액터를 옮기거나 추가했다면 <strong>Build Chains</strong>를 다시 누릅니다.</p>
+<h3>연결 모양</h3>
+<ul>
+<li><strong>Web Mode 끔:</strong> 가까운 순서로 한 줄을 잇습니다. 시작은 박스의 -X 쪽 끝이며, 박스를 돌리면 시작 쪽이 바뀝니다.</li>
+<li><strong>Web Mode 켬:</strong> 거미줄로 잇습니다. <strong>Web Density</strong>로 양을, <strong>Seed</strong>로 모양을 바꿉니다.</li>
+<li><strong>Max Distance</strong>보다 먼 액터끼리는 잇지 않습니다.</li>
+<li>박스 안에 액터가 두 개면 한 줄만 생기고, 오프셋을 직접 넣을 필요가 없습니다.</li>
+</ul>
+<h3>연결할 액터 고르기</h3>
+<ul>
+<li><strong>Anchor Class:</strong> 기본은 StaticMeshActor입니다. 블루프린트로 만든 기둥이면 Actor나 그 블루프린트로 바꿉니다.</li>
+<li><strong>Anchor Tag:</strong> 태그를 넣으면 그 태그가 있는 액터만 잇습니다.</li>
+<li><strong>제외:</strong> 빼고 싶은 액터에는 <code>AbyssIgnore</code> 태그를 답니다.</li>
+<li><strong>Max Anchor Size:</strong> 이보다 큰 바닥과 벽은 자동으로 빠집니다. 기본은 400cm입니다.</li>
+<li><strong>Anchor Height:</strong> 한 줄 모드에서 붙는 높이입니다. 0은 바닥, 1은 꼭대기입니다. 거미줄은 높이를 무작위로 고릅니다.</li>
+</ul>
+<h3>체인 종류</h3>
+<p><strong>Chain Class</strong>에 <code>BP_AbyssChain</code>을 넣으면 체인, <code>BP_AbyssRope</code>를 넣으면 밧줄이 됩니다. 비워 두면 만들어지지 않습니다. <strong>Slack Min</strong>과 <strong>Slack Max</strong>는 처짐의 무작위 범위입니다.</p>
+<h2 data-s="ropes" tabindex="-1">밧줄</h2>
+<p><img loading="lazy" width="1600" height="900" alt="지하 감옥을 가로지르는 밧줄" src="media/s3_ropes.webp" /></p>
+<p><code>BP_AbyssRope</code>는 체인과 똑같이 연결하고 매답니다. <strong>Chain Length</strong>는 밧줄 길이가 됩니다.</p>
+<ul>
+<li><strong>Rope Width:</strong> 굵기(cm)이며 기본은 5입니다. 꼬임 무늬는 굵기와 길이에 맞춰 자동으로 조절됩니다.</li>
+<li><strong>Link Scale:</strong> 굵기에 곱해집니다.</li>
+<li><strong>Show Knots:</strong> 양 끝의 매듭을 켜고 끕니다.</li>
+<li><strong>Link Pitch:</strong> 체인 전용이라 밧줄에는 영향이 없습니다.</li>
+</ul>
+<h3>색 바꾸기</h3>
+<ol>
+<li><code>M_AbyssRope</code>로 머티리얼 인스턴스를 만듭니다.</li>
+<li><strong>RopeColor</strong>, <strong>GrooveColor</strong>, <strong>TwistDepth</strong>(꼬임 깊이), <strong>FiberAmount</strong>(섬유 결)를 바꿉니다.</li>
+<li>인스턴스를 <strong>Cable</strong>, <strong>StartKnot</strong>, <strong>EndKnot</strong> 세 컴포넌트에 지정합니다.</li>
+</ol>
+<p>에디터에서는 바닥에 닿은 밧줄의 끝 매듭이 조금 떨어져 보일 수 있습니다. 플레이하면 정확히 붙습니다.</p>
+<h2 data-s="hang-anything" tabindex="-1">끝에 무엇이든 매달기</h2>
+<p><img loading="lazy" width="1600" height="900" alt="매달린 갈고리, 칼날, 천에 감싼 시체" src="media/s4_hanging_props.webp" /></p>
+<p><strong>Hang From Ceiling</strong>을 켠 체인이나 밧줄의 끝에 아래 셋 중 하나를 지정합니다. 여러 개를 넣으면 표의 위쪽이 우선입니다.</p>
+<table class="stack">
+<thead>
+<tr>
+<th>설정</th>
+<th>매달 것</th>
+<th>조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hang Actor</strong></td>
+<td>레벨에 놓인 액터</td>
+<td>Mobility가 Movable이어야 함. 체인 끝으로 옮겨짐</td>
+</tr>
+<tr>
+<td><strong>Hang Skeletal Mesh</strong></td>
+<td>캐릭터 메시(관절이 흔들림)</td>
+<td>피직스 에셋 필요</td>
+</tr>
+<tr>
+<td><strong>Hang Mesh</strong></td>
+<td>스태틱 메시</td>
+<td>피벗이 걸리는 지점이 됨</td>
+</tr>
+</tbody>
+</table>
+<p>기본 소품은 <code>Meshes/Hang</code> 폴더에 있습니다: <code>SM_Hang_Hook</code>(갈고리), <code>SM_Hang_Spear</code>(창), <code>SM_Hang_Blade</code>(칼날), <code>SM_Hang_NailBar</code>(못 박힌 철봉), <code>SM_Hang_ShroudBody</code>(천에 감싼 시체).</p>
+<h3>시체를 여러분이 소유하신 캐릭터로 바꾸기</h3>
+<ol>
+<li><strong>Hang Mesh</strong>를 비우고 <strong>Hang Skeletal Mesh</strong>에 캐릭터를 넣습니다. 굳은 메시라면 <strong>Hang Mesh</strong>에 넣습니다.</li>
+<li><strong>Hang Bone</strong>에 체인이 걸릴 뼈 이름을 적습니다. 언리얼 마네킹이라면 <code>foot_l</code>, <code>hand_r</code>, <code>spine_03</code> 등입니다.</li>
+<li><strong>Hang Rotation</strong>으로 시작 자세를 맞춥니다. 발목으로 매달 때는 Roll 180입니다.</li>
+</ol>
+<p>피직스 에셋에 바디가 있는 뼈여야 합니다.</p>
+<h3>세부 조정</h3>
+<ul>
+<li><strong>Hang Offset:</strong> 걸리는 지점을 옮깁니다. 피벗이 바닥에 있는 메시라면 Z를 메시 높이만큼 올립니다.</li>
+<li><strong>Hang Scale:</strong> 크기입니다. Hang Actor에는 적용되지 않습니다.</li>
+<li><strong>Hang Mass:</strong> 무게(kg)이며 0이면 자동입니다. 무거울수록 덜 밀립니다. 천에 감싼 시체는 180 정도가 묵직하고, 캐릭터 메시는 0을 권장합니다.</li>
+<li><strong>Damping:</strong> 높일수록 흔들림이 빨리 멈춥니다.</li>
+<li><strong>Hang Physics:</strong> 끄면 무게 없이 체인 끝만 따라다닙니다. 조명 같은 장식에 알맞습니다.</li>
+</ul>
+<p>매달린 물체는 플레이어를 막고, 부딪히면 밀립니다. 물체가 바닥에 묻히면 튕길 수 있으니 <strong>Chain Length</strong>를 줄여 바닥에서 띄웁니다.</p>
+<h2 data-s="cinematics" tabindex="-1">시네마틱에 쓰기</h2>
+<p>시퀀서로 움직이는 캐릭터나 물체에 체인과 밧줄이 밀리고 흔들립니다. UE 5.4의 Movie Render Queue로 렌더링해 확인했습니다.</p>
+<ol>
+<li>부딪힐 물체의 Mobility를 Movable로, 충돌을 BlockAllDynamic으로 정합니다.</li>
+<li>시퀀서에서 물체를 움직입니다.</li>
+<li>Movie Render Queue의 Anti-aliasing 설정에서 <strong>Engine Warm Up Count</strong>를 90 정도로 정합니다. 체인과 밧줄이 자리 잡은 뒤 촬영이 시작됩니다.</li>
+<li>렌더링합니다.</li>
+</ol>
+<p>편집 화면에서 시퀀서만 재생하면 체인이 움직이지 않습니다. 플레이하거나 렌더링해서 확인합니다. 물리로 움직이므로 렌더링할 때마다 흔들림이 조금 다를 수 있습니다.</p>
+<h3>렌더링할 때 매달린 캐릭터가 위로 튕긴다면</h3>
+<p>무비 렌더 큐는 준비 구간이 끝날 때 아주 짧은 프레임을 한 번 넣을 수 있습니다. 이때 매달린 래그돌이 위로 튕길 수 있습니다. 막는 방법은 다음과 같습니다.</p>
+<ol>
+<li>에디터를 닫고 프로젝트의 <code>Config/DefaultEngine.ini</code>를 엽니다.</li>
+<li>아래 두 줄을 추가합니다. 같은 항목이 이미 있으면 둘째 줄만 그 아래에 넣습니다.</li>
+<li>프로젝트를 열고 다시 렌더링합니다.</li>
+</ol>
+<div class="code"><button type="button" class="copy">복사</button><pre><code>[/Script/Engine.PhysicsSettings]
+MinPhysicsDeltaTime=0.001
+</code></pre></div>
+<p>프로젝트 세팅 화면에서는 0.0001까지만 입력되므로 파일에 직접 적습니다. UE 5.4에서 확인했습니다. 일반 게임 플레이에는 필요 없습니다.</p>
+<h2 data-s="options" tabindex="-1">설정값 표</h2>
+<h3>체인과 밧줄</h3>
+<table class="stack">
+<thead>
+<tr>
+<th>분류</th>
+<th>설정</th>
+<th>기본값</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain Connection</td>
+<td>Start Actor / End Actor</td>
+<td>없음</td>
+<td>이을 두 액터</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>End Point</td>
+<td>500, 0, 0</td>
+<td>End Actor가 없을 때의 끝점</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>Start Offset / End Offset</td>
+<td>0</td>
+<td>붙는 위치 조정</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>Hang From Ceiling</td>
+<td>끔</td>
+<td>한쪽 끝을 풀어 매달기</td>
+</tr>
+<tr>
+<td>Chain Connection</td>
+<td>Snap To Ceiling</td>
+<td>켬</td>
+<td>위쪽 천장에 자동으로 붙기</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Chain Length</td>
+<td>600cm</td>
+<td>매달 때의 길이</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Slack Percent</td>
+<td>15</td>
+<td>두 점 사이의 처짐</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Link Pitch</td>
+<td>9.6</td>
+<td>고리 간격. 고리 메시를 바꿀 때만 수정</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Link Scale</td>
+<td>1</td>
+<td>고리 크기, 밧줄은 굵기 배율</td>
+</tr>
+<tr>
+<td>Chain Shape</td>
+<td>Damping</td>
+<td>1.2</td>
+<td>흔들림이 멈추는 속도</td>
+</tr>
+<tr>
+<td>Hanging</td>
+<td>Hang Mass</td>
+<td>0 (자동)</td>
+<td>매달린 물체의 무게</td>
+</tr>
+<tr>
+<td>Hanging</td>
+<td>Hang Physics</td>
+<td>켬</td>
+<td>매달린 물체의 물리</td>
+</tr>
+<tr>
+<td>Rope</td>
+<td>Rope Width</td>
+<td>5cm</td>
+<td>밧줄 굵기</td>
+</tr>
+<tr>
+<td>Rope</td>
+<td>Show Knots</td>
+<td>켬</td>
+<td>양 끝 매듭</td>
+</tr>
+</tbody>
+</table>
+<h3>멀티앵커</h3>
+<table class="stack">
+<thead>
+<tr>
+<th>분류</th>
+<th>설정</th>
+<th>기본값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain Settings</td>
+<td>Chain Class</td>
+<td>BP_AbyssChain</td>
+</tr>
+<tr>
+<td>Chain Settings</td>
+<td>Slack Min / Slack Max</td>
+<td>6 / 14</td>
+</tr>
+<tr>
+<td>Chain Settings</td>
+<td>Link Scale</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Anchor Class</td>
+<td>StaticMeshActor</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Anchor Tag</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Max Anchor Size</td>
+<td>400cm</td>
+</tr>
+<tr>
+<td>Anchor Search</td>
+<td>Anchor Height</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Web Mode</td>
+<td>끔</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Web Density</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Max Distance</td>
+<td>1000cm</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>Seed</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Internal</strong> 분류는 자동으로 채워지므로 고치지 않습니다. 멀티앵커의 <strong>Spawned</strong>는 만든 체인을 기억하는 목록입니다.</p>
+<h2 data-s="performance" tabindex="-1">성능</h2>
+<p>멈춘 체인은 고리를 다시 계산하지 않아 가볍고, 0.1cm 이상 움직이면 바로 다시 계산합니다. 화면 밖 체인은 물리만 계산합니다.</p>
+<p><code>L_AbyssShowcase</code>(체인과 밧줄 54개)를 UE 5.4, 1920×1080으로 패키징해 재면 체인이 멈춘 뒤 한 프레임이 6.4ms였습니다. 결과는 컴퓨터에 따라 다릅니다.</p>
+<h2 data-s="troubleshooting" tabindex="-1">문제 해결</h2>
+<table class="pair">
+<thead>
+<tr>
+<th>증상</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>멀티앵커가 아무것도 만들지 않음</td>
+<td><strong>Chain Class</strong>가 비었는지, 액터가 박스 안에 있는지, <strong>Anchor Class</strong>와 <strong>Max Anchor Size</strong>가 맞는지 확인</td>
+</tr>
+<tr>
+<td>에디터에서 액터를 옮겼는데 체인이 그대로임</td>
+<td>체인을 살짝 움직이거나 <strong>Build Chains</strong>를 다시 누름</td>
+</tr>
+<tr>
+<td>플레이 중 Link Scale을 바꿔도 멈춘 체인이 그대로임</td>
+<td>블루프린트에서 <strong>Rebuild Chain</strong> 함수를 호출</td>
+</tr>
+<tr>
+<td>매달린 물체가 튕김</td>
+<td><strong>Chain Length</strong>를 줄여 바닥이나 벽에서 띄움</td>
+</tr>
+<tr>
+<td>매달린 물체가 바닥으로 떨어짐</td>
+<td><strong>PayloadJoint</strong> 컴포넌트의 Component Name 1을 비움</td>
+</tr>
+<tr>
+<td>캐릭터 메시가 시작할 때 조금 처짐</td>
+<td>정상. 2~12cm 내려갔다가 약 1cm로 돌아옴</td>
+</tr>
+</tbody>
+</table>
+<h2 data-s="support" tabindex="-1">지원 범위</h2>
+<ul>
+<li><strong>엔진:</strong> 언리얼 엔진 5.4~5.9. Windows에서 시험했습니다.</li>
+<li><strong>게임 종류:</strong> 싱글 플레이 게임용입니다.</li>
+<li><strong>시험한 버전:</strong> 5.4.4, 5.5.4, 5.6.1, 5.7.4, 5.8.4, 5.9.0 (2026년 12월)</li>
+</ul></article></div></div>
+</main>
+
+<style>.foot{border-top:1px solid var(--line);padding-block:32px;color:var(--soft);font-size:15px}.foot .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.foot b{color:var(--ink);margin-right:auto}.foot a{display:inline-flex;align-items:center;min-height:44px}</style>
+<footer class="foot"><div class="in"><b>ABYSS Chain & Rope</b><span>Unreal Engine 5.4–5.9</span><a href="#intro">소개</a><a href="#guide">User guide</a><a data-fab href="https://www.fab.com/search?q=ABYSS%20Chain%20%26%20Rope" target="_blank" rel="noopener">Fab</a></div></footer>
+
+<script>
+{
+const R=document.documentElement,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+for(const t of all('.stack')){const h=all('th',t).map(e=>e.textContent);for(const r of all('tbody tr',t))[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let view='';
+const vids=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!calm)e.target.play().catch(()=>{});else e.target.pause()},{threshold:.25});
+all('video[data-auto]').forEach(v=>{if(calm)v.controls=v.getAttribute('aria-hidden')!=='true';vids.observe(v)});
+const lang=(l,save)=>{R.dataset.g=l;all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));if(save)try{localStorage.setItem('abyss-lang',l)}catch{}};
+let first=/^ko/.test(navigator.language)?'ko':'en';try{first=localStorage.getItem('abyss-lang')||first}catch{}
+lang(first==='ko'?'ko':'en');
+const target=h=>document.querySelector(`.md.${R.dataset.g} [data-s="${CSS.escape(h)}"]`);
+const route=()=>{const h=location.hash.slice(1),t=h&&target(h),v=h==='guide'||t?'guide':'intro',same=v===view;view=v;
+ $('v-intro').hidden=v!=='intro';$('v-guide').hidden=v!=='guide';
+ all('.nav nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='guide'&&!t||h==='intro'||!same&&!t&&h!=='film')scrollTo(0,0);else if(t)t.scrollIntoView();else if(h==='film')$('film').scrollIntoView()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}});
+addEventListener('hashchange',route);
+all('.lang button').forEach(b=>b.onclick=()=>{const heads=all(`.md.${R.dataset.g} [data-s]`),cur=heads.filter(h=>h.getBoundingClientRect().top<160).pop();lang(b.dataset.l,1);if(cur)target(cur.dataset.s).scrollIntoView()});
+const spy=()=>{if(view!=='guide')return;const c=all(`.md.${R.dataset.g} [data-s]`).filter(h=>h.getBoundingClientRect().top<170).pop();all('.toc a').forEach(a=>a.classList.toggle('on',!!c&&a.hash==='#'+c.dataset.s))};
+addEventListener('scroll',spy,{passive:true});
+all('.copy').forEach(b=>b.onclick=async()=>{const o=b.dataset.o||=b.textContent;try{await navigator.clipboard.writeText(b.parentNode.querySelector('pre').textContent.trim());b.textContent=R.dataset.g==='ko'?'복사됨':'Copied'}catch{b.textContent=R.dataset.g==='ko'?'직접 선택하세요':'Select it by hand'}setTimeout(()=>b.textContent=o,1800)});
+const G=$('gal'),step=d=>G.scrollBy({left:d*(G.firstElementChild.offsetWidth+16),behavior:calm?'auto':'smooth'});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);G.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};
+route();
+}
+</script></body></html>

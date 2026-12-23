@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {
+      "id": "toon",
+      "title": {
+        "ko": "Toon One-Click",
+        "en": "Toon One-Click"
+      },
+      "summary": {
+        "ko": "원클릭 카툰 셰이딩",
+        "en": "Cartoon shading"
+      },
+      "thumbnail": "assets/plugins/toon-cover.webp",
+      "detailPath": "software#toon",
+      "saleStatus": "on_sale",
+      "store": {
+        "platform": "Fab",
+        "url": "https://www.fab.com/listings/a6f575de-677e-40d2-8c98-67d62f8eab09"
+      },
+      "manuals": {
+        "ko": "docs/toon/ToonOneClick_UserGuide_KO",
+        "en": "docs/toon/ToonOneClick_UserGuide_EN"
+      },
+      "published": true,
+      "home": {
+        "show": true,
+        "order": 10,
+        "cssClass": "toon",
+        "title": {
+          "ko": "Toon One-Click",
+          "en": "Toon One-Click"
+        }
+      }
+    },
+    {
+      "id": "keasy",
+      "title": {
+        "ko": "KeasyCAmeraONE",
+        "en": "KeasyCAmeraONE"
+      },
+      "summary": {
+        "ko": "절차적 카메라 플러그인",
+        "en": "Procedural camera tools"
+      },
+      "thumbnail": "assets/plugins/keasy-cover-v46.webp",
+      "detailPath": "keasycameraone",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {
+        "ko": "docs/keasycameraone/#ko",
+        "en": "docs/keasycameraone/#en"
+      },
+      "published": true,
+      "home": {
+        "show": true,
+        "order": 20,
+        "cssClass": "camera",
+        "title": {
+          "ko": "KeasyCAmeraONE",
+          "en": "KeasyCAmeraONE"
+        }
+      }
+    },
+    {
+      "id": "abyssweave",
+      "title": {
+        "ko": "AbyssWeave",
+        "en": "AbyssWeave"
+      },
+      "summary": {
+        "ko": "천 · 깃발 · 현수막 생성",
+        "en": "Procedural cloth & flags"
+      },
+      "thumbnail": "assets/plugins/abyssweave-cover.jpg",
+      "detailPath": "abyssweave",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {
+        "ko": "docs/abyssweave/index.html?lang=ko",
+        "en": "docs/abyssweave/index.html?lang=en"
+      },
+      "published": true
+    },
+    {
+      "id": "abyss",
+      "title": {
+        "ko": "AbyssBlast",
+        "en": "AbyssBlast"
+      },
+      "summary": {
+        "ko": "수중 폭발 · Niagara VFX",
+        "en": "Underwater explosion · Niagara VFX"
+      },
+      "thumbnail": "docs/abyssblast/img/cover.jpg",
+      "detailPath": "vfx",
+      "saleStatus": "on_sale",
+      "store": {
+        "platform": "Fab",
+        "url": "https://www.fab.com/listings/22e84e8e-7683-4977-816f-a6205792d542"
+      },
+      "manuals": {
+        "ko": "docs/abyssblast/#ko",
+        "en": "docs/abyssblast/#en"
+      },
+      "published": true,
+      "home": {
+        "show": true,
+        "order": 30,
+        "cssClass": "abyss",
+        "title": {
+          "ko": "AbyssBlast · VFX 에셋",
+          "en": "AbyssBlast · VFX Assets"
+        }
+      }
+    },
+    {
+      "id": "skystrike",
+      "title": {
+        "ko": "Abyss Sky Strike",
+        "en": "Abyss Sky Strike"
+      },
+      "summary": {
+        "ko": "운석 · 미사일 · 낙하 파편",
+        "en": "Meteor · Missile · Debris Shower"
+      },
+      "thumbnail": "assets/vfx/abyss-sky-strike.webp?v=52",
+      "detailPath": "abyssskystrike",
+      "saleStatus": "on_sale",
+      "store": {
+        "platform": "Fab",
+        "url": "https://www.fab.com/listings/6510b3a3-713d-46ae-b357-7a4868dc4f18"
+      },
+      "manuals": {
+        "ko": "docs/abyssskystrike/index.html#ko",
+        "en": "docs/abyssskystrike/index.html#en"
+      },
+      "published": true,
+      "home": {
+        "show": true,
+        "order": 40,
+        "cssClass": "skystrike",
+        "title": {
+          "ko": "Abyss Sky Strike",
+          "en": "Abyss Sky Strike"
+        }
+      }
+    },
+    {
+      "id": "blender",
+      "title": {
+        "ko": "Blender 카툰 셰이딩 애드온",
+        "en": "Blender toon shading add-on"
+      },
+      "summary": {
+        "ko": "",
+        "en": ""
+      },
+      "thumbnail": "",
+      "detailPath": "software#blender",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Blender 마켓",
+        "url": ""
+      },
+      "manuals": {},
+      "published": true,
+      "pendingText": "판매 예정"
+    },
+    {
+      "id": "chaos",
+      "title": {
+        "ko": "Chaos Tools",
+        "en": "Chaos Tools"
+      },
+      "summary": {
+        "ko": "",
+        "en": ""
+      },
+      "thumbnail": "",
+      "detailPath": "software#chaos",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {},
+      "published": true,
+      "pendingText": "판매 예정"
+    },
+    {
+      "id": "abyss-chain-rope",
+      "title": {
+        "ko": "ABYSS CHAIN & ROPE",
+        "en": "ABYSS CHAIN & ROPE"
+      },
+      "summary": {
+        "ko": "게임에 최적화된 물리적용 쇠사슬과 밧줄",
+        "en": ""
+      },
+      "thumbnail": "assets/uploads/abyss-thumbnail-cac3ad51.jpg",
+      "detailPath": "",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {},
+      "published": true,
+      "home": {
+        "show": false,
+        "order": 50,
+        "color": "#b38b1e",
+        "title": {
+          "ko": "ABYSS CHAIN & ROPE",
+          "en": "ABYSS CHAIN & ROPE"
+        }
+      },
+      "page": {
+        "blocks": [
+          {
+            "type": "html",
+            "published": true,
+            "url": "embeds/abyss-chain-rope-website-7877f956/index.html",
+            "title": {
+              "ko": "",
+              "en": ""
+            },
+            "full": true
+          }
+        ],
+        "hideIntro": true
+      }
+    }
+  ]
+}

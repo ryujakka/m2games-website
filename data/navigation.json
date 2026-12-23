@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "main": [
+    {
+      "id": "studio",
+      "type": "link",
+      "label": {
+        "ko": "회사 소개",
+        "en": "About"
+      },
+      "href": "studio",
+      "published": true
+    },
+    {
+      "id": "games",
+      "type": "link",
+      "label": {
+        "ko": "프로젝트",
+        "en": "Projects"
+      },
+      "href": "games",
+      "published": true
+    },
+    {
+      "id": "software",
+      "type": "link",
+      "label": {
+        "ko": "소프트웨어",
+        "en": "Software"
+      },
+      "href": "software",
+      "published": true
+    },
+    {
+      "id": "plugin",
+      "type": "group",
+      "label": {
+        "ko": "상용 플러그인",
+        "en": "Commercial plugins"
+      },
+      "panelId": "m2-plugin-panel",
+      "published": true,
+      "items": [
+        {
+          "type": "product",
+          "product": "toon"
+        },
+        {
+          "type": "product",
+          "product": "keasy"
+        },
+        {
+          "type": "product",
+          "product": "abyssweave"
+        },
+        {
+          "type": "product",
+          "product": "abyss-chain-rope"
+        }
+      ]
+    },
+    {
+      "id": "abyss",
+      "type": "group",
+      "label": {
+        "ko": "Abyss VFX",
+        "en": "Abyss VFX"
+      },
+      "panelId": "m2-abyss-panel",
+      "cssClass": "m2-abyss-nav",
+      "published": true,
+      "items": [
+        {
+          "type": "product",
+          "product": "abyss"
+        },
+        {
+          "type": "product",
+          "product": "skystrike"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "type": "link",
+      "label": {
+        "ko": "개발 기술",
+        "en": "Technology"
+      },
+      "href": "technology",
+      "published": true
+    },
+    {
+      "id": "news",
+      "type": "link",
+      "label": {
+        "ko": "개발일지",
+        "en": "Dev Log"
+      },
+      "href": "news",
+      "published": true
+    },
+    {
+      "id": "report",
+      "type": "link",
+      "label": {
+        "ko": "버그 신고",
+        "en": "Bug Report"
+      },
+      "href": "report",
+      "published": true
+    },
+    {
+      "id": "acquisition",
+      "type": "link",
+      "label": {
+        "ko": "게임 매입 문의",
+        "en": "Game Acquisition"
+      },
+      "href": "acquisition",
+      "published": true
+    },
+    {
+      "id": "contact",
+      "type": "link",
+      "label": {
+        "ko": "문의",
+        "en": "Contact"
+      },
+      "href": "contact",
+      "published": true
+    }
+  ],
+  "kkongji": [
+    {
+      "id": "home",
+      "label": {
+        "ko": "홈"
+      },
+      "href": "kkongji",
+      "published": true
+    },
+    {
+      "id": "games",
+      "label": {
+        "ko": "게임 소개"
+      },
+      "href": "kkongji-details",
+      "published": true
+    },
+    {
+      "id": "characters",
+      "label": {
+        "ko": "등장인물"
+      },
+      "href": "characters",
+      "published": true
+    },
+    {
+      "id": "world",
+      "label": {
+        "ko": "세계관"
+      },
+      "href": "world",
+      "published": true
+    },
+    {
+      "id": "media",
+      "label": {
+        "ko": "미디어"
+      },
+      "href": "media",
+      "published": true
+    },
+    {
+      "id": "roadmap",
+      "label": {
+        "ko": "개발 로드맵"
+      },
+      "href": "roadmap",
+      "published": true
+    },
+    {
+      "id": "team",
+      "label": {
+        "ko": "전담 개발진"
+      },
+      "href": "kkongji-team",
+      "published": true
+    },
+    {
+      "id": "press",
+      "label": {
+        "ko": "보도 자료"
+      },
+      "href": "press",
+      "published": true
+    },
+    {
+      "id": "report",
+      "label": {
+        "ko": "버그 신고"
+      },
+      "href": "report",
+      "published": true
+    }
+  ]
+}
