@@ -237,6 +237,49 @@
         ],
         "hideIntro": true
       }
+    },
+    {
+      "id": "abysschaincombat",
+      "title": {
+        "ko": "ABYSS ChainCombat",
+        "en": "AbyssChainCombat"
+      },
+      "summary": {
+        "ko": "쇠사슬을 이용한 공격과 방어",
+        "en": ""
+      },
+      "thumbnail": "assets/uploads/07-chain-barricade-2893dec0.jpg",
+      "detailPath": "",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {},
+      "published": true,
+      "home": {
+        "show": false,
+        "order": 60,
+        "color": "#7389c9",
+        "title": {
+          "ko": "AbyssChainCombat",
+          "en": "AbyssChainCombat"
+        }
+      },
+      "page": {
+        "blocks": [
+          {
+            "type": "html",
+            "published": true,
+            "url": "embeds/abyss-chain-combat-homepage-f7189c71/index.html",
+            "title": {
+              "ko": "",
+              "en": ""
+            },
+            "full": true
+          }
+        ]
+      }
     }
   ]
 }

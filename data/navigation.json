@@ -56,6 +56,10 @@
         {
           "type": "product",
           "product": "abyss-chain-rope"
+        },
+        {
+          "type": "product",
+          "product": "abysschaincombat"
         }
       ]
     },
