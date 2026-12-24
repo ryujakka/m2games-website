@@ -1,4 +1,4 @@
-/* M2_SITE_VERSION=532 */
+/* M2_SITE_VERSION=534 */
 /* V53: data/*.json 에서 생성된 m2-data.js 를 화면에 연결한다.
    데이터가 없거나 잘못되면 HTML에 있는 기존 내용을 그대로 둔다. */
 (()=>{'use strict';
@@ -18,12 +18,22 @@ const live=p=>p.saleStatus==='on_sale'&&/^https:\/\//i.test(p.store&&p.store.url
 const statusOf=p=>STATUS[live(p)?'on_sale':p.saleStatus==='on_sale'?'coming_soon':p.saleStatus]||STATUS.coming_soon;
 const detail=p=>p.detailPath||'product?id='+encodeURIComponent(p.id);
 
+/* ---------- 브랜드 글자색: 상품 이름 속 'Abyss'만 색을 바꾼다 ---------- */
+const BR={word:'Abyss',color:'#ff7a2a',cards:false,pages:false,...(D.brand||{})};
+const brandRe=()=>!String(BR.word||'').trim()?null:new RegExp(String(BR.word).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+function brandHTML(text){const re=brandRe();if(!re)return esc(text);let o='',i=0;for(const m of String(text).matchAll(re)){o+=esc(text.slice(i,m.index))+`<span class="m2-brand">${esc(m[0])}</span>`;i=m.index+m[0].length}return o+esc(String(text).slice(i))}
+function brandCSS(){if(!brandRe()||document.getElementById('m2-brand-css'))return;const s=document.createElement('style');s.id='m2-brand-css';s.textContent=`.m2-brand{color:${/^#[0-9a-f]{6}$/i.test(BR.color)?BR.color:'#ff7a2a'}!important}`;document.head.append(s)}
+// 기존 Abyss 상품 소개 페이지의 큰 제목
+function brandPage(){const k=document.body.dataset.m2Page;if(!BR.pages||!brandRe()||!k||![...products.values()].some(p=>p.detailPath===k))return;
+ const h=[...document.querySelectorAll('main h1,main h2')].find(x=>brandRe().test(x.textContent));if(!h)return;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('.m2-brand')&&brandRe().test(w.currentNode.data))a.push(w.currentNode);
+ for(const n of a){const t=document.createElement('template');t.innerHTML=brandHTML(n.data);n.replaceWith(t.content)}}
+
 /* ---------- 공통 메뉴 ---------- */
 function navItem(x,m,cur){
  let p=null;if(x.type==='product'){p=products.get(x.product);if(!p)return ''}
  const href=p?detail(p):x.href,img=p?p.thumbnail:x.image,title=p?(p.menuTitle||p.title):x.label,desc=p?p.summary:x.description,h=url(href);
  if(!h)return '';
- return `<a class="m2-plugin-item" href="${esc(h)}"${cur.has(h)?' aria-current="page"':''}${p?` data-plugin="${esc(p.id)}"`:''}>${img&&safe(img)?`<img src="${esc(url(img))}" alt="" width="144" height="81">`:''}<span class="m2-plugin-info"><strong>${label(title,m)}</strong>${desc&&pick(desc,'ko')?`<span class="m2-plugin-desc">${label(desc,m)}</span>`:''}${p?`<span class="m2-plugin-status${live(p)?' is-live':''}">${label(statusOf(p),m)}</span>`:''}</span></a>`;
+ return `<a class="m2-plugin-item" href="${esc(h)}"${cur.has(h)?' aria-current="page"':''}${p?` data-plugin="${esc(p.id)}"`:''}>${img&&safe(img)?`<img src="${esc(url(img))}" alt="" width="144" height="81">`:''}<span class="m2-plugin-info"><strong>${p&&BR.cards&&(m!=='both'||pick(title,'ko')===pick(title,'en'))?brandHTML(pick(title,m==='both'?'ko':m)):label(title,m)}</strong>${desc&&pick(desc,'ko')?`<span class="m2-plugin-desc">${label(desc,m)}</span>`:''}${p?`<span class="m2-plugin-status${live(p)?' is-live':''}">${label(statusOf(p),m)}</span>`:''}</span></a>`;
 }
 function renderNav(nav){
  const m=/^(page|product)$/.test(document.body.dataset.m2Page||'')&&lang()==='en'?'en':nav.dataset.m2Nav||'ko',cur=new Map(),panels=new Set();
@@ -111,7 +121,7 @@ function blocks(list,l,group){
    case'video':{const y=youtube(b.url),v=safe(b.url);x=h+p+(y?`<div class="m2-b-video"><iframe loading="lazy" title="${esc(title||'영상')}" src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen></iframe></div>`:/\.(mp4|webm)(?:[?#]|$)/i.test(v)?`<video class="m2-b-movie" controls preload="metadata" src="${esc(url(v))}"></video>`:v?`<a class="button" href="${esc(url(v))}" target="_blank" rel="noopener noreferrer">${esc(title||'영상 보기')}</a>`:'');break}
    case'button':{const v=url(b.url);x=v?`<a class="button primary" href="${esc(v)}"${/^https?:/i.test(v)?' target="_blank" rel="noopener noreferrer"':''}>${esc(text||title)}</a>`:'';break}
    case'cards':x=h+p+`<div class="m2-b-cards">${(b.items||[]).map(o=>`<article>${pic({image:o.image},g)}<h3>${esc(pick(o.title,l))}</h3><p>${esc(pick(o.text,l)).replace(/\n/g,'<br>')}</p></article>`).join('')}</div>`;break;
-   case'html':{const v=safe(b.url);if(!/^embeds\//.test(v))break;x=h+`<iframe class="m2-b-html" src="${esc(url(v)+(/^#[\w-]{1,80}$/.test(location.hash)&&!v.includes('#')?location.hash:''))}" title="${esc(title||'삽입한 페이지')}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads" allow="clipboard-write; fullscreen" allowfullscreen${Number(b.height)>0?` style="height:${Math.min(6000,Math.max(120,Number(b.height)))}px"`:' data-m2-auto'}></iframe>`;break}
+   case'html':{const v=safe(b.url);if(!/^embeds\//.test(v))break;x=h+`<iframe class="m2-b-html" src="${esc(url(v)+(/^(ko|en)$/.test(new URLSearchParams(location.search).get('lang'))&&!/[?#]/.test(v)?'?lang='+new URLSearchParams(location.search).get('lang'):'')+(/^#[\w-]{1,80}$/.test(location.hash)&&!v.includes('#')?location.hash:''))}" title="${esc(title||'삽입한 페이지')}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads" allow="clipboard-write; fullscreen" allowfullscreen${Number(b.height)>0?` style="height:${Math.min(6000,Math.max(120,Number(b.height)))}px"`:' data-m2-auto'}></iframe>`;break}
    case'rich':x=h+`<div class="m2-b-rich">${(Array.isArray(b.paragraphs)?b.paragraphs:[]).map(q=>`<p>${rich(pick(q,l))}</p>`).join('')}</div>`;break;
    default:x=h+p}
   return x?`<section class="m2-b${b.type==='html'&&b.full?' m2-b-full':''}">${x}</section>`:''}).join('');
@@ -124,7 +134,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
   const n=d.m2EmbedHeight;if(typeof n!=='number'||!(n>0)||!('m2Auto'in f.dataset))return;
   // 높이가 스스로 계속 늘어나는 페이지는 멈춘다
   const now=Date.now(),c=grow.get(f)||{h:0,n:0,t:0},want=Math.min(60000,Math.ceil(n));if(Math.abs(want-c.h)<2)return;if(now-c.t>1500)c.n=0;if(want>c.h&&++c.n>12)return;c.h=want;c.t=now;grow.set(f,c);f.style.height=want+'px'}});
-const CSS=`.m2-b-html{width:100%;height:640px;border:0;display:block;background:#fff}.m2-b.m2-b-full{width:100vw;margin:0 0 0 calc(50% - 50vw)}.m2-pg.m2-pg-bare{max-width:none;padding:0}.m2-pg-bare>.m2-b.m2-b-full{width:100%;margin:0}main{overflow-x:clip}.m2-b{margin:0 0 38px}.m2-b h2{font-size:clamp(26px,3vw,36px);margin:0 0 14px}.m2-b p{margin:0 0 12px;line-height:1.8}.m2-b figure{margin:0}.m2-b figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}.m2-b figcaption{font-size:14px;color:var(--muted);margin-top:8px}.m2-b-grid,.m2-b-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.m2-b-grid img,.m2-b-cards img{aspect-ratio:16/9;object-fit:cover}.m2-b-cards article{border-top:1px solid var(--line);padding-top:14px}.m2-b-cards h3{margin:10px 0 6px;font-size:20px}.m2-b-video{aspect-ratio:16/9}.m2-b-video iframe{width:100%;height:100%;border:0}.m2-b-movie{width:100%;display:block}.m2-pg{max-width:1280px;margin:auto;padding:55px 40px}.m2-pg h1{font-size:clamp(34px,4.4vw,60px);margin:10px 0 14px}.m2-pg .m2-lead{font-size:18px;margin:0 0 40px;max-width:760px}@media(max-width:800px){.m2-b-grid,.m2-b-cards{grid-template-columns:1fr}.m2-pg{padding:35px 22px}}`;
+const CSS=`.fx-hero .market-action [data-market-status]::before{background:var(--store-border)!important}.m2-b-html{width:100%;height:640px;border:0;display:block;background:#fff}.m2-b.m2-b-full{width:100vw;margin:0 0 0 calc(50% - 50vw)}.m2-pg.m2-pg-bare{max-width:none;padding:0}.m2-pg-bare>.m2-b.m2-b-full{width:100%;margin:0}main{overflow-x:clip}.m2-b{margin:0 0 38px}.m2-b h2{font-size:clamp(26px,3vw,36px);margin:0 0 14px}.m2-b p{margin:0 0 12px;line-height:1.8}.m2-b figure{margin:0}.m2-b figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}.m2-b figcaption{font-size:14px;color:var(--muted);margin-top:8px}.m2-b-grid,.m2-b-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.m2-b-grid img,.m2-b-cards img{aspect-ratio:16/9;object-fit:cover}.m2-b-cards article{border-top:1px solid var(--line);padding-top:14px}.m2-b-cards h3{margin:10px 0 6px;font-size:20px}.m2-b-video{aspect-ratio:16/9}.m2-b-video iframe{width:100%;height:100%;border:0}.m2-b-movie{width:100%;display:block}.m2-pg{max-width:1280px;margin:auto;padding:55px 40px}.m2-pg h1{font-size:clamp(34px,4.4vw,60px);margin:10px 0 14px}.m2-pg .m2-lead{font-size:18px;margin:0 0 40px;max-width:760px}@media(max-width:800px){.m2-b-grid,.m2-b-cards{grid-template-columns:1fr}.m2-pg{padding:35px 22px}}`;
 function css(){if(document.getElementById('m2-block-css'))return;const s=document.createElement('style');s.id='m2-block-css';s.textContent=CSS;document.head.append(s)}
 const lang=()=>new URLSearchParams(location.search).get('lang')==='en'?'en':'ko';
 function head(title,desc){document.title=title+' | PROJECT M2 STUDIO';let d=document.querySelector('meta[name="description"]');if(d&&desc)d.content=desc}
@@ -136,6 +146,14 @@ function renderPage(){
  main.innerHTML=`<div class="m2-pg${bare?' m2-pg-bare':''}">${p.hideTitle?'':`<span class="kicker">PROJECT M2 STUDIO</span><h1>${esc(pick(p.title,l))}</h1>`}${!p.hideTitle&&pick(p.description,l)?`<p class="m2-lead">${esc(pick(p.description,l))}</p>`:''}${blocks(p.blocks,l,'page')}</div>`;
  openAt();return true;
 }
+// 상품별 배경색과 버튼색. 글자가 읽히도록 배경은 일정 밝기까지만 쓰고, 버튼 글자색은 자동으로 고른다.
+const HEX=/^#[0-9a-f]{6}$/i,rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const lum=c=>{const[r,g,b]=rgb(c).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const mix=(a,b,k)=>{const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v*(1-k)+y[i]*k))};
+function heroStyle(c){if(!HEX.test(c||''))return '';let a=c;for(let i=0;i<40&&lum(a)>.1;i++)a=mix(a,'#000000',.07);return ` style="background:linear-gradient(135deg,${a},${mix(a,'#101114',.45)} 53%,#101114)"`}
+function storeStyle(c){let s=`--store-color:${c};--store-border:${c}`;if(!HEX.test(c)||c.toLowerCase()==='#59dbcc')return s;
+ let line=c;for(let i=0;i<40&&lum(line)<.28;i++)line=mix(line,'#ffffff',.07); // 어두운 색은 테두리가 묻히지 않게 밝힌다
+ return `--store-color:${c};--store-border:${line};--store-hover:${mix(c,'#ffffff',.18)};--store-ink:${lum(c)>.18?'#111111':'#ffffff'};--store-glow:${c}34;--store-pending:${mix(c,'#101114',.78)};--store-label:${mix(c,'#ffffff',.82)}`}
 function renderProduct(){
  const main=document.getElementById('m2-product');if(!main)return;
  const l=lang(),p=products.get(new URLSearchParams(location.search).get('id')||''),en=l==='en';css();
@@ -145,7 +163,7 @@ function renderProduct(){
  head(pick(p.title,l),pick(p.summary,l));document.documentElement.lang=l;
  const man=['ko','en'].filter(k=>p.manuals&&safe(p.manuals[k])).map((k,i)=>`<a class="button${i?'':' primary'}" href="${esc(url(p.manuals[k]))}">${k==='ko'?'한국어 사용자 가이드 ○':'English User Guide ○'}</a>`).join('');
  const bare=(g.blocks||[]).length&&g.blocks.every(b=>b.published===false||b.type==='html'&&b.full);
- main.innerHTML=`${g.hideIntro?'':`<section class="fx-hero"><div class="wrap fx-layout"><div>${pick(g.kicker,l)?`<span class="kicker">${esc(pick(g.kicker,l))}</span>`:''}<h2>${esc(pick(p.title,l))}</h2><div class="market-action store-action abyss-store" style="--store-color:${color};--store-border:${color}">${live(p)?`<a class="button store-button" href="${esc(p.store.url)}" target="_blank" rel="noopener noreferrer">${icon}${shop}</a>`:`<button class="button store-button" type="button" disabled>${icon}${shop}</button>`}<span data-market-status>${esc(s)}</span></div>${pick(g.headline,l)?`<h3>${esc(pick(g.headline,l))}</h3>`:''}<p>${esc(pick(g.description,l)||pick(p.summary,l)).replace(/\n/g,'<br>')}</p>${(g.specs||[]).length?`<div class="fx-meta">${g.specs.map(x=>`<span>${esc(pick(x,l))}</span>`).join('')}</div>`:''}${man?`<div class="fx-actions">${man}</div>`:''}</div>${safe(g.cover||p.thumbnail)?`<figure><img src="${esc(url(g.cover||p.thumbnail))}" alt="${esc(pick(p.title,l))}" data-lb-group="product-cover"></figure>`:''}</div></section>`}${(g.blocks||[]).length?`<div class="m2-pg${bare?' m2-pg-bare':''}">${blocks(g.blocks,l,'product')}</div>`:''}`;
+ main.innerHTML=`${g.hideIntro?'':`<section class="fx-hero"${heroStyle(g.heroColor)}><div class="wrap fx-layout"><div>${pick(g.kicker,l)?`<span class="kicker">${esc(pick(g.kicker,l))}</span>`:''}<h2>${BR.enabled===false?esc(pick(p.title,l)):brandHTML(pick(p.title,l))}</h2><div class="market-action store-action abyss-store" style="${storeStyle(color)}">${live(p)?`<a class="button store-button" href="${esc(p.store.url)}" target="_blank" rel="noopener noreferrer">${icon}${shop}</a>`:`<button class="button store-button" type="button" disabled>${icon}${shop}</button>`}<span data-market-status>${esc(s)}</span></div>${pick(g.headline,l)?`<h3>${esc(pick(g.headline,l))}</h3>`:''}<p>${esc(pick(g.description,l)||pick(p.summary,l)).replace(/\n/g,'<br>')}</p>${(g.specs||[]).length?`<div class="fx-meta">${g.specs.map(x=>`<span>${esc(pick(x,l))}</span>`).join('')}</div>`:''}${man?`<div class="fx-actions">${man}</div>`:''}</div>${safe(g.cover||p.thumbnail)?`<figure><img src="${esc(url(g.cover||p.thumbnail))}" alt="${esc(pick(p.title,l))}" data-lb-group="product-cover"></figure>`:''}</div></section>`}${(g.blocks||[]).length?`<div class="m2-pg${bare?' m2-pg-bare':''}">${blocks(g.blocks,l,'product')}</div>`:''}`;
 }
 window.M2Site={renderPage,refresh:run};
 // 주소 끝의 #guide 같은 표시를 넣은 웹페이지에 전달하고 그 위치에서 시작한다
@@ -155,7 +173,9 @@ function run(){
  const step=f=>{try{f()}catch(e){console.error('M2Site',e)}};
  document.querySelectorAll('[data-m2-nav]').forEach(n=>step(()=>renderNav(n)));
  document.querySelectorAll('.home-products .wrap').forEach(n=>step(()=>renderHome(n)));
- step(applyStore);if(D.content&&(D.content[document.body.dataset.m2Page]||{}).append?.length)step(css);step(bind);step(renderProduct);step(openAt);
+ step(applyStore);step(brandCSS);if(D.content&&(D.content[document.body.dataset.m2Page]||{}).append?.length)step(css);step(bind);step(brandPage);step(renderProduct);step(openAt);
 }
 run();
+// 뒤에 실행되는 기존 스크립트가 제목을 다시 쓰는 페이지가 있어 한 번 더 적용한다
+document.addEventListener('DOMContentLoaded',()=>{try{brandPage()}catch(e){console.error('M2Site',e)}});
 })();

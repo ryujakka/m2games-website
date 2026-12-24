@@ -260,7 +260,7 @@
       "home": {
         "show": false,
         "order": 60,
-        "color": "#7389c9",
+        "color": "#c07335",
         "title": {
           "ko": "AbyssChainCombat",
           "en": "AbyssChainCombat"
@@ -271,14 +271,15 @@
           {
             "type": "html",
             "published": true,
-            "url": "embeds/abyss-chain-combat-homepage-f7189c71/index.html",
+            "url": "embeds/abyss-chain-combat-homepage-05a6e955/index.html",
             "title": {
               "ko": "",
               "en": ""
             },
             "full": true
           }
-        ]
+        ],
+        "heroColor": "#4a4d3d"
       }
     }
   ]
