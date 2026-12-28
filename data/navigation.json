@@ -81,6 +81,10 @@
         {
           "type": "product",
           "product": "skystrike"
+        },
+        {
+          "type": "product",
+          "product": "abysslaunchstrike"
         }
       ]
     },

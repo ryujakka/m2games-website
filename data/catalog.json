@@ -281,6 +281,64 @@
         ],
         "heroColor": "#4a4d3d"
       }
+    },
+    {
+      "id": "abysslaunchstrike",
+      "title": {
+        "ko": "ABYSS LaunchStrike",
+        "en": "AbyssLaunchStrike"
+      },
+      "summary": {
+        "ko": "미사일 발사 및 요격시스템",
+        "en": "AbyssLaunchStrike"
+      },
+      "thumbnail": "assets/uploads/als-thumbnail-6a2efb60.jpg",
+      "detailPath": "",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {},
+      "published": true,
+      "home": {
+        "show": true,
+        "order": 70,
+        "color": "#ffffff",
+        "title": {
+          "ko": "AbyssLaunchStrike",
+          "en": "AbyssLaunchStrike"
+        }
+      },
+      "page": {
+        "blocks": [
+          {
+            "type": "html",
+            "published": true,
+            "url": "embeds/abysslaunchstrike-guide-site-15b13247/index.html",
+            "title": {
+              "ko": "",
+              "en": ""
+            },
+            "full": true
+          }
+        ],
+        "heroColor": "#b04545",
+        "kicker": {
+          "ko": "AbyssLaunchStrike",
+          "en": "AbyssLaunchStrike"
+        },
+        "specs": [
+          {
+            "ko": "UE 5.4 5.5 5.6 5.7 5.8 5.9",
+            "en": ""
+          },
+          {
+            "ko": "BLUEPRINT",
+            "en": ""
+          }
+        ]
+      }
     }
   ]
 }

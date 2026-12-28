@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abyss Launch Strike Guide</title>
+<meta name="description" content="Setup and options of Abyss Launch Strike, a game-ready Unreal Engine pack with a nuclear missile, cold launch missile, container launcher and interceptor system">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<aside class="side" id="side">
+  <div class="brand"><img src="../assets/img/icon.png" alt=""><b>Abyss<br>Launch Strike</b></div>
+  <p class="ver">v1.06 · UE 5.4 – 5.9</p>
+  <div class="lang"><a href="../ko/">한국어</a><a class="on" href="../en/">English</a></div>
+  <button class="menu-toggle" onclick="document.getElementById('side').classList.toggle('open')">Contents</button>
+  <nav>
+    <a href="intro.html">Product page</a>
+    <div class="grp">Start here</div>
+    <a href="#intro">What is in the pack</a>
+    <a href="#install">Installation</a>
+    <a href="#loaded">Empty and loaded launchers</a>
+    <a href="#quick-silo">First silo launch</a>
+    <a href="#quick-cold">First cold launch</a>
+    <div class="grp">Blueprints</div>
+    <a href="#flight">Flight path</a>
+    <a href="#missile">Missile options</a>
+    <a href="#swap">Using your own missile</a>
+    <a href="#silo">Silo and doors</a>
+    <a href="#tube">Launch tube</a>
+    <a href="#zone">Strike zone and triggers</a>
+    <a href="#launchers">Container launcher</a>
+    <a href="#intercept">Interception</a>
+    <a href="#click">Click to intercept</a>
+    <div class="grp">Working with it</div>
+    <a href="#sequencer">Sequencer</a>
+    <a href="#fx">Effect list</a>
+    <a href="#look">Matching your level</a>
+    <a href="#perf">Performance</a>
+    <div class="grp">Reference</div>
+    <a href="#maps">Included maps</a>
+    <a href="#trouble">Troubleshooting</a>
+    <a href="#support">Compatibility and support</a>
+  </nav>
+</aside>
+<main>
+<header class="hero"><img src="../assets/img/hero.jpg" alt="Missile rising out of a burning silo at night"><div class="cap"><h1>Abyss Launch Strike Guide</h1><p>Nuclear missile, cold launch ballistic missile, disguised container launcher and interceptor system in one game-ready pack.</p></div></header>
+<section id="intro">
+<h2>What is in the pack</h2>
+<p class="lead">One pack holds the whole fight: three ways to <b>strike</b> and a system to <b>intercept</b>. These are not effects alone. Triggers, targeting, flight, hits and damage are already built in Blueprint, so you place them in your level, pick a target and play.</p>
+<p><b>Launchers with the missiles already inside are included too.</b> To fire without any setup, start with the <a href="#loaded">loaded launchers</a>.</p>
+<h3>Four systems in one pack</h3>
+<div class="sys"><a href="#quick-silo"><picture><source srcset="../assets/img/silo_fire.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_nuclear.webp" width="800" height="450" alt="" loading="lazy"></picture><b>Nuclear missile</b><span>Rises from a silo with opening doors, flies a wide arc and ends in a mushroom cloud.</span></a><a href="#quick-cold"><picture><source srcset="../assets/img/cold_lid.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_cold.webp" width="800" height="450" alt="" loading="lazy"></picture><b>Cold launch ballistic missile</b><span>Breaks through the tube cover, lights its motor in the air and dives onto the target.</span></a><a href="#launchers"><picture><source srcset="../assets/img/cont_open.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_container.webp" width="800" height="450" alt="" loading="lazy"></picture><b>Disguised container launcher</b><span>An ordinary cargo container until the roof lifts and four missiles launch.</span></a><a href="#intercept"><picture><source srcset="../assets/img/box_fire.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_intercept.webp" width="800" height="450" alt="" loading="lazy"></picture><b>Interceptor missile system</b><span>Detects missiles and drones, chases them and destroys them in the air.</span></a></div>
+<h3>Ready for your game</h3>
+<ul class="ready"><li><b>Launch triggers</b>Fire when a player enters an area, from one Blueprint call, from a button in the Details panel, or from Sequencer.</li><li><b>Automatic defence</b>The launcher finds the nearest threat, turns, fires and moves on to the next one.</li><li><b>Click to attack</b>Frames appear on targets and a click orders the shot.</li><li><b>Your own targets</b>One Actor Tag makes your missile, drone or aircraft a target. Another marks it as friendly.</li><li><b>Damage both ways</b>Interceptors send damage to your actor, and your weapons can shoot these missiles down.</li><li><b>Balance settings</b>Hit chance, detection range, turn speed, salvo size, automatic fire and reload time are all options.</li></ul>
+<div class="feat"><h3>Strike</h3><p>A strike ends in a rising mushroom cloud or in a sharp blast that throws dirt and debris.</p><div class="vid"><picture><source srcset="../assets/img/video_poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/showcase_night.webp" width="960" height="540" alt="Night showcase: cold launch, silo launch and nuclear strike"></picture></div><p class="more"><a href="#zone">How to set up a strike</a></p></div>
+<div class="feat"><h3>Intercept</h3><p>The 20-cell launcher turns and fires, and each interceptor steers itself into the moving target. None of it follows a fixed path.</p><div class="vid"><picture><source srcset="../assets/img/int_hit.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/interception.webp" width="960" height="540" alt="Interceptors shooting down missiles fired from a container" loading="lazy"></picture></div><p class="more"><a href="#intercept">How to set up interception</a></p></div>
+<p>The pack is Blueprint and Niagara only. There is no C++ code and no plugin to install. The smoke and fire come from fluid simulations and are lit by the sun and sky of your level, so they darken at night on their own.</p>
+</section>
+
+<section id="install">
+<h2>Installation</h2>
+<ol class="steps"><li>Add the pack to your project from your Fab library, or open the included project directly.</li><li>Everything sits in one folder: <code>Content/AbyssLaunchStrike</code>.</li><li>Open <code>Maps/L_ALS_Showcase_Night</code> and press <span class="ui">Play</span>. The whole sequence plays by itself.</li><li>Open <code>Maps/L_ALS_Overview</code> to see every Blueprint, mesh, material and effect in one place.</li></ol>
+<div class="tip"><b>The first opening takes a while</b>Unreal compiles the shaders once. Effects can look wrong or missing until the counter in the corner of the editor is finished.</div>
+<div class="tw"><table><tr><th>Folder</th><th>Contents</th></tr><tr><td>Blueprints</td><td>Missiles, silo, launchers, strike zone and target drone. Start here.</td></tr><tr><td>FX</td><td>13 Niagara systems you can also use on their own.</td></tr><tr><td>Maps</td><td>Two showcase maps, six maps for single scenes and one overview map.</td></tr><tr><td>Sequences</td><td>The Level Sequences used by those maps.</td></tr><tr><td>Meshes / Materials / Textures</td><td>Missiles, silo, base props, materials and flipbooks.</td></tr></table></div>
+</section>
+
+<section id="loaded">
+<h2>Empty and loaded launchers</h2>
+<p class="lead">Every launcher comes in two versions. The standard one is <b>empty</b>. For buyers who want to fire right away, there is also one <b>with the missiles already inside</b>.</p>
+<div class="tw"><table><tr><th>Launcher</th><th>Empty (standard)</th><th>Loaded</th></tr><tr><td>Cold launch tube</td><td><code>BP_ALS_LaunchTube</code></td><td><code>BP_ALS_LaunchTube_Loaded</code></td></tr><tr><td>Nuclear silo</td><td><code>BP_ALS_Silo</code></td><td><code>BP_ALS_Silo_Loaded</code></td></tr><tr><td>Container launcher</td><td><code>BP_ALS_ContainerLauncher</code></td><td><code>BP_ALS_ContainerLauncher_Loaded</code></td></tr><tr><td>Interceptor launcher</td><td><code>BP_ALS_BoxLauncher</code></td><td><code>BP_ALS_BoxLauncher_Loaded</code></td></tr></table></div>
+<div class="grid2"><figure><a href="../assets/img/loaded_box.jpg" target="_blank" rel="noopener"><img src="../assets/img/loaded_box.jpg" alt="Empty and loaded interceptor launcher" loading="lazy"></a><figcaption>Left: empty. Right: loaded with 20 interceptors</figcaption></figure><figure><a href="../assets/img/loaded_container.jpg" target="_blank" rel="noopener"><img src="../assets/img/loaded_container.jpg" alt="Container launcher loaded with four missiles" loading="lazy"></a><figcaption>Container launcher loaded with four missiles</figcaption></figure></div>
+<h3>To fire right away: the loaded version</h3>
+<p>Drag in a Blueprint whose name ends in <code>_Loaded</code>. Every tube already holds a missile. Pick a strike zone in <span class="ui">Strike Zone</span> and it is ready to fire. The interceptor launcher only has to be placed: it shoots down incoming missiles by itself.</p>
+<h3>To use your own missile: the empty version</h3>
+<p>An empty launcher fires nothing until you load it. There are three ways.</p>
+<div class="tw"><table><tr><th>Method</th><th>Setup</th></tr><tr><td>Your mesh only</td><td>Put the mesh in <span class="ui">Missile Mesh</span> and turn on <span class="ui">Auto Load</span>. This works on all four launchers. Set the size with <span class="ui">Missile Mesh Scale</span>.</td></tr><tr><td>Your missile Blueprint</td><td>Make a child of a missile Blueprint, put it in <span class="ui">Missile Class</span> and turn on <span class="ui">Auto Load</span>. On the container and interceptor launchers, also set <span class="ui">Loaded Mesh</span>, the mesh shown inside the tubes.</td></tr><tr><td>Load during play</td><td>Call <span class="ui">Load Missile</span> on the tube and silo, or <span class="ui">Reload</span> on the container and interceptor launchers. Handy when the player has to bring ammunition.</td></tr></table></div>
+<h3>Firing from a truck or ship</h3>
+<p>You can attach a launcher to a moving actor. Drag it onto the truck in the Outliner, or use <span class="ui">Attach Actor To Actor</span> in Blueprint. The missiles inside ride along, and they leave the tube straight even when you fire on the move. This works on all four launchers, with your own missiles too.</p>
+<div class="tip"><b>Seeing the missiles inside</b>Turn off <span class="ui">Show Lid</span> on the launch tube, or <span class="ui">Show Covers</span> on the container and interceptor launchers. Each launch empties one tube.</div>
+</section>
+
+<section id="quick-silo">
+<h2>First launch: the nuclear silo</h2>
+<ol class="steps"><li>Drag <code>BP_ALS_Silo_Loaded</code> into the level. The missile is already inside. It is about 22 m deep, so cut a hole in the ground or place it on a raised platform.</li><li>Drag <code>BP_ALS_StrikeZone</code> to the spot you want to hit.</li><li>Select the silo and pick that zone in <span class="ui">Strike Zone</span>.</li><li>Press <span class="ui">Play</span>, select the strike zone and click <span class="ui">Trigger Launch</span> in the Details panel.</li></ol>
+<div class="grid3"><figure><a href="../assets/img/silo_closed.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_closed.jpg" alt="Silo with closed doors" loading="lazy"></a></figure><figure><a href="../assets/img/silo_open.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_open.jpg" alt="Silo doors swinging open" loading="lazy"></a></figure><figure><a href="../assets/img/silo_fire.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_fire.jpg" alt="Fire and smoke bursting from the silo" loading="lazy"></a></figure></div>
+<p>The doors open first, then the missile rises out of the fire. The timing is handled for you.</p>
+<div class="tip"><b>Keep the target far away</b>A silo missile flies a wide arc. Around 1 km (100,000 cm) or more looks best. If the target is close, the missile seems to snap over.</div>
+<h3>Standing a missile in the empty silo yourself</h3>
+<p>Place <code>BP_ALS_Silo</code> and put <code>BP_ALS_LaunchMissile</code> at the same position. Set the missile's pitch to <code>90</code>, lower it by <code>2010</code> cm and pick it in the silo's <span class="ui">Missile</span> slot. The strike zone and the launch work as above.</p>
+</section>
+
+<section id="quick-cold">
+<h2>First launch: the cold launch</h2>
+<ol class="steps"><li>Drag <code>BP_ALS_LaunchTube_Loaded</code> into the level. You can line up several.</li><li>Drag <code>BP_ALS_StrikeZone</code> to the spot you want to hit and pick it in the <span class="ui">Strike Zone</span> slot of each tube.</li><li>Press <span class="ui">Play</span> and click <span class="ui">Trigger Launch</span> on the strike zone. Several tubes launch one after another, <span class="ui">Salvo Delay</span> seconds apart.</li></ol>
+<div class="grid3"><figure><a href="../assets/img/cold_lid.jpg" target="_blank" rel="noopener"><img src="../assets/img/cold_lid.jpg" alt="Tube cover breaking into pieces" loading="lazy"></a></figure><figure><a href="../assets/img/cold_ignite.jpg" target="_blank" rel="noopener"><img src="../assets/img/cold_ignite.jpg" alt="Missile lighting its motor in the air" loading="lazy"></a></figure><figure><a href="../assets/img/cold_impact.jpg" target="_blank" rel="noopener"><img src="../assets/img/cold_impact.jpg" alt="Conventional blast with flying debris" loading="lazy"></a></figure></div>
+<h3>Standing a missile in the empty tube yourself</h3>
+<p>Place <code>BP_ALS_LaunchTube</code> and put <code>BP_ALS_ColdLaunchMissile</code> at the same position. Raise the missile by <code>16</code> cm, set its pitch to <code>90</code> and pick it in the tube's <span class="ui">Missile</span> slot.</p>
+</section>
+
+<section id="flight">
+<h2>How the missile flies</h2>
+<p>Five values shape the whole flight. The numbers are in centimetres.</p>
+<div class="dia"><svg viewBox="0 0 900 430" role="img" aria-label="Diagram of the flight path"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a7a"/></marker></defs>
+<rect x="0" y="372" width="900" height="58" fill="#e9e3d3"/><rect x="150" y="372" width="28" height="44" fill="#0f1d44"/>
+<path d="M164 372V214C164 20 722 20 736 366" fill="none" stroke="#c99a2e" stroke-width="5" stroke-linecap="round"/>
+<path d="M164 372V322" stroke="#d2552a" stroke-width="7" stroke-linecap="round"/><circle cx="164" cy="322" r="6" fill="#d2552a"/><circle cx="164" cy="214" r="6" fill="#1f3a7a"/><path d="M724 366l12 -22l12 22z" fill="#d2552a"/>
+<g stroke="#1f3a7a" stroke-width="1.6" fill="none"><path d="M98 370V324" marker-start="url(#a)" marker-end="url(#a)"/><path d="M44 370V216" marker-start="url(#a)" marker-end="url(#a)"/><path d="M430 212V72" marker-start="url(#a)" marker-end="url(#a)"/><path d="M36 214H640" stroke-dasharray="5 6" opacity=".55"/><path d="M90 322H158" stroke-dasharray="4 5" opacity=".55"/></g>
+<text x="186" y="352">Rise Height</text><text class="s" x="186" y="370">slow rise, then boost</text><text x="54" y="262">Climb</text><text x="54" y="281">Altitude</text><text x="444" y="146">Arc Height</text><text class="s" x="444" y="165">extra height of the curve</text>
+<text x="560" y="300">Dive Steepness</text><text class="s" x="560" y="319">1 = straight down</text><text x="690" y="396">Strike Zone</text><text class="s" x="190" y="232">the arc starts here</text><text class="s" x="250" y="52">Apex Slowdown: slower near the top</text></svg></div>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Rise Height</td><td class="num">2360</td><td>Height of the slow rise before the boost.</td></tr><tr><td>Rise Time</td><td class="num">5.4</td><td>Seconds the slow rise takes.</td></tr><tr><td>Climb Altitude</td><td class="num">24000</td><td>Height of the straight climb. The arc starts here.</td></tr><tr><td>Arc Height</td><td class="num">14000</td><td>How far the curve rises above the climb altitude.</td></tr><tr><td>Wide Arc</td><td class="num">On</td><td>On: a wide ballistic arc that grows with distance. Off: a tight turn that uses only Arc Height.</td></tr><tr><td>Apex Slowdown</td><td class="num">0.3</td><td>How much the missile slows near the top. 0 keeps the speed constant.</td></tr><tr><td>Dive Steepness</td><td class="num">0.85</td><td>0 is a shallow approach, 1 comes straight down.</td></tr><tr><td>Boost Speed</td><td class="num">1400</td><td>Speed at the moment of the boost, in cm/s.</td></tr><tr><td>Acceleration</td><td class="num">3600</td><td>Speed gained per second.</td></tr><tr><td>Max Speed</td><td class="num">26000</td><td>Top speed, in cm/s.</td></tr></table></div>
+<p>The cold launch missile is the same Blueprint with different values: a short, fast ejection, a lower altitude and <span class="ui">Wide Arc</span> turned off.</p>
+</section>
+
+<section id="missile">
+<h2>Missile options</h2>
+<h3>Launch</h3>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Strike Zone</td><td class="num">None</td><td>What to hit. A strike zone fills this in for you when it launches the missile.</td></tr><tr><td>Auto Launch</td><td class="num">Off</td><td>Launch as soon as play begins.</td></tr><tr><td>Launch Delay</td><td class="num">0</td><td>Seconds to wait after the launch call. A silo raises this so its doors can open.</td></tr><tr><td>Cold Launch</td><td class="num">Off</td><td>On: gas pushes the missile out and the motor lights in the air.</td></tr><tr><td>Eject Height</td><td class="num">0</td><td>Height of the tube mouth above the missile pivot. The launch gas starts there.</td></tr></table></div>
+<h3>Vapor cones</h3>
+<div class="grid2"><figure><a href="../assets/img/vapor.jpg" target="_blank" rel="noopener"><img src="../assets/img/vapor.jpg" alt="Condensation cone below the nose" loading="lazy"></a><figcaption><span class="ui">Vapor Cone</span> : one burst while climbing</figcaption></figure><figure><a href="../assets/img/dive.jpg" target="_blank" rel="noopener"><img src="../assets/img/dive.jpg" alt="Air-tearing cone during the dive" loading="lazy"></a><figcaption><span class="ui">Dive Cone</span> : stays on until impact</figcaption></figure></div>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Use Vapor Cone</td><td class="num">On</td><td>White condensation cone while climbing.</td></tr><tr><td>Use Dive Cone</td><td class="num">On</td><td>Shock cone, streaks and pressure rings while diving.</td></tr><tr><td>Vapor Cone Speed</td><td class="num">7000</td><td>Climb speed at which the cone bursts.</td></tr><tr><td>Vapor Cone Offset</td><td class="num">1470</td><td>Where it starts, measured from the pivot. Just below the nose looks most natural.</td></tr><tr><td>Dive Cone Offset</td><td class="num">1840</td><td>Distance from the pivot to just past the nose.</td></tr><tr><td>Cone Scale</td><td class="num">1</td><td>Size of both cones. 1 suits a hull with a radius of about 90 cm.</td></tr></table></div>
+<h3>Effects</h3>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Effect Scale</td><td class="num">1</td><td>Size of the exhaust, boost and launch effects.</td></tr><tr><td>Impact Scale</td><td class="num">1</td><td>Size of the impact effect.</td></tr><tr><td>Boost / Eject / Ignition / Impact Effect</td><td class="num">Set</td><td>The Niagara system for each stage. Put your own here.</td></tr></table></div>
+<h3>Markings</h3>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Show Slogan</td><td class="num">Off</td><td>Large vertical lettering on the hull.</td></tr><tr><td>Show Name</td><td class="num">On</td><td>Small PROJECT M2 lettering.</td></tr></table></div>
+<p>The lettering is a separate mesh, so hiding it leaves the missile untouched. Put your own meshes in <span class="ui">Slogan Mesh</span> and <span class="ui">Name Mesh</span> to replace it.</p>
+</section>
+
+<section id="swap">
+<h2>Using your own missile</h2>
+<ol class="steps"><li>Your mesh should point its nose toward <b>+X</b> and have its pivot at the nozzle.</li><li>Assign it to <span class="ui">Missile Mesh Asset</span>.</li><li>If the mesh has a socket named <code>Nozzle</code>, the exhaust attaches to it. If not, select the missile in the level and drag the <span class="ui">Nozzle Offset</span> handle in the viewport.</li><li>Match the size with <span class="ui">Effect Scale</span> and <span class="ui">Cone Scale</span>, then set the two cone offsets to the length of your missile.</li><li>Clear <span class="ui">Slogan Mesh</span> and <span class="ui">Name Mesh</span> if the lettering does not fit your hull.</li></ol>
+<figure><a href="../assets/img/swap.jpg" target="_blank" rel="noopener"><img src="../assets/img/swap.jpg" alt="Two missiles using swapped meshes" loading="lazy"></a><figcaption>Left: an engine cylinder with no socket, placed with Nozzle Offset. Right: a mesh with a Nozzle socket.</figcaption></figure>
+<div class="tw"><table><tr><th>Included mesh</th><th>Length</th><th>Effect Scale</th><th>Cone Scale</th></tr><tr><td>Nuclear missile</td><td>18 m</td><td>1</td><td>1</td></tr><tr><td>Generic missile</td><td>3 m</td><td>0.19</td><td>0.18</td></tr></table></div>
+</section>
+
+<section id="silo">
+<h2>Silo and doors</h2>
+<div class="grid2"><figure><a href="../assets/img/silo_open.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_open.jpg" alt="Hinged doors" loading="lazy"></a><figcaption>Hinged doors (default)</figcaption></figure><figure><a href="../assets/img/silo_slide.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_slide.jpg" alt="Sliding doors" loading="lazy"></a><figcaption><span class="ui">Slide Doors</span> turned on</figcaption></figure></div>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Auto Load</td><td class="num">Off, On in _Loaded</td><td>A missile stands inside from the start.</td></tr><tr><td>Missile Class</td><td class="num">Set</td><td>Missile Blueprint to load.</td></tr><tr><td>Missile Mesh / Missile Mesh Scale</td><td class="num">None / 1</td><td>Your own missile mesh and its size. Empty: the standard missile.</td></tr><tr><td>Missile Nozzle</td><td class="num">0, 0, 0</td><td>Moves the flame when the pivot of your mesh is not at the nozzle.</td></tr><tr><td>Strike Zone</td><td class="num">None</td><td>Where the missile lands.</td></tr><tr><td>Reload Time</td><td class="num">0</td><td>Above 0, a new missile is loaded this many seconds after a launch.</td></tr><tr><td>Missile</td><td class="num">None</td><td>A missile you placed in the level yourself. It is used instead of Auto Load.</td></tr><tr><td>Slide Doors</td><td class="num">Off</td><td>Off: doors swing up on hinges. On: doors slide apart.</td></tr><tr><td>Open Angle</td><td class="num">105</td><td>Swing angle in degrees.</td></tr><tr><td>Slide Distance</td><td class="num">215</td><td>Slide distance in cm.</td></tr><tr><td>Open Time</td><td class="num">2.1</td><td>Seconds the doors take to open.</td></tr><tr><td>Ignition Delay</td><td class="num">0.5</td><td>Pause between open doors and ignition.</td></tr><tr><td>Silo Mesh Asset / Left Door Mesh / Right Door Mesh</td><td class="num">Set</td><td>Your own meshes. A door needs its pivot on the hinge edge and must extend toward +X. The right door is turned for you.</td></tr><tr><td>Door Distance</td><td class="num">205</td><td>From the centre of the silo to each hinge.</td></tr><tr><td>Door Height</td><td class="num">43</td><td>Height of the hinges above the ground.</td></tr><tr><td>Door Scale</td><td class="num">1, 1, 1</td><td>Size of both doors.</td></tr><tr><td>Preview Open</td><td class="num">0</td><td>Shows the doors open in the editor. 0 is closed, 1 is open.</td></tr><tr><td>Use Door Dust / Use Eruption</td><td class="num">On</td><td>Dust while the doors move, and fire and smoke at ignition.</td></tr><tr><td>Effect Scale</td><td class="num">1</td><td>Size of the silo effects.</td></tr></table></div>
+<p>You can also call <span class="ui">Open Doors</span> and <span class="ui">Close Doors</span> yourself to use the silo without a missile.</p>
+</section>
+
+<section id="tube">
+<h2>Launch tube</h2>
+<p>The tube for cold launches. Its cover breaks the moment the missile leaves. Call <span class="ui">Break Lid</span> to break the cover without a missile.</p>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Auto Load</td><td class="num">Off, On in _Loaded</td><td>A missile stands inside from the start.</td></tr><tr><td>Missile Class</td><td class="num">Set</td><td>Missile Blueprint to load.</td></tr><tr><td>Missile Mesh / Missile Mesh Scale</td><td class="num">None / 1</td><td>Your own missile mesh and its size. Empty: the standard missile.</td></tr><tr><td>Missile Nozzle</td><td class="num">0, 0, 0</td><td>Moves the flame when the pivot of your mesh is not at the nozzle.</td></tr><tr><td>Strike Zone</td><td class="num">None</td><td>Where the missile lands.</td></tr><tr><td>Reload Time</td><td class="num">0</td><td>Above 0, a new missile is loaded this many seconds after a launch.</td></tr><tr><td>Missile</td><td class="num">None</td><td>A missile you placed in the level yourself. It is used instead of Auto Load.</td></tr><tr><td>Show Lid</td><td class="num">On</td><td>Shows the cover. An empty tube shows it once a missile is inside.</td></tr></table></div>
+</section>
+
+<section id="zone">
+<h2>Strike zone and triggers</h2>
+<p>The strike zone is <b>both the target and the trigger</b>. Place it where you want the hit and pick it in the <span class="ui">Strike Zone</span> slot of your launchers. When the zone is triggered, every linked launcher fires at that spot. Nuclear, cold-launch and container missiles all work this way.</p>
+<p>There are four ways to trigger it.</p>
+<div class="tw"><table><tr><th>Method</th><th>How</th></tr><tr><td>Blueprint</td><td>Call <span class="ui">Trigger Launch</span> on the strike zone.</td></tr><tr><td>Overlap</td><td>Turn on <span class="ui">Launch On Overlap</span>. The missiles launch when something enters the trigger box, which you can move anywhere.</td></tr><tr><td>Details panel</td><td>While playing, click <span class="ui">Trigger Launch</span>.</td></tr><tr><td>Sequencer</td><td>Key <code>SequencerLaunch</code>. See below.</td></tr></table></div>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Missile, Missile 2, Missile 3</td><td class="num">None</td><td>Only for missiles standing in the level without a launcher. Fill them in order.</td></tr><tr><td>Salvo Delay</td><td class="num">0.6</td><td>Seconds between missiles.</td></tr><tr><td>Launch On Overlap</td><td class="num">Off</td><td>Launch when something enters the trigger box. It fires once.</td></tr><tr><td>Impact Effect / Impact Scale</td><td class="num">Nuclear / 1</td><td>Used only by <span class="ui">Trigger Impact</span>, which plays the blast without a missile.</td></tr></table></div>
+</section>
+
+<section id="launchers">
+<h2>Container launcher</h2>
+<p>Use <code>BP_ALS_ContainerLauncher_Loaded</code> to fire right away, or <code>BP_ALS_ContainerLauncher</code> to fill it with your own missiles. It looks like an ordinary cargo container. When it fires, the roof section lifts with four tubes and launches the missiles one by one. The front doors stay shut.</p>
+<div class="grid3"><figure><a href="../assets/img/cont_closed.jpg" target="_blank" rel="noopener"><img src="../assets/img/cont_closed.jpg" alt="Container launcher disguised as cargo" loading="lazy"></a></figure><figure><a href="../assets/img/cont_open.jpg" target="_blank" rel="noopener"><img src="../assets/img/cont_open.jpg" alt="Two container launchers raising their tubes" loading="lazy"></a></figure><figure><a href="../assets/img/cont_fire.jpg" target="_blank" rel="noopener"><img src="../assets/img/cont_fire.jpg" alt="Missile leaving a container tube" loading="lazy"></a></figure></div>
+<ol class="steps"><li>Place the container and a <code>BP_ALS_StrikeZone</code>.</li><li>Pick the strike zone in the container's <span class="ui">Strike Zone</span> slot.</li><li>Call <span class="ui">Trigger Launch</span> on the strike zone or <span class="ui">Fire</span> on the container.</li></ol>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Missile Class</td><td class="num">Set</td><td>Missile Blueprint to fire. Make a child Blueprint to use your own missile.</td></tr><tr><td>Auto Load</td><td class="num">Off, On in _Loaded</td><td>Every tube holds a missile from the start.</td></tr><tr><td>Show Covers</td><td class="num">On</td><td>Shows the tube covers. Off: you see the missiles inside.</td></tr><tr><td>Missile Mesh / Missile Mesh Scale</td><td class="num">None / 1</td><td>Your own missile mesh and its size. Empty: the standard missile.</td></tr><tr><td>Shots Per Fire</td><td class="num">4</td><td>Missiles launched by one Fire call.</td></tr><tr><td>Shot Interval</td><td class="num">0.9</td><td>Shortest time between two launches, in seconds.</td></tr><tr><td>Aim Spread</td><td class="num">0</td><td>Spreads the impacts around the target, in cm.</td></tr><tr><td>Fire Elevation</td><td class="num">74</td><td>Raised angle in degrees. Set it to 90 for a vertical launch.</td></tr><tr><td>Raise Speed</td><td class="num">26</td><td>Degrees per second.</td></tr><tr><td>Hold Time</td><td class="num">5</td><td>Seconds it stays up after the last shot, before it closes.</td></tr><tr><td>Auto Fire Every</td><td class="num">0</td><td>Above 0, it fires by itself at this interval in seconds.</td></tr><tr><td>Reload Time</td><td class="num">0</td><td>Above 0, empty tubes refill after this many seconds.</td></tr><tr><td>Preview Raised</td><td class="num">Off</td><td>Shows the raised position in the editor.</td></tr></table></div>
+</section>
+
+<section id="intercept">
+<h2>Interception</h2>
+<p><code>BP_ALS_BoxLauncher</code> is a 20-cell air defence launcher that works in a real game. It finds targets, turns, raises its cells and fires. The interceptor steers itself: it reads the target's movement, calculates the point of impact and corrects its course until it hits. On the way it swerves in a zigzag, then dives straight in.</p>
+<p>To use it right away, place <code>BP_ALS_BoxLauncher_Loaded</code>, which holds 20 interceptors. The standard <code>BP_ALS_BoxLauncher</code> is empty and does not intercept anything until you load it.</p>
+<div class="grid2"><figure><a href="../assets/img/box_fire.jpg" target="_blank" rel="noopener"><img src="../assets/img/box_fire.jpg" alt="Box launcher firing an interceptor" loading="lazy"></a></figure><figure><a href="../assets/img/int_hit.jpg" target="_blank" rel="noopener"><img src="../assets/img/int_hit.jpg" alt="Interceptor meeting a missile head-on" loading="lazy"></a></figure></div>
+<h3>What it shoots at</h3>
+<div class="tw"><table><tr><th>Target</th><th>What you do</th></tr><tr><td>Missiles from this pack</td><td>Nothing. They are detected once they level into their arc.</td></tr><tr><td>Your own missile, drone or aircraft</td><td>Add the Actor Tag <code>InterceptTarget</code>.</td></tr><tr><td>Friendly aircraft and missiles</td><td>Add the Actor Tag <code>Friendly</code>. They are never shot at.</td></tr></table></div>
+<ol class="steps"><li>Place the launcher. Its position and rotation do not matter much, because it turns.</li><li>Select your target actor, search for <b>Tags</b> in the Details panel, open <span class="ui">Actor > Tags</span> and add <code>InterceptTarget</code>.</li><li>Press Play.</li></ol>
+<div class="tip"><b>Actor Tags, not Component Tags</b>The Details panel shows both. The tag has to be on the actor itself. In a Blueprint, set it in Class Defaults.</div>
+<h3>Launcher</h3>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Intercept Missiles</td><td class="num">On</td><td>On: air defence. Off: fires at a strike zone like the container.</td></tr><tr><td>Auto Detect</td><td class="num">On</td><td>Picks targets by itself. Turn it off to shoot only what is clicked.</td></tr><tr><td>Detection Range</td><td class="num">90000</td><td>How far it sees, in cm.</td></tr><tr><td>Minimum Altitude</td><td class="num">800</td><td>Ignores anything lower than this above the launcher.</td></tr><tr><td>Shots Per Target</td><td class="num">1</td><td>Interceptors fired at each target.</td></tr><tr><td>Rotate To Target</td><td class="num">On</td><td>Turns toward the target before firing.</td></tr><tr><td>Turn Speed</td><td class="num">70</td><td>Degrees per second.</td></tr><tr><td>Target Tag</td><td class="num">InterceptTarget</td><td>Change it to give each side its own tag.</td></tr><tr><td>Friendly Tag</td><td class="num">Friendly</td><td>Actors with this tag are left alone.</td></tr></table></div>
+<h3>Interceptor missile</h3>
+<p>These are in <code>BP_ALS_InterceptorMissile</code>.</p>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Zigzag</td><td class="num">1.3</td><td>How strongly it swerves left, right, up and down on its way. 0 flies straight.</td></tr><tr><td>Turn Rate</td><td class="num">8</td><td>How sharply it can turn.</td></tr><tr><td>Intercept Radius</td><td class="num">200</td><td>Distance at which it explodes, in cm.</td></tr><tr><td>Hit Chance</td><td class="num">1</td><td>0 to 1. After a miss it destroys itself and the launcher tries again.</td></tr><tr><td>Intercept Damage</td><td class="num">100</td><td>Damage sent to the target. Your actor receives it in Event AnyDamage.</td></tr><tr><td>Destroy Target</td><td class="num">On</td><td>Removes the target on a hit. Turn it off if your actor has its own health and death.</td></tr><tr><td>Max Speed</td><td class="num">15500</td><td>Top speed in cm/s.</td></tr></table></div>
+<p>Several launchers can defend the same sky. They skip targets that another launcher has already taken.</p>
+<p>This works the other way round too. Any damage from your game shoots down a missile from this pack in the air, unless you turn <span class="ui">Shot Down By Damage</span> off.</p>
+</section>
+
+<section id="click">
+<h2>Click to intercept</h2>
+<div class="grid2"><figure><a href="../assets/img/mark_far.jpg" target="_blank" rel="noopener"><img src="../assets/img/mark_far.jpg" alt="Yellow frames around distant drones" loading="lazy"></a><figcaption>Yellow: detected</figcaption></figure><figure><a href="../assets/img/mark_lock.jpg" target="_blank" rel="noopener"><img src="../assets/img/mark_lock.jpg" alt="Red frame around a targeted drone" loading="lazy"></a><figcaption>Red: being attacked</figcaption></figure></div>
+<p>Turn on <span class="ui">Click To Intercept</span> and every target gets a frame that keeps the same size on screen, so small and distant targets stay easy to see. Move the cursor near one and its frame grows. Click, and the launcher turns and fires at it. You do not have to hit the target exactly.</p>
+<div class="tw"><table><tr><th>Option</th><th class="num">Default</th><th>What it does</th></tr><tr><td>Click To Intercept</td><td class="num">Off</td><td>Turns on the frames, the mouse cursor and clicking. Use it on one launcher per level.</td></tr><tr><td>Click Key</td><td class="num">Left mouse</td><td>Any key or button.</td></tr><tr><td>Click Angle</td><td class="num">5</td><td>How far from the target you may click, in degrees.</td></tr><tr><td>Marker Size</td><td class="num">1</td><td>Size of the frames.</td></tr></table></div>
+<p>Without a mouse cursor, the target closest to the centre of the view is picked. To order an attack from your own Blueprint, set <span class="ui">Current Target</span> on the launcher.</p>
+<h3>Practice targets</h3>
+<div class="vid"><picture><source srcset="../assets/img/mark_lock.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/drones.webp" width="960" height="540" alt="Interceptors chasing and destroying drones" loading="lazy"></picture></div>
+<p><code>BP_ALS_TargetDrone</code> flies an erratic path and keeps changing its height. <code>BP_ALS_DroneSpawner</code> keeps a set number of them in the air and replaces the ones you shoot down. Open <code>L_ALS_ClickToIntercept</code> and press Play to try it.</p>
+<div class="tip"><b>Multiplayer</b>Movement and interception are not replicated. In a multiplayer game, run them on the server and replicate the result yourself.</div>
+</section>
+
+<section id="sequencer">
+<h2>Sequencer</h2>
+<p>These options are exposed to Sequencer, so you can time everything to a cutscene. Add the actor, click <span class="ui">+ Track</span>, choose <span class="ui">Sequencer</span> and pick the property.</p>
+<div class="tw"><table><tr><th>Actor</th><th>Property</th><th>Key</th></tr><tr><td>Every launcher (tube, silo, container, interceptor)</td><td>SequencerFire</td><td>false, then true: fires</td></tr><tr><td>BP_ALS_BoxLauncher</td><td>AutoDetect</td><td>true: starts defending from this frame</td></tr><tr><td>BP_ALS_TargetDrone</td><td>SequencerTime</td><td>seconds along its path, for repeatable shots</td></tr><tr><td>BP_ALS_StrikeZone</td><td>SequencerLaunch</td><td>false, then true: launches the missiles</td></tr><tr><td>BP_ALS_StrikeZone</td><td>SequencerImpact</td><td>false, then true: plays only the blast</td></tr><tr><td>BP_ALS_Silo</td><td>SequencerOpen</td><td>0 to 1: opens the doors by hand</td></tr><tr><td>BP_ALS_LaunchTube</td><td>SequencerBreakLid</td><td>false, then true: breaks the cover</td></tr></table></div>
+<div class="tip"><b>The missile flies only while the game runs</b>Scrubbing the timeline in the editor does not move it. Press Play or render with Movie Render Queue to see the flight.</div>
+</section>
+
+<section id="fx">
+<h2>Niagara systems</h2>
+<p>Each system also works on its own. Drop it in a level or spawn it from Blueprint. To change the size, set the component scale and the <code>User.EffectScale</code> parameter to the same value. The Blueprints do this for you.</p>
+<div class="tw"><table><tr><th>System</th><th>Effect</th></tr><tr><td>NS_ALS_AirBurst</td><td>Mid-air kill: flash, fireball and burning fragments</td></tr><tr><td>NS_ALS_CoverShatter</td><td>Square launcher cover breaking apart</td></tr><tr><td>NS_ALS_DoorDust</td><td>Dust and steam from opening doors</td></tr><tr><td>NS_ALS_SiloEruption</td><td>Fire, smoke and sparks bursting from the silo</td></tr><tr><td>NS_ALS_BoostBlast</td><td>Blast at the moment of the boost</td></tr><tr><td>NS_ALS_Exhaust</td><td>Rocket flame and smoke trail, along local +X</td></tr><tr><td>NS_ALS_VaporCone</td><td>Condensation cone during the climb</td></tr><tr><td>NS_ALS_DiveCone</td><td>Air-tearing cone during the dive</td></tr><tr><td>NS_ALS_NuclearImpact</td><td>Nuclear blast with a mushroom cloud</td></tr><tr><td>NS_ALS_Impact</td><td>Conventional blast with dirt and debris</td></tr><tr><td>NS_ALS_ColdEject</td><td>Gas burst of a cold launch</td></tr><tr><td>NS_ALS_AirIgnition</td><td>Motor lighting in the air</td></tr><tr><td>NS_ALS_LidShatter</td><td>Tube cover breaking into 12 pieces and small chips</td></tr></table></div>
+<div class="grid2"><figure><a href="../assets/img/nuke_night.jpg" target="_blank" rel="noopener"><img src="../assets/img/nuke_night.jpg" alt="Mushroom cloud at night" loading="lazy"></a></figure><figure><a href="../assets/img/nuke_day.jpg" target="_blank" rel="noopener"><img src="../assets/img/nuke_day.jpg" alt="Mushroom cloud by day" loading="lazy"></a></figure></div>
+</section>
+
+<section id="look">
+<h2>Matching the look of your level</h2>
+<p>Smoke and vapor read the direction and brightness of the sun and the sky light. For this to work, the level needs a directional light with <span class="ui">Atmosphere Sun Light</span> turned on, a Sky Atmosphere and a Sky Light.</p>
+<p>To adjust the result, open these material instances in the <code>Materials</code> folder:</p>
+<div class="tw"><table><tr><th>Parameter</th><th>Found in</th><th>What it does</th></tr><tr><td>SunScale / AmbientScale</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>Brightness from the sun and from the sky</td></tr><tr><td>Tint</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>Color of the smoke</td></tr><tr><td>Density</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>Thickness of the smoke</td></tr><tr><td>SoftEdgeDistance</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>Hides the line where smoke meets the ground</td></tr><tr><td>FireIntensity</td><td>MI_ALS_Fire</td><td>Brightness of fire and explosions</td></tr><tr><td>Intensity, InnerColor, OuterColor</td><td>MI_ALS_FlameCore, FlameOuter</td><td>Rocket flame</td></tr></table></div>
+</section>
+
+<section id="perf">
+<h2>Performance</h2>
+<p>These are cinematic effects. Large layers of smoke cover much of the screen, so the number of overlapping sprites costs more than anything else.</p>
+<ul><li>Lower the <span class="ui">Spawn Rate / Spawn Count</span> of the largest smoke emitters first. They are the ones named Column, GroundRoll, SmokeRing, CapRing, Stem and BaseSurge.</li><li>Explosions light their surroundings with a light renderer. Disable the emitters whose names end in Light if you do not need it.</li><li>Reduce <span class="ui">Effect Scale</span> for missiles far from the camera.</li><li>Set a lower maximum size on the smoke and fire flipbooks. They are 4096 × 4096.</li></ul>
+</section>
+
+<section id="maps">
+<h2>Included maps</h2>
+<div class="grid2"><figure><a href="../assets/img/base_day.jpg" target="_blank" rel="noopener"><img src="../assets/img/base_day.jpg" alt="Desert launch base by day" loading="lazy"></a></figure><figure><a href="../assets/img/city_night.jpg" target="_blank" rel="noopener"><img src="../assets/img/city_night.jpg" alt="City lit by the nuclear flash at night" loading="lazy"></a></figure></div>
+<div class="tw"><table><tr><th>Map</th><th>Contents</th></tr><tr><td>L_ALS_Overview</td><td>Every item in the pack in one place, with the empty and loaded launchers side by side</td></tr><tr><td>L_ALS_Showcase_Night</td><td>Everything in one 44-second sequence, at night</td></tr><tr><td>L_ALS_Showcase_Day</td><td>The same sequence by day</td></tr><tr><td>L_ALS_Interception</td><td>Container launch shot down by the box launcher</td></tr><tr><td>L_ALS_DroneIntercept</td><td>Seven drones shot down in a row</td></tr><tr><td>L_ALS_ClickToIntercept</td><td>Playable: click targets to shoot them down</td></tr><tr><td>L_ALS_NuclearStrike</td><td>Silo launch to mushroom cloud</td></tr><tr><td>L_ALS_ColdLaunch</td><td>Three cold launches in a row</td></tr><tr><td>L_ALS_SiloLaunch</td><td>Silo launch animated only with Sequencer</td></tr></table></div>
+</section>
+
+<section id="trouble">
+<h2>Troubleshooting</h2>
+<div class="tw"><table><tr><th>Problem</th><th>Solution</th></tr><tr><td>Nothing launches</td><td>Check first whether you placed an empty launcher, one without <code>_Loaded</code> in its name. It needs a missile before it can fire. Then check that a zone is picked in the launcher's <span class="ui">Strike Zone</span>. Missiles fly only while playing.</td></tr><tr><td>The missile points sideways in the level</td><td>Set its pitch to 90. At launch it turns upright by itself.</td></tr><tr><td>The missile turns too sharply</td><td>Move the strike zone farther away, or raise <span class="ui">Arc Height</span>.</td></tr><tr><td>Flame in the wrong place</td><td>Drag the <span class="ui">Nozzle Offset</span> handle, or add a <code>Nozzle</code> socket to the mesh.</td></tr><tr><td>The silo doors do not open</td><td>The doors open only when a missile is inside. If you placed the missile yourself, pick it in the silo's <span class="ui">Missile</span> slot.</td></tr><tr><td>Smoke is black</td><td>Turn on <span class="ui">Atmosphere Sun Light</span> on the directional light and add a Sky Atmosphere and a Sky Light.</td></tr><tr><td>Everything is too bright or too dark</td><td>The showcase maps lock the exposure with a post process volume. Copy that volume, or adjust the material values above.</td></tr></table></div>
+</section>
+
+<section id="support">
+<h2>Compatibility and support</h2>
+<div class="tw"><table><tr><th>Item</th><th>Details</th></tr><tr><td>Engine</td><td>Unreal Engine 5.4, 5.5, 5.6, 5.7, 5.8, 5.9</td></tr><tr><td>Platform</td><td>Tested in the editor on Windows with DirectX 12</td></tr><tr><td>Required plugins</td><td>Niagara, included with the engine and on by default</td></tr><tr><td>Contact</td><td><a href="mailto:ryum2studio@gmail.com">ryum2studio@gmail.com</a></td></tr></table></div>
+<p>When you report a problem, please include your engine version and a screenshot of the Details panel.</p>
+</section>
+<footer>© PROJECT M2 STUDIO · Abyss Launch Strike</footer>
+</main>
+</body>
+</html>

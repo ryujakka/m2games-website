@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abyss Launch Strike 사용 가이드</title>
+<meta name="description" content="핵미사일, 콜드런치, 컨테이너 발사대, 요격 시스템을 담은 언리얼 엔진 팩 Abyss Launch Strike의 설치와 옵션별 사용법">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<aside class="side" id="side">
+  <div class="brand"><img src="../assets/img/icon.png" alt=""><b>Abyss<br>Launch Strike</b></div>
+  <p class="ver">v1.06 · UE 5.4 – 5.9</p>
+  <div class="lang"><a class="on" href="../ko/">한국어</a><a href="../en/">English</a></div>
+  <button class="menu-toggle" onclick="document.getElementById('side').classList.toggle('open')">목차</button>
+  <nav>
+    <a href="intro.html">제품 소개</a>
+    <div class="grp">시작하기</div>
+    <a href="#intro">팩 소개</a>
+    <a href="#install">설치</a>
+    <a href="#loaded">빈 발사대와 장전된 발사대</a>
+    <a href="#quick-silo">첫 발사: 핵미사일</a>
+    <a href="#quick-cold">첫 발사: 콜드런치</a>
+    <div class="grp">블루프린트</div>
+    <a href="#flight">비행 경로</a>
+    <a href="#missile">미사일 옵션</a>
+    <a href="#swap">내 미사일로 바꾸기</a>
+    <a href="#silo">사일로와 문</a>
+    <a href="#tube">발사관</a>
+    <a href="#zone">타격존과 트리거</a>
+    <a href="#launchers">컨테이너 발사대</a>
+    <a href="#intercept">요격 시스템</a>
+    <a href="#click">클릭해서 요격하기</a>
+    <div class="grp">활용</div>
+    <a href="#sequencer">시퀀서</a>
+    <a href="#fx">이펙트 목록</a>
+    <a href="#look">레벨에 맞추기</a>
+    <a href="#perf">성능</a>
+    <div class="grp">참고</div>
+    <a href="#maps">포함된 맵</a>
+    <a href="#trouble">문제 해결</a>
+    <a href="#support">지원 버전과 문의</a>
+  </nav>
+</aside>
+<main>
+<header class="hero"><img src="../assets/img/hero.jpg" alt="밤에 불길을 뚫고 사일로에서 솟는 미사일"><div class="cap"><h1>Abyss Launch Strike 사용 가이드</h1><p>핵미사일과 탄도미사일로 타격하고, 날아오는 미사일은 요격합니다. 레벨에 놓고 바로 쓰는 미사일 시스템 팩입니다.</p></div></header>
+<section id="intro">
+<h2>팩 소개</h2>
+<p class="lead"><b>발사, 타격, 요격</b>이 모두 되는 팩입니다. 이펙트만 모아 둔 것이 아니라 발사 신호부터 조준, 비행, 명중, 데미지까지 블루프린트로 완성해 두었습니다. 발사대를 놓고 목표만 지정하면 게임에서 바로 돌아갑니다.</p>
+<p><b>미사일이 장전된 발사대도 따로 준비했습니다.</b> 설정할 시간 없이 바로 쏴 보고 싶다면 <a href="#loaded">장전된 발사대</a>부터 써 보세요.</p>
+<h3>한 팩에 네 가지 시스템</h3>
+<div class="sys"><a href="#quick-silo"><picture><source srcset="../assets/img/silo_fire.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_nuclear.webp" width="800" height="450" alt="" loading="lazy"></picture><b>핵미사일</b><span>사일로 문이 열리고 솟아올라, 큰 포물선을 그리며 날아가 핵폭발을 일으킵니다.</span></a><a href="#quick-cold"><picture><source srcset="../assets/img/cold_lid.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_cold.webp" width="800" height="450" alt="" loading="lazy"></picture><b>콜드런치 탄도미사일</b><span>뚜껑을 깨고 가스로 튀어 오른 뒤, 공중에서 점화해 목표에 내리꽂힙니다.</span></a><a href="#launchers"><picture><source srcset="../assets/img/cont_open.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_container.webp" width="800" height="450" alt="" loading="lazy"></picture><b>컨테이너 위장 탄도미사일</b><span>평범한 화물 컨테이너인 척하다가 지붕을 열고 미사일 4발을 쏩니다.</span></a><a href="#intercept"><picture><source srcset="../assets/img/box_fire.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/sys_intercept.webp" width="800" height="450" alt="" loading="lazy"></picture><b>요격미사일 시스템</b><span>미사일과 드론을 탐지하고 추격해 공중에서 격추합니다.</span></a></div>
+<h3>게임에서 할 수 있는 것</h3>
+<ul class="ready"><li><b>발사 트리거</b>플레이어가 특정 구역에 들어오면 발사하게 할 수 있습니다. 블루프린트, 디테일 패널 버튼, 시퀀서로도 쏩니다.</li><li><b>자동 방어</b>발사대가 가장 가까운 표적부터 차례로 조준하고 격추합니다.</li><li><b>클릭 요격</b>표적에 조준 테두리가 뜨고, 클릭하면 요격미사일을 쏩니다.</li><li><b>태그로 표적 지정</b>직접 만든 미사일, 드론, 비행기도 액터 태그만 붙이면 요격합니다. 아군도 태그로 구분합니다.</li><li><b>데미지 연동</b>요격미사일에 맞은 액터는 데미지를 받습니다. 반대로 플레이어의 무기로 미사일을 격추할 수도 있습니다.</li><li><b>밸런스 조절</b>명중률, 탐지 거리, 회전 속도, 발사 수, 재장전 시간을 디테일 패널에서 조절합니다.</li></ul>
+<div class="feat"><h3>타격</h3><p>핵미사일은 버섯구름을, 일반 탄도미사일은 흙과 파편이 솟구치는 폭발을 일으킵니다.</p><div class="vid"><picture><source srcset="../assets/img/video_poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/showcase_night.webp" width="960" height="540" alt="밤 쇼케이스: 콜드런치, 사일로 발사, 핵 타격"></picture></div><p class="more"><a href="#zone">타격 설정 보기</a></p></div>
+<div class="feat"><h3>요격</h3><p>20연장 발사대가 표적을 향해 돌아 발사하면, 요격미사일이 움직이는 표적을 끝까지 추격해 격추합니다. 미리 짜 둔 경로를 따라가는 연출이 아닙니다.</p><div class="vid"><picture><source srcset="../assets/img/int_hit.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/interception.webp" width="960" height="540" alt="컨테이너에서 쏜 미사일을 요격미사일이 격추하는 장면" loading="lazy"></picture></div><p class="more"><a href="#intercept">요격 설정 보기</a></p></div>
+<p>블루프린트와 나이아가라로만 제작했습니다. C++ 코드가 없고 추가로 설치할 플러그인도 없습니다. 연기와 화염은 유체 시뮬레이션으로 만들었으며 레벨의 햇빛과 하늘빛에 반응합니다. 낮 레벨에서는 밝게, 밤 레벨에서는 어둡게 보입니다.</p>
+</section>
+
+<section id="install">
+<h2>설치</h2>
+<ol class="steps"><li>Fab 라이브러리에서 내 프로젝트에 추가합니다. 함께 들어 있는 프로젝트를 바로 열어도 됩니다.</li><li>파일은 모두 <code>Content/AbyssLaunchStrike</code> 폴더 안에 있습니다.</li><li><code>Maps/L_ALS_Showcase_Night</code>를 열고 <span class="ui">Play</span>를 누르세요. 발사부터 핵폭발까지 자동으로 재생됩니다.</li><li><code>Maps/L_ALS_Overview</code>를 열면 팩에 든 블루프린트, 메시, 머티리얼, 이펙트를 한곳에서 볼 수 있습니다.</li></ol>
+<div class="tip"><b>처음 열 때는 조금 기다려 주세요</b>셰이더를 컴파일하는 동안에는 이펙트가 이상하게 보이거나 아예 안 보일 수 있습니다. 화면 오른쪽 아래의 컴파일 표시가 사라지면 정상으로 보입니다.</div>
+<div class="tw"><table><tr><th>폴더</th><th>내용</th></tr><tr><td>Blueprints</td><td>미사일, 사일로, 발사대, 타격존, 표적 드론. 주로 이 폴더를 쓰게 됩니다.</td></tr><tr><td>FX</td><td>나이아가라 이펙트 13종. 단독으로도 쓸 수 있습니다.</td></tr><tr><td>Maps</td><td>쇼케이스 맵 2개, 장면별 맵 6개, 전체 보기 맵 1개</td></tr><tr><td>Sequences</td><td>맵에서 재생하는 레벨 시퀀스</td></tr><tr><td>Meshes / Materials / Textures</td><td>미사일, 사일로, 기지 소품, 머티리얼, 플립북</td></tr></table></div>
+</section>
+
+<section id="loaded">
+<h2>빈 발사대와 장전된 발사대</h2>
+<p class="lead">구입 후 바로 설치하고 사용할 수 있습니다. 기본은 <b>속이 빈 발사대(런처)</b>이고, 바로 사용하려는 구매자분들을 위해 <b>런처 안에 미사일을 장전한 버전</b>을 추가했습니다.</p>
+<div class="tw"><table><tr><th>발사대</th><th>빈 발사대(기본)</th><th>장전된 발사대</th></tr><tr><td>콜드런치 발사관</td><td><code>BP_ALS_LaunchTube</code></td><td><code>BP_ALS_LaunchTube_Loaded</code></td></tr><tr><td>핵미사일 사일로</td><td><code>BP_ALS_Silo</code></td><td><code>BP_ALS_Silo_Loaded</code></td></tr><tr><td>컨테이너 발사대</td><td><code>BP_ALS_ContainerLauncher</code></td><td><code>BP_ALS_ContainerLauncher_Loaded</code></td></tr><tr><td>요격 발사대</td><td><code>BP_ALS_BoxLauncher</code></td><td><code>BP_ALS_BoxLauncher_Loaded</code></td></tr></table></div>
+<div class="grid2"><figure><a href="../assets/img/loaded_box.jpg" target="_blank" rel="noopener"><img src="../assets/img/loaded_box.jpg" alt="빈 요격 발사대와 장전된 요격 발사대" loading="lazy"></a><figcaption>왼쪽은 빈 요격 발사대, 오른쪽은 20발이 장전된 발사대</figcaption></figure><figure><a href="../assets/img/loaded_container.jpg" target="_blank" rel="noopener"><img src="../assets/img/loaded_container.jpg" alt="미사일 네 발이 장전된 컨테이너 발사대" loading="lazy"></a><figcaption>미사일 4발이 장전된 컨테이너 발사대</figcaption></figure></div>
+<h3>바로 쏘고 싶다면: 장전된 발사대</h3>
+<p>이름이 <code>_Loaded</code>로 끝나는 블루프린트를 레벨에 놓으세요. 발사관마다 미사일이 이미 들어 있습니다. <span class="ui">Strike Zone</span>에 타격존만 지정하면 바로 발사할 수 있고, 요격 발사대는 놓기만 해도 날아오는 미사일을 요격합니다.</p>
+<h3>내 미사일을 쓰고 싶다면: 빈 발사대</h3>
+<p>빈 발사대는 미사일을 넣기 전까지 아무것도 쏘지 않습니다. 넣는 방법은 세 가지입니다.</p>
+<div class="tw"><table><tr><th>방법</th><th>설정</th></tr><tr><td>내 메시만 넣기</td><td><span class="ui">Missile Mesh</span>에 메시를 넣고 <span class="ui">Auto Load</span>를 켭니다. 네 가지 발사대에서 모두 됩니다. 크기는 <span class="ui">Missile Mesh Scale</span>로 맞춥니다.</td></tr><tr><td>내 미사일 블루프린트 넣기</td><td>미사일 블루프린트의 자식을 만들어 <span class="ui">Missile Class</span>에 넣고 <span class="ui">Auto Load</span>를 켭니다. 컨테이너와 요격 발사대는 튜브 안에 보일 메시를 <span class="ui">Loaded Mesh</span>에도 넣어 주세요.</td></tr><tr><td>게임 중에 장전하기</td><td>발사관과 사일로는 <span class="ui">Load Missile</span>, 컨테이너와 요격 발사대는 <span class="ui">Reload</span>를 호출합니다. 탄약을 구해 와서 장전하는 연출에 쓸 수 있습니다.</td></tr></table></div>
+<h3>트럭이나 배에 싣고 쏘기</h3>
+<p>런처를 움직이는 액터에 붙여도 됩니다. 아웃라이너에서 런처를 트럭 위로 끌어다 놓거나, 블루프린트에서 <span class="ui">Attach Actor To Actor</span>를 쓰세요. 안에 든 미사일이 런처와 함께 움직이고, 달리는 중에 쏴도 발사관 방향으로 곧게 나갑니다. 네 가지 런처 모두 되고, 직접 넣은 미사일도 마찬가지입니다.</p>
+<div class="tip"><b>튜브 안의 미사일을 보고 싶다면</b>발사관은 <span class="ui">Show Lid</span>, 컨테이너와 요격 발사대는 <span class="ui">Show Covers</span>를 끄세요. 뚜껑이 사라져 안에 든 미사일이 보입니다. 한 발 쏠 때마다 튜브도 하나씩 비워집니다.</div>
+</section>
+
+<section id="quick-silo">
+<h2>첫 발사: 핵미사일 사일로</h2>
+<ol class="steps"><li><code>BP_ALS_Silo_Loaded</code>를 레벨에 놓습니다. 핵미사일이 이미 들어 있습니다. 깊이가 약 22m이므로 바닥에 구멍을 내거나 높은 곳에 놓으세요.</li><li>쏘고 싶은 곳에 <code>BP_ALS_StrikeZone</code>을 놓습니다.</li><li>사일로를 선택하고 <span class="ui">Strike Zone</span>에 방금 놓은 타격존을 지정합니다.</li><li><span class="ui">Play</span>를 누르고, 타격존을 선택해 디테일 패널의 <span class="ui">Trigger Launch</span>를 누릅니다.</li></ol>
+<div class="grid3"><figure><a href="../assets/img/silo_closed.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_closed.jpg" alt="문이 닫힌 사일로" loading="lazy"></a></figure><figure><a href="../assets/img/silo_open.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_open.jpg" alt="문이 열리는 사일로" loading="lazy"></a></figure><figure><a href="../assets/img/silo_fire.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_fire.jpg" alt="사일로에서 터져 나오는 화염과 연기" loading="lazy"></a></figure></div>
+<p>문이 먼저 열리고, 다 열리면 미사일이 화염과 함께 솟아오릅니다. 문과 점화 타이밍은 자동으로 맞춰집니다.</p>
+<div class="tip"><b>타격존은 멀리 두세요</b>사일로 미사일은 큰 포물선을 그리며 날아갑니다. 1km(100,000cm) 이상 떨어뜨려야 자연스럽습니다. 너무 가까우면 공중에서 급하게 꺾입니다.</div>
+<h3>빈 사일로에 미사일을 직접 세우려면</h3>
+<p><code>BP_ALS_Silo</code>를 놓고 <code>BP_ALS_LaunchMissile</code>을 같은 위치에 놓습니다. 미사일의 피치(Y 회전)를 <code>90</code>으로 돌리고 <code>2010</code>cm 내린 뒤, 사일로의 <span class="ui">Missile</span>에 지정하세요. 타격존 지정과 발사는 위와 같습니다.</p>
+</section>
+
+<section id="quick-cold">
+<h2>첫 발사: 콜드런치</h2>
+<ol class="steps"><li><code>BP_ALS_LaunchTube_Loaded</code>를 레벨에 놓습니다. 여러 대를 나란히 놓아도 됩니다.</li><li>쏘고 싶은 곳에 <code>BP_ALS_StrikeZone</code>을 놓고, 발사관의 <span class="ui">Strike Zone</span>에 지정합니다.</li><li><span class="ui">Play</span>를 누르고 타격존의 <span class="ui">Trigger Launch</span>를 누릅니다. 여러 대를 연결했다면 <span class="ui">Salvo Delay</span> 간격으로 차례로 발사됩니다.</li></ol>
+<div class="grid3"><figure><a href="../assets/img/cold_lid.jpg" target="_blank" rel="noopener"><img src="../assets/img/cold_lid.jpg" alt="조각나며 날아가는 발사관 뚜껑" loading="lazy"></a></figure><figure><a href="../assets/img/cold_ignite.jpg" target="_blank" rel="noopener"><img src="../assets/img/cold_ignite.jpg" alt="공중에서 점화하는 미사일" loading="lazy"></a></figure><figure><a href="../assets/img/cold_impact.jpg" target="_blank" rel="noopener"><img src="../assets/img/cold_impact.jpg" alt="파편이 튀는 재래식 폭발" loading="lazy"></a></figure></div>
+<h3>빈 발사관에 미사일을 직접 세우려면</h3>
+<p><code>BP_ALS_LaunchTube</code>를 놓고 <code>BP_ALS_ColdLaunchMissile</code>을 같은 위치에 놓습니다. 미사일을 <code>16</code>cm 올리고 피치를 <code>90</code>으로 돌린 뒤, 발사관의 <span class="ui">Missile</span>에 지정하세요.</p>
+</section>
+
+<section id="flight">
+<h2>미사일이 나는 방식</h2>
+<p>비행 경로는 아래 다섯 가지 값으로 정해집니다. 길이 단위는 cm입니다.</p>
+<div class="dia"><svg viewBox="0 0 900 430" role="img" aria-label="비행 경로 그림"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a7a"/></marker></defs>
+<rect x="0" y="372" width="900" height="58" fill="#e9e3d3"/><rect x="150" y="372" width="28" height="44" fill="#0f1d44"/>
+<path d="M164 372V214C164 20 722 20 736 366" fill="none" stroke="#c99a2e" stroke-width="5" stroke-linecap="round"/>
+<path d="M164 372V322" stroke="#d2552a" stroke-width="7" stroke-linecap="round"/><circle cx="164" cy="322" r="6" fill="#d2552a"/><circle cx="164" cy="214" r="6" fill="#1f3a7a"/><path d="M724 366l12 -22l12 22z" fill="#d2552a"/>
+<g stroke="#1f3a7a" stroke-width="1.6" fill="none"><path d="M98 370V324" marker-start="url(#a)" marker-end="url(#a)"/><path d="M44 370V216" marker-start="url(#a)" marker-end="url(#a)"/><path d="M430 212V72" marker-start="url(#a)" marker-end="url(#a)"/><path d="M36 214H640" stroke-dasharray="5 6" opacity=".55"/><path d="M90 322H158" stroke-dasharray="4 5" opacity=".55"/></g>
+<text x="186" y="352">Rise Height</text><text class="s" x="186" y="370">천천히 솟은 뒤 급가속</text><text x="54" y="262">Climb</text><text x="54" y="281">Altitude</text><text x="444" y="146">Arc Height</text><text class="s" x="444" y="165">포물선이 더 올라가는 높이</text>
+<text x="560" y="300">Dive Steepness</text><text class="s" x="560" y="319">1이면 수직 낙하</text><text x="690" y="396">Strike Zone</text><text class="s" x="190" y="232">포물선이 시작되는 지점</text><text class="s" x="250" y="52">Apex Slowdown: 꼭대기 근처에서 느려짐</text></svg></div>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Rise Height</td><td class="num">2360</td><td>급가속 전까지 천천히 상승하는 높이</td></tr><tr><td>Rise Time</td><td class="num">5.4</td><td>천천히 상승하는 시간(초)</td></tr><tr><td>Climb Altitude</td><td class="num">24000</td><td>수직으로 상승하는 높이. 이 높이부터 포물선을 그립니다.</td></tr><tr><td>Arc Height</td><td class="num">14000</td><td>Climb Altitude에서 포물선 꼭대기까지의 높이</td></tr><tr><td>Wide Arc</td><td class="num">켜짐</td><td>켜면 거리가 멀수록 포물선이 커집니다. 끄면 Arc Height 값만 써서 빠르게 꺾입니다.</td></tr><tr><td>Apex Slowdown</td><td class="num">0.3</td><td>꼭대기에서 느려지는 정도. 0이면 속도가 일정합니다.</td></tr><tr><td>Dive Steepness</td><td class="num">0.85</td><td>0에 가까우면 비스듬히, 1이면 수직으로 떨어집니다.</td></tr><tr><td>Boost Speed</td><td class="num">1400</td><td>급가속하는 순간의 속도(cm/s)</td></tr><tr><td>Acceleration</td><td class="num">3600</td><td>가속도(cm/s²)</td></tr><tr><td>Max Speed</td><td class="num">26000</td><td>최고 속도(cm/s)</td></tr></table></div>
+<p>콜드런치 미사일도 같은 블루프린트를 씁니다. 짧고 빠르게 튀어나오도록 값을 바꾸고, 고도를 낮추고, <span class="ui">Wide Arc</span>를 꺼 두었습니다.</p>
+</section>
+
+<section id="missile">
+<h2>미사일 옵션</h2>
+<h3>발사</h3>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Strike Zone</td><td class="num">없음</td><td>미사일이 떨어질 타격존. 타격존이나 발사대로 쏘면 자동으로 지정됩니다.</td></tr><tr><td>Auto Launch</td><td class="num">꺼짐</td><td>플레이를 시작하자마자 발사</td></tr><tr><td>Launch Delay</td><td class="num">0</td><td>발사 신호를 받고 실제로 쏘기까지의 시간(초). 사일로에서는 문이 열리는 시간이 자동으로 더해집니다.</td></tr><tr><td>Cold Launch</td><td class="num">꺼짐</td><td>켜면 가스로 먼저 튀어 오른 뒤 공중에서 점화</td></tr><tr><td>Eject Height</td><td class="num">0</td><td>미사일 피벗에서 발사관 입구까지의 높이. 이 위치에서 가스가 뿜어져 나옵니다.</td></tr></table></div>
+<h3>수증기 콘</h3>
+<div class="grid2"><figure><a href="../assets/img/vapor.jpg" target="_blank" rel="noopener"><img src="../assets/img/vapor.jpg" alt="노즈콘 아래에서 생기는 수증기 콘" loading="lazy"></a><figcaption><span class="ui">Vapor Cone</span> : 상승하며 급가속할 때 한 번</figcaption></figure><figure><a href="../assets/img/dive.jpg" target="_blank" rel="noopener"><img src="../assets/img/dive.jpg" alt="하강하며 공기를 찢는 콘" loading="lazy"></a><figcaption><span class="ui">Dive Cone</span> : 하강을 시작해 착탄할 때까지</figcaption></figure></div>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Use Vapor Cone</td><td class="num">켜짐</td><td>상승 중 생기는 하얀 수증기 콘</td></tr><tr><td>Use Dive Cone</td><td class="num">켜짐</td><td>하강 중 생기는 충격파</td></tr><tr><td>Vapor Cone Speed</td><td class="num">7000</td><td>수증기 콘이 생기는 속도(cm/s)</td></tr><tr><td>Vapor Cone Offset</td><td class="num">1470</td><td>미사일 피벗에서 수증기 콘까지의 거리. 탄두 바로 아래에 두면 가장 자연스럽습니다.</td></tr><tr><td>Dive Cone Offset</td><td class="num">1840</td><td>미사일 피벗에서 탄두 끝 바로 앞까지의 거리</td></tr><tr><td>Cone Scale</td><td class="num">1</td><td>수증기 콘과 충격파의 크기. 반지름 90cm 정도의 미사일이 1에 맞습니다.</td></tr></table></div>
+<h3>이펙트</h3>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Effect Scale</td><td class="num">1</td><td>화염과 발사 이펙트의 크기</td></tr><tr><td>Impact Scale</td><td class="num">1</td><td>폭발 크기</td></tr><tr><td>Boost / Eject / Ignition / Impact Effect</td><td class="num">지정됨</td><td>급가속, 가스 분출, 점화, 폭발에 쓰는 나이아가라 이펙트. 원하는 것으로 교체할 수 있습니다.</td></tr></table></div>
+<h3>글자</h3>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Show Slogan</td><td class="num">꺼짐</td><td>동체에 세로로 크게 들어가는 문구</td></tr><tr><td>Show Name</td><td class="num">켜짐</td><td>동체의 작은 PROJECT M2 표기</td></tr></table></div>
+<p>글자는 미사일과 별개의 메시입니다. 꺼도 미사일 모양은 그대로이고, <span class="ui">Slogan Mesh</span>와 <span class="ui">Name Mesh</span>에 다른 메시를 넣어 바꿀 수 있습니다.</p>
+</section>
+
+<section id="swap">
+<h2>내 미사일로 바꾸기</h2>
+<ol class="steps"><li>메시를 준비합니다. 탄두가 <b>+X</b>를 향하고 피벗이 노즐에 있어야 합니다.</li><li>미사일의 <span class="ui">Missile Mesh Asset</span>에 메시를 넣습니다. 발사대에서 바로 바꾸려면 발사대의 <span class="ui">Missile Mesh</span>에 넣어도 됩니다.</li><li>화염 위치를 맞춥니다. 메시에 <code>Nozzle</code> 소켓이 있으면 화염이 그 자리에 붙습니다. 소켓이 없으면 뷰포트에서 <span class="ui">Nozzle Offset</span> 핸들을 끌어 옮기세요.</li><li><span class="ui">Effect Scale</span>과 <span class="ui">Cone Scale</span>로 이펙트 크기를 맞추고, <span class="ui">Vapor Cone Offset</span>과 <span class="ui">Dive Cone Offset</span>을 미사일 길이에 맞춥니다.</li><li>글자가 동체와 맞지 않으면 <span class="ui">Slogan Mesh</span>와 <span class="ui">Name Mesh</span>를 비웁니다.</li></ol>
+<figure><a href="../assets/img/swap.jpg" target="_blank" rel="noopener"><img src="../assets/img/swap.jpg" alt="메시를 바꾼 미사일 두 개" loading="lazy"></a><figcaption>왼쪽: 소켓이 없는 기본 원기둥. Nozzle Offset으로 화염 위치를 맞췄습니다. 오른쪽: Nozzle 소켓이 있는 메시.</figcaption></figure>
+<div class="tw"><table><tr><th>기본 메시</th><th>길이</th><th>Effect Scale</th><th>Cone Scale</th></tr><tr><td>핵미사일</td><td>18 m</td><td>1</td><td>1</td></tr><tr><td>범용 미사일</td><td>3 m</td><td>0.19</td><td>0.18</td></tr></table></div>
+</section>
+
+<section id="silo">
+<h2>사일로와 문</h2>
+<div class="grid2"><figure><a href="../assets/img/silo_open.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_open.jpg" alt="경첩으로 열리는 문" loading="lazy"></a><figcaption>여닫이(기본)</figcaption></figure><figure><a href="../assets/img/silo_slide.jpg" target="_blank" rel="noopener"><img src="../assets/img/silo_slide.jpg" alt="옆으로 밀리는 문" loading="lazy"></a><figcaption>미닫이: <span class="ui">Slide Doors</span>를 켠 모습</figcaption></figure></div>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Auto Load</td><td class="num">기본 꺼짐, _Loaded 켜짐</td><td>시작할 때 미사일을 안에 세워 둡니다.</td></tr><tr><td>Missile Class</td><td class="num">지정됨</td><td>장전할 미사일 블루프린트</td></tr><tr><td>Missile Mesh / Missile Mesh Scale</td><td class="num">없음 / 1</td><td>내 미사일 메시와 크기. 비워 두면 기본 미사일을 씁니다.</td></tr><tr><td>Missile Nozzle</td><td class="num">0, 0, 0</td><td>메시의 피벗이 노즐에 없을 때 화염 위치를 옮깁니다.</td></tr><tr><td>Strike Zone</td><td class="num">없음</td><td>미사일이 떨어질 타격존</td></tr><tr><td>Reload Time</td><td class="num">0</td><td>0보다 크면 쏘고 이 시간(초) 뒤에 새 미사일을 장전</td></tr><tr><td>Missile</td><td class="num">없음</td><td>레벨에 직접 세워 둔 미사일을 쓸 때 지정합니다. Auto Load보다 먼저 적용됩니다.</td></tr><tr><td>Slide Doors</td><td class="num">꺼짐</td><td>끄면 여닫이, 켜면 미닫이</td></tr><tr><td>Open Angle</td><td class="num">105</td><td>여닫이문이 열리는 각도</td></tr><tr><td>Slide Distance</td><td class="num">215</td><td>미닫이문이 움직이는 거리(cm)</td></tr><tr><td>Open Time</td><td class="num">2.1</td><td>문이 다 열리는 데 걸리는 시간(초)</td></tr><tr><td>Ignition Delay</td><td class="num">0.5</td><td>문이 열린 뒤 점화하기까지의 시간(초)</td></tr><tr><td>Silo Mesh Asset / Left Door Mesh / Right Door Mesh</td><td class="num">지정됨</td><td>원하는 메시로 교체합니다. 문 메시는 피벗이 경첩 쪽 모서리에 있고 +X 방향으로 뻗어 있어야 합니다. 오른쪽 문은 자동으로 180도 돌아갑니다.</td></tr><tr><td>Door Distance</td><td class="num">205</td><td>사일로 중심에서 경첩까지의 거리</td></tr><tr><td>Door Height</td><td class="num">43</td><td>지면에서 경첩까지의 높이</td></tr><tr><td>Door Scale</td><td class="num">1, 1, 1</td><td>두 문의 크기</td></tr><tr><td>Preview Open</td><td class="num">0</td><td>에디터에서 문이 열린 모습 미리 보기. 0은 닫힘, 1은 열림</td></tr><tr><td>Use Door Dust / Use Eruption</td><td class="num">켜짐</td><td>문이 열릴 때의 먼지 / 점화할 때의 화염과 연기</td></tr><tr><td>Effect Scale</td><td class="num">1</td><td>사일로 이펙트의 크기</td></tr></table></div>
+<p><span class="ui">Open Doors</span>와 <span class="ui">Close Doors</span>를 호출하면 미사일 없이 문만 여닫을 수도 있습니다.</p>
+</section>
+
+<section id="tube">
+<h2>발사관</h2>
+<p>콜드런치용 발사관입니다. 미사일이 튀어나오는 순간 뚜껑이 깨집니다. <span class="ui">Break Lid</span>를 호출하면 미사일 없이 뚜껑만 깨뜨릴 수도 있습니다.</p>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Auto Load</td><td class="num">기본 꺼짐, _Loaded 켜짐</td><td>시작할 때 미사일을 안에 세워 둡니다.</td></tr><tr><td>Missile Class</td><td class="num">지정됨</td><td>장전할 미사일 블루프린트</td></tr><tr><td>Missile Mesh / Missile Mesh Scale</td><td class="num">없음 / 1</td><td>내 미사일 메시와 크기. 비워 두면 기본 미사일을 씁니다.</td></tr><tr><td>Missile Nozzle</td><td class="num">0, 0, 0</td><td>메시의 피벗이 노즐에 없을 때 화염 위치를 옮깁니다.</td></tr><tr><td>Strike Zone</td><td class="num">없음</td><td>미사일이 떨어질 타격존</td></tr><tr><td>Reload Time</td><td class="num">0</td><td>0보다 크면 쏘고 이 시간(초) 뒤에 새 미사일을 장전</td></tr><tr><td>Missile</td><td class="num">없음</td><td>레벨에 직접 세워 둔 미사일을 쓸 때 지정합니다. Auto Load보다 먼저 적용됩니다.</td></tr><tr><td>Show Lid</td><td class="num">켜짐</td><td>뚜껑 표시. 빈 발사관에서는 미사일을 넣어야 보입니다.</td></tr></table></div>
+</section>
+
+<section id="zone">
+<h2>타격존과 트리거</h2>
+<p>타격존은 <b>미사일이 떨어질 자리이자 발사 스위치</b>입니다. 쏘고 싶은 곳에 타격존을 놓고, 발사대의 <span class="ui">Strike Zone</span>에 지정하세요. 타격존이 발사 신호를 받으면 연결된 발사대가 모두 그 자리로 미사일을 쏩니다. 핵미사일, 콜드런치, 컨테이너 모두 같은 방식입니다.</p>
+<p>발사 신호는 네 가지 방법으로 보냅니다.</p>
+<div class="tw"><table><tr><th>방법</th><th>사용법</th></tr><tr><td>블루프린트</td><td>타격존의 <span class="ui">Trigger Launch</span>를 호출합니다.</td></tr><tr><td>트리거 박스</td><td><span class="ui">Launch On Overlap</span>을 켭니다. 플레이어나 다른 액터가 박스에 들어오면 발사됩니다. 박스는 타격 지점과 떨어진 곳으로 옮겨도 됩니다.</td></tr><tr><td>디테일 패널</td><td>플레이 중에 타격존을 선택하고 <span class="ui">Trigger Launch</span> 버튼을 누릅니다.</td></tr><tr><td>시퀀서</td><td><code>SequencerLaunch</code>에 키를 찍습니다. <a href="#sequencer">시퀀서</a>를 참고하세요.</td></tr></table></div>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Missile, Missile 2, Missile 3</td><td class="num">없음</td><td>발사대 없이 레벨에 직접 세워 둔 미사일을 쏠 때 지정합니다. 1번부터 차례로 채우세요.</td></tr><tr><td>Salvo Delay</td><td class="num">0.6</td><td>여러 발을 쏠 때의 발사 간격(초)</td></tr><tr><td>Launch On Overlap</td><td class="num">꺼짐</td><td>트리거 박스에 들어오면 발사. 한 번만 발사합니다.</td></tr><tr><td>Impact Effect / Impact Scale</td><td class="num">핵폭발 / 1</td><td>미사일 없이 폭발만 일으키는 <span class="ui">Trigger Impact</span>에 쓰는 이펙트와 크기</td></tr></table></div>
+</section>
+
+<section id="launchers">
+<h2>컨테이너 발사대</h2>
+<p>겉모습은 평범한 화물 컨테이너입니다. 발사 신호를 받으면 지붕이 열리며 발사관 4개가 일어서고, 미사일을 한 발씩 쏩니다. 바로 쏘려면 <code>BP_ALS_ContainerLauncher_Loaded</code>를, 내 미사일을 넣으려면 <code>BP_ALS_ContainerLauncher</code>를 쓰세요.</p>
+<div class="grid3"><figure><a href="../assets/img/cont_closed.jpg" target="_blank" rel="noopener"><img src="../assets/img/cont_closed.jpg" alt="화물로 위장한 컨테이너 발사대" loading="lazy"></a></figure><figure><a href="../assets/img/cont_open.jpg" target="_blank" rel="noopener"><img src="../assets/img/cont_open.jpg" alt="발사관을 세우는 컨테이너 발사대 두 대" loading="lazy"></a></figure><figure><a href="../assets/img/cont_fire.jpg" target="_blank" rel="noopener"><img src="../assets/img/cont_fire.jpg" alt="컨테이너에서 튀어나오는 미사일" loading="lazy"></a></figure></div>
+<ol class="steps"><li>컨테이너를 놓고, 쏘고 싶은 곳에 <code>BP_ALS_StrikeZone</code>을 놓습니다.</li><li>컨테이너의 <span class="ui">Strike Zone</span>에 타격존을 지정합니다.</li><li>타격존의 <span class="ui">Trigger Launch</span>나 컨테이너의 <span class="ui">Fire</span>를 호출하면 발사됩니다.</li></ol>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Missile Class</td><td class="num">지정됨</td><td>발사할 미사일 블루프린트. 직접 만든 미사일은 자식 블루프린트로 만들어 넣으세요.</td></tr><tr><td>Auto Load</td><td class="num">기본 꺼짐, _Loaded 켜짐</td><td>시작할 때 튜브마다 미사일을 채워 둡니다.</td></tr><tr><td>Show Covers</td><td class="num">켜짐</td><td>발사관 덮개 표시. 끄면 안에 든 미사일이 보입니다.</td></tr><tr><td>Missile Mesh / Missile Mesh Scale</td><td class="num">없음 / 1</td><td>내 미사일 메시와 크기. 비워 두면 기본 미사일을 씁니다.</td></tr><tr><td>Shots Per Fire</td><td class="num">4</td><td>발사 신호 한 번에 쏘는 수</td></tr><tr><td>Shot Interval</td><td class="num">0.9</td><td>발사 간격(초)</td></tr><tr><td>Aim Spread</td><td class="num">0</td><td>탄착점이 흩어지는 범위(cm)</td></tr><tr><td>Fire Elevation</td><td class="num">74</td><td>발사 각도. 90이면 수직으로 쏩니다.</td></tr><tr><td>Raise Speed</td><td class="num">26</td><td>발사관이 일어서는 속도(초당 각도)</td></tr><tr><td>Hold Time</td><td class="num">5</td><td>마지막 발을 쏜 뒤 다시 닫힐 때까지의 시간(초)</td></tr><tr><td>Auto Fire Every</td><td class="num">0</td><td>0보다 크면 이 간격(초)마다 자동으로 발사</td></tr><tr><td>Reload Time</td><td class="num">0</td><td>0보다 크면 다 쏘고 이 시간(초) 뒤에 재장전</td></tr><tr><td>Preview Raised</td><td class="num">꺼짐</td><td>에디터에서 발사관이 일어선 모습 미리 보기</td></tr></table></div>
+</section>
+
+<section id="intercept">
+<h2>요격 시스템</h2>
+<p>20연장 방공 발사대입니다. 표적을 탐지하면 그쪽으로 돌아 발사관을 세우고 요격미사일을 쏩니다. 요격미사일은 표적의 속도와 방향으로 충돌 지점을 계산하고, 명중할 때까지 경로를 계속 수정합니다. 지그재그로 추격하다가 마지막에는 곧장 돌진합니다.</p>
+<p>바로 쓰려면 요격미사일 20발이 장전된 <code>BP_ALS_BoxLauncher_Loaded</code>를 놓으세요. 기본 <code>BP_ALS_BoxLauncher</code>는 비어 있어서 장전하기 전에는 요격하지 않습니다.</p>
+<div class="grid2"><figure><a href="../assets/img/box_fire.jpg" target="_blank" rel="noopener"><img src="../assets/img/box_fire.jpg" alt="요격미사일을 쏘는 발사대" loading="lazy"></a></figure><figure><a href="../assets/img/int_hit.jpg" target="_blank" rel="noopener"><img src="../assets/img/int_hit.jpg" alt="미사일과 정면으로 만나는 요격미사일" loading="lazy"></a></figure></div>
+<h3>요격 대상 정하기</h3>
+<div class="tw"><table><tr><th>대상</th><th>설정</th></tr><tr><td>이 팩의 미사일</td><td>필요 없습니다. 상승을 마치고 포물선 비행에 들어가면 자동으로 탐지합니다.</td></tr><tr><td>직접 만든 미사일, 드론, 비행기</td><td>액터 태그 <code>InterceptTarget</code>을 추가합니다.</td></tr><tr><td>아군 비행기와 미사일</td><td>액터 태그 <code>Friendly</code>를 추가합니다. 이 태그가 있으면 쏘지 않습니다.</td></tr></table></div>
+<ol class="steps"><li><code>BP_ALS_BoxLauncher_Loaded</code>를 놓습니다. 표적 쪽으로 알아서 회전하므로 방향은 신경 쓰지 않아도 됩니다.</li><li>요격할 액터를 선택하고 디테일 패널에서 <b>Tags</b>를 검색한 뒤 <span class="ui">Actor > Tags</span>에 <code>InterceptTarget</code>을 추가합니다.</li><li><span class="ui">Play</span>를 누르면 자동으로 요격합니다.</li></ol>
+<div class="tip"><b>컴포넌트 태그가 아니라 액터 태그입니다</b>디테일 패널에 비슷한 항목이 둘 있으니 주의하세요. 반드시 액터의 Tags에 넣어야 합니다. 블루프린트에서는 클래스 디폴트에 넣으면 됩니다.</div>
+<h3>발사대</h3>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Intercept Missiles</td><td class="num">켜짐</td><td>켜면 요격용, 끄면 컨테이너처럼 타격존으로 쏘는 지상 공격용</td></tr><tr><td>Auto Detect</td><td class="num">켜짐</td><td>표적을 자동으로 고릅니다. 끄면 클릭한 표적만 쏩니다.</td></tr><tr><td>Detection Range</td><td class="num">90000</td><td>탐지 거리(cm)</td></tr><tr><td>Minimum Altitude</td><td class="num">800</td><td>발사대보다 이만큼(cm) 높이 있는 표적만 요격</td></tr><tr><td>Shots Per Target</td><td class="num">1</td><td>표적 하나에 쏘는 수</td></tr><tr><td>Rotate To Target</td><td class="num">켜짐</td><td>쏘기 전에 표적 쪽으로 회전</td></tr><tr><td>Turn Speed</td><td class="num">70</td><td>회전 속도(초당 각도)</td></tr><tr><td>Target Tag</td><td class="num">InterceptTarget</td><td>요격 대상 태그. 팀마다 다른 태그를 쓰려면 바꾸세요.</td></tr><tr><td>Friendly Tag</td><td class="num">Friendly</td><td>아군 태그. 이 태그가 있으면 쏘지 않습니다.</td></tr></table></div>
+<h3>요격미사일</h3>
+<p><code>BP_ALS_InterceptorMissile</code>의 옵션입니다.</p>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Zigzag</td><td class="num">1.3</td><td>지그재그로 흔들리는 정도. 0이면 곧게 날아갑니다.</td></tr><tr><td>Turn Rate</td><td class="num">8</td><td>선회력. 클수록 급하게 방향을 바꿉니다.</td></tr><tr><td>Intercept Radius</td><td class="num">200</td><td>표적과 이 거리(cm) 안에 들어오면 폭발</td></tr><tr><td>Hit Chance</td><td class="num">1</td><td>명중률(0~1). 빗나가면 자폭하고 발사대가 다시 쏩니다.</td></tr><tr><td>Intercept Damage</td><td class="num">100</td><td>표적에 주는 데미지. 맞은 액터의 Event AnyDamage로 전달됩니다.</td></tr><tr><td>Destroy Target</td><td class="num">켜짐</td><td>맞은 표적을 바로 제거합니다. 체력이나 파괴 연출을 직접 만들었다면 끄세요.</td></tr><tr><td>Max Speed</td><td class="num">15500</td><td>최고 속도(cm/s)</td></tr></table></div>
+<p>발사대를 여러 대 놓으면 서로 다른 표적을 나눠 맡습니다.</p>
+<p>이 팩의 미사일은 플레이어의 무기로 맞혀도 격추됩니다. 격추되지 않게 하려면 미사일의 <span class="ui">Shot Down By Damage</span>를 끄세요.</p>
+</section>
+
+<section id="click">
+<h2>클릭해서 요격하기</h2>
+<div class="grid2"><figure><a href="../assets/img/mark_far.jpg" target="_blank" rel="noopener"><img src="../assets/img/mark_far.jpg" alt="멀리 있는 드론의 노란 테두리" loading="lazy"></a><figcaption>노란색: 탐지됨</figcaption></figure><figure><a href="../assets/img/mark_lock.jpg" target="_blank" rel="noopener"><img src="../assets/img/mark_lock.jpg" alt="조준된 드론의 빨간 테두리" loading="lazy"></a><figcaption>빨간색: 요격 중</figcaption></figure></div>
+<p><span class="ui">Click To Intercept</span>를 켜면 표적마다 조준 테두리가 뜹니다. 거리와 상관없이 테두리 크기가 일정해서 멀리 있는 작은 드론도 잘 보입니다. 마우스를 가까이 가져가면 테두리가 커지고, 이때 클릭하면 발사대가 돌아 요격합니다. 표적을 정확히 누르지 않아도 됩니다.</p>
+<div class="tw"><table><tr><th>옵션</th><th class="num">기본값</th><th>설명</th></tr><tr><td>Click To Intercept</td><td class="num">꺼짐</td><td>클릭 요격 사용. 레벨에서 발사대 한 대만 켜세요.</td></tr><tr><td>Click Key</td><td class="num">왼쪽 클릭</td><td>요격 명령에 쓸 키나 버튼</td></tr><tr><td>Click Angle</td><td class="num">5</td><td>표적에서 이 각도 안쪽을 누르면 선택됩니다.</td></tr><tr><td>Marker Size</td><td class="num">1</td><td>테두리 크기</td></tr></table></div>
+<p>1인칭 게임처럼 마우스 커서가 없으면 화면 중앙에서 가장 가까운 표적을 고릅니다. 블루프린트로 직접 명령하려면 발사대의 <span class="ui">Current Target</span>에 표적을 넣으세요.</p>
+<h3>연습용 드론</h3>
+<div class="vid"><picture><source srcset="../assets/img/mark_lock.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/drones.webp" width="960" height="540" alt="요격미사일이 드론을 쫓아가 파괴하는 장면" loading="lazy"></picture></div>
+<p><code>BP_ALS_TargetDrone</code>은 높이와 방향을 바꿔 가며 불규칙하게 날아다닙니다. <code>BP_ALS_DroneSpawner</code>는 드론을 정해진 수만큼 띄우고, 격추되면 새로 내보냅니다. <code>L_ALS_ClickToIntercept</code> 맵에서 바로 플레이해 보세요.</p>
+<div class="tip"><b>멀티플레이</b>네트워크 복제는 지원하지 않습니다. 멀티플레이 게임에서는 서버에서 실행하고 결과를 직접 복제해야 합니다.</div>
+</section>
+
+<section id="sequencer">
+<h2>시퀀서</h2>
+<p>컷신에 맞춰 발사 타이밍을 잡을 수 있습니다. 시퀀서에 액터를 추가하고 <span class="ui">+ Track</span>에서 아래 속성을 골라 키를 찍으세요.</p>
+<div class="tw"><table><tr><th>액터</th><th>속성</th><th>키</th></tr><tr><td>모든 발사대(발사관, 사일로, 컨테이너, 요격 발사대)</td><td>SequencerFire</td><td>false에서 true로 바뀔 때 발사</td></tr><tr><td>BP_ALS_BoxLauncher</td><td>AutoDetect</td><td>true로 바뀌는 프레임부터 요격 시작</td></tr><tr><td>BP_ALS_TargetDrone</td><td>SequencerTime</td><td>드론의 비행 시간(초). 매번 똑같이 움직여야 할 때 씁니다.</td></tr><tr><td>BP_ALS_StrikeZone</td><td>SequencerLaunch</td><td>false에서 true로 바뀔 때 미사일 발사</td></tr><tr><td>BP_ALS_StrikeZone</td><td>SequencerImpact</td><td>false에서 true로 바뀔 때 폭발만 재생</td></tr><tr><td>BP_ALS_Silo</td><td>SequencerOpen</td><td>0에서 1로 올리면 문이 열립니다</td></tr><tr><td>BP_ALS_LaunchTube</td><td>SequencerBreakLid</td><td>false에서 true로 바뀔 때 뚜껑이 깨집니다</td></tr></table></div>
+<div class="tip"><b>미사일은 플레이 중에만 날아갑니다</b>에디터에서 타임라인을 움직여도 미사일은 그대로 있습니다. 플레이하거나 무비 렌더 큐로 렌더링해서 확인하세요.</div>
+</section>
+
+<section id="fx">
+<h2>이펙트 목록</h2>
+<p>나이아가라 이펙트는 단독으로도 쓸 수 있습니다. 레벨에 놓거나 블루프린트에서 스폰하세요. 크기를 바꿀 때는 컴포넌트 스케일과 <code>User.EffectScale</code>을 같은 값으로 맞춰야 합니다. 팩의 블루프린트를 쓰면 자동으로 맞춰집니다.</p>
+<div class="tw"><table><tr><th>이펙트</th><th>내용</th></tr><tr><td>NS_ALS_AirBurst</td><td>공중 격추: 섬광, 화염, 불타며 떨어지는 파편</td></tr><tr><td>NS_ALS_CoverShatter</td><td>사각 발사관 덮개가 깨지는 효과</td></tr><tr><td>NS_ALS_DoorDust</td><td>문이 열릴 때 먼지와 증기</td></tr><tr><td>NS_ALS_SiloEruption</td><td>사일로에서 터지는 화염, 연기, 불똥</td></tr><tr><td>NS_ALS_BoostBlast</td><td>급가속하는 순간의 폭발</td></tr><tr><td>NS_ALS_Exhaust</td><td>로켓 화염과 연기. 로컬 +X 방향으로 뿜습니다.</td></tr><tr><td>NS_ALS_VaporCone</td><td>상승 중 수증기 콘</td></tr><tr><td>NS_ALS_DiveCone</td><td>하강 중 충격파</td></tr><tr><td>NS_ALS_NuclearImpact</td><td>핵폭발과 버섯구름</td></tr><tr><td>NS_ALS_Impact</td><td>흙과 파편이 튀는 재래식 폭발</td></tr><tr><td>NS_ALS_ColdEject</td><td>콜드런치 가스 분출</td></tr><tr><td>NS_ALS_AirIgnition</td><td>공중 점화</td></tr><tr><td>NS_ALS_LidShatter</td><td>12조각과 잔해로 깨지는 발사관 뚜껑</td></tr></table></div>
+<div class="grid2"><figure><a href="../assets/img/nuke_night.jpg" target="_blank" rel="noopener"><img src="../assets/img/nuke_night.jpg" alt="밤의 버섯구름" loading="lazy"></a></figure><figure><a href="../assets/img/nuke_day.jpg" target="_blank" rel="noopener"><img src="../assets/img/nuke_day.jpg" alt="낮의 버섯구름" loading="lazy"></a></figure></div>
+</section>
+
+<section id="look">
+<h2>레벨 분위기에 맞추기</h2>
+<p>연기와 수증기는 햇빛의 방향과 밝기, 하늘빛에 반응합니다. 레벨에 디렉셔널 라이트(<span class="ui">Atmosphere Sun Light</span> 켜기), 스카이 애트머스피어, 스카이 라이트가 있어야 제대로 보입니다.</p>
+<p>색과 밝기는 <code>Materials</code> 폴더의 머티리얼 인스턴스에서 조절합니다.</p>
+<div class="tw"><table><tr><th>파라미터</th><th>위치</th><th>설명</th></tr><tr><td>SunScale / AmbientScale</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>햇빛과 하늘빛을 받는 정도</td></tr><tr><td>Tint</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>연기 색</td></tr><tr><td>Density</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>연기 농도</td></tr><tr><td>SoftEdgeDistance</td><td>MI_ALS_SmokeA, SmokeB, Dust</td><td>연기와 지면이 닿는 경계를 부드럽게 하는 거리</td></tr><tr><td>FireIntensity</td><td>MI_ALS_Fire</td><td>화염과 폭발의 밝기</td></tr><tr><td>Intensity, InnerColor, OuterColor</td><td>MI_ALS_FlameCore, FlameOuter</td><td>로켓 화염의 밝기와 색</td></tr></table></div>
+</section>
+
+<section id="perf">
+<h2>성능</h2>
+<p>큰 연기가 화면을 넓게 덮는 시네마틱용 이펙트라서, 겹쳐 보이는 연기 스프라이트가 많을수록 무거워집니다. 프레임이 떨어지면 아래 순서로 줄여 보세요.</p>
+<ul><li>큰 연기 이미터의 <span class="ui">Spawn Rate / Spawn Count</span>를 줄입니다. Column, GroundRoll, SmokeRing, CapRing, Stem, BaseSurge가 해당됩니다.</li><li>폭발 빛이 필요 없으면 이름이 Light로 끝나는 이미터를 끕니다.</li><li>멀리서만 보이는 미사일은 <span class="ui">Effect Scale</span>을 줄입니다.</li><li>연기와 화염 텍스처의 최대 크기를 낮춥니다. 원본은 4096 × 4096입니다.</li></ul>
+</section>
+
+<section id="maps">
+<h2>포함된 맵</h2>
+<div class="grid2"><figure><a href="../assets/img/base_day.jpg" target="_blank" rel="noopener"><img src="../assets/img/base_day.jpg" alt="낮의 사막 발사 기지" loading="lazy"></a></figure><figure><a href="../assets/img/city_night.jpg" target="_blank" rel="noopener"><img src="../assets/img/city_night.jpg" alt="핵폭발 섬광이 비춘 밤의 도시" loading="lazy"></a></figure></div>
+<div class="tw"><table><tr><th>맵</th><th>내용</th></tr><tr><td>L_ALS_Overview</td><td>팩의 구성품을 모두 모아 놓은 전체 보기 맵. 빈 발사대와 장전된 발사대도 나란히 비교할 수 있습니다.</td></tr><tr><td>L_ALS_Showcase_Night</td><td>콜드런치부터 핵폭발까지 이어지는 44초 쇼케이스(밤)</td></tr><tr><td>L_ALS_Showcase_Day</td><td>같은 쇼케이스의 낮 버전</td></tr><tr><td>L_ALS_Interception</td><td>컨테이너에서 쏜 미사일을 요격하는 장면</td></tr><tr><td>L_ALS_DroneIntercept</td><td>드론 7대를 연달아 격추하는 장면</td></tr><tr><td>L_ALS_ClickToIntercept</td><td>직접 플레이하는 클릭 요격</td></tr><tr><td>L_ALS_NuclearStrike</td><td>사일로 발사부터 버섯구름까지</td></tr><tr><td>L_ALS_ColdLaunch</td><td>콜드런치 3연속 발사</td></tr><tr><td>L_ALS_SiloLaunch</td><td>시퀀서로만 만든 사일로 발사</td></tr></table></div>
+</section>
+
+<section id="trouble">
+<h2>문제 해결</h2>
+<div class="tw"><table><tr><th>증상</th><th>해결</th></tr><tr><td>발사가 안 됨</td><td>이름에 <code>_Loaded</code>가 없는 빈 발사대인지 먼저 확인하세요. 빈 발사대는 미사일을 넣어야 쏩니다. 발사대의 <span class="ui">Strike Zone</span>에 타격존이 지정되어 있는지도 확인하세요. 미사일은 플레이 중에만 날아갑니다.</td></tr><tr><td>레벨에 놓은 미사일이 누워 있음</td><td>피치(Y 회전)를 90으로 돌리세요. 발사하면 알아서 바로 섭니다.</td></tr><tr><td>미사일이 급하게 꺾임</td><td>타격존을 더 멀리 옮기거나 <span class="ui">Arc Height</span>를 높이세요.</td></tr><tr><td>화염 위치가 안 맞음</td><td>뷰포트에서 <span class="ui">Nozzle Offset</span> 핸들을 끌거나, 메시에 <code>Nozzle</code> 소켓을 추가하세요.</td></tr><tr><td>사일로 문이 안 열림</td><td>사일로 안에 미사일이 있어야 문이 열립니다. 직접 놓은 미사일은 사일로의 <span class="ui">Missile</span>에 지정하세요.</td></tr><tr><td>연기가 검게 나옴</td><td>디렉셔널 라이트의 <span class="ui">Atmosphere Sun Light</span>를 켜고 스카이 애트머스피어와 스카이 라이트를 추가하세요.</td></tr><tr><td>이펙트가 너무 밝거나 어두움</td><td>쇼케이스 맵은 포스트 프로세스 볼륨으로 노출을 고정해 두었습니다. 그 볼륨을 내 레벨에 복사하거나 머티리얼 값을 조절하세요.</td></tr></table></div>
+</section>
+
+<section id="support">
+<h2>지원 버전과 문의</h2>
+<div class="tw"><table><tr><th>항목</th><th>내용</th></tr><tr><td>엔진</td><td>Unreal Engine 5.4, 5.5, 5.6, 5.7, 5.8, 5.9</td></tr><tr><td>플랫폼</td><td>Windows 에디터(DirectX 12)에서 확인</td></tr><tr><td>필요한 플러그인</td><td>나이아가라(엔진 기본 포함, 기본으로 켜져 있음)</td></tr><tr><td>문의</td><td><a href="mailto:ryum2studio@gmail.com">ryum2studio@gmail.com</a></td></tr></table></div>
+<p>문의하실 때 엔진 버전과 디테일 패널 스크린샷을 함께 보내 주시면 더 빨리 도와드릴 수 있습니다.</p>
+</section>
+<footer>© PROJECT M2 STUDIO · Abyss Launch Strike</footer>
+</main>
+</body>
+</html>
