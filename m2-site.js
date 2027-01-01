@@ -1,4 +1,4 @@
-/* M2_SITE_VERSION=534 */
+/* M2_SITE_VERSION=540 */
 /* V53: data/*.json 에서 생성된 m2-data.js 를 화면에 연결한다.
    데이터가 없거나 잘못되면 HTML에 있는 기존 내용을 그대로 둔다. */
 (()=>{'use strict';
@@ -87,15 +87,28 @@ function clean(html){
   if(!TAGS.has(c.tagName)){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE)$/i.test(c.tagName))c.remove();else{walk(c);c.replaceWith(...c.childNodes)}continue}
   for(const a of [...c.attributes]){const k=a.name;
    if(k==='href'){if(!safe(a.value))c.removeAttribute(k)}
+   else if(k==='style'){const q=(a.value.match(/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{6}|rgb\(\d+, ?\d+, ?\d+\))\s*(?:;|$)/i)||[])[1];if(q)c.setAttribute('style','color:'+q);else c.removeAttribute('style')}
    else if(!(k==='class'||k==='lang'||k==='target'||k==='rel'||k.startsWith('aria-')))c.removeAttribute(k)}
   if(c.getAttribute('target')==='_blank')c.setAttribute('rel','noopener noreferrer');
   walk(c)}})(t.content);
  return t.content;
 }
+// 편집기에서 정한 글자 크기, 색, 정렬, 간격. 숫자와 정해진 값만 통과한다.
+function styleRule(s,phone){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?v:null,o=[];let v;s=s||{};
+ if((v=n(s.fs,8,200))!=null)o.push(`font-size:${phone||v<=26?v+'px':`clamp(26px,${(v/11).toFixed(2)}vw,${v}px)`}`);
+ if(/^#[0-9a-f]{6}$/i.test(s.color||''))o.push('color:'+s.color);if((v=n(s.fw,100,900))!=null)o.push('font-weight:'+v);
+ if(/^(left|center|right)$/.test(s.ta||''))o.push('text-align:'+s.ta);if((v=n(s.lh,.8,4))!=null)o.push('line-height:'+v);
+ if((v=n(s.mt,0,600))!=null)o.push(`margin-top:${v}px`);if((v=n(s.mb,0,600))!=null)o.push(`margin-bottom:${v}px`);
+ if((v=n(s.w,5,100))!=null)o.push(`width:${v}%`,'max-width:100%','height:auto');
+ if(/^(left|center|right)$/.test(s.ia||''))o.push('display:block',`margin-left:${s.ia==='left'?0:'auto'}`,`margin-right:${s.ia==='right'?0:'auto'}`);
+ return o.map(x=>x+'!important').join(';')}
+function bindStyles(c){const a=[],b=[];for(const[k,s]of Object.entries(c.styles||{})){const m=k.match(/^(m2|text):([\w-]+)$/);if(!m||!s)continue;const q=`[data-${m[1]}="${m[2]}"]`,p=styleRule(s.pc),o=styleRule(s.mo,true);if(p)a.push(`${q}{${p}}`);if(o)b.push(`${q}{${o}}`)}
+ let e=document.getElementById('m2-page-style');const css=a.join('')+(b.length?`@media(max-width:768px){${b.join('')}}`:'');if(!css){e?.remove();return}if(!e){e=document.createElement('style');e.id='m2-page-style';document.head.append(e)}e.textContent=css}
 function bind(){
  const key=document.body.dataset.m2Page,c=key&&D.content&&D.content[key];if(!c)return;
  if(c.meta){if(c.meta.title&&document.title!==c.meta.title)document.title=c.meta.title;
   const d=document.querySelector('meta[name="description"]');if(d&&c.meta.description)d.content=c.meta.description}
+ bindStyles(c);
  const norm=document.createElement('template');
  document.querySelectorAll('[data-m2]').forEach(el=>{
   const e=(c.items||{})[el.dataset.m2];if(!e)return;
@@ -121,7 +134,7 @@ function blocks(list,l,group){
    case'video':{const y=youtube(b.url),v=safe(b.url);x=h+p+(y?`<div class="m2-b-video"><iframe loading="lazy" title="${esc(title||'영상')}" src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen></iframe></div>`:/\.(mp4|webm)(?:[?#]|$)/i.test(v)?`<video class="m2-b-movie" controls preload="metadata" src="${esc(url(v))}"></video>`:v?`<a class="button" href="${esc(url(v))}" target="_blank" rel="noopener noreferrer">${esc(title||'영상 보기')}</a>`:'');break}
    case'button':{const v=url(b.url);x=v?`<a class="button primary" href="${esc(v)}"${/^https?:/i.test(v)?' target="_blank" rel="noopener noreferrer"':''}>${esc(text||title)}</a>`:'';break}
    case'cards':x=h+p+`<div class="m2-b-cards">${(b.items||[]).map(o=>`<article>${pic({image:o.image},g)}<h3>${esc(pick(o.title,l))}</h3><p>${esc(pick(o.text,l)).replace(/\n/g,'<br>')}</p></article>`).join('')}</div>`;break;
-   case'html':{const v=safe(b.url);if(!/^embeds\//.test(v))break;x=h+`<iframe class="m2-b-html" src="${esc(url(v)+(/^(ko|en)$/.test(new URLSearchParams(location.search).get('lang'))&&!/[?#]/.test(v)?'?lang='+new URLSearchParams(location.search).get('lang'):'')+(/^#[\w-]{1,80}$/.test(location.hash)&&!v.includes('#')?location.hash:''))}" title="${esc(title||'삽입한 페이지')}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads" allow="clipboard-write; fullscreen" allowfullscreen${Number(b.height)>0?` style="height:${Math.min(6000,Math.max(120,Number(b.height)))}px"`:' data-m2-auto'}></iframe>`;break}
+   case'html':{let v=safe(b.url);if(!/^embeds\//.test(v))break;const inner=new URLSearchParams(location.search).get('view');if(inner&&/^(?:[\w-]+\/)*[\w-]+\.html$/.test(inner))v=v.slice(0,v.lastIndexOf('/')+1)+inner;x=h+`<iframe class="m2-b-html" src="${esc(url(v)+(/^(ko|en)$/.test(new URLSearchParams(location.search).get('lang'))&&!/[?#]/.test(v)?'?lang='+new URLSearchParams(location.search).get('lang'):'')+(/^#[\w-]{1,80}$/.test(location.hash)&&!v.includes('#')?location.hash:''))}" title="${esc(title||'삽입한 페이지')}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads" allow="clipboard-write; fullscreen" allowfullscreen${Number(b.height)>0?` style="height:${Math.min(6000,Math.max(120,Number(b.height)))}px"`:' data-m2-auto'}></iframe>`;break}
    case'rich':x=h+`<div class="m2-b-rich">${(Array.isArray(b.paragraphs)?b.paragraphs:[]).map(q=>`<p>${rich(pick(q,l))}</p>`).join('')}</div>`;break;
    default:x=h+p}
   return x?`<section class="m2-b${b.type==='html'&&b.full?' m2-b-full':''}">${x}</section>`:''}).join('');
@@ -134,6 +147,8 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
   const n=d.m2EmbedHeight;if(typeof n!=='number'||!(n>0)||!('m2Auto'in f.dataset))return;
   // 높이가 스스로 계속 늘어나는 페이지는 멈춘다
   const now=Date.now(),c=grow.get(f)||{h:0,n:0,t:0},want=Math.min(60000,Math.ceil(n));if(Math.abs(want-c.h)<2)return;if(now-c.t>1500)c.n=0;if(want>c.h&&++c.n>12)return;c.h=want;c.t=now;grow.set(f,c);f.style.height=want+'px'}});
+// 넣은 웹페이지 안에서 다른 페이지로 넘어가면 높이를 다시 재고 그 페이지의 맨 위를 보여 준다
+addEventListener('load',e=>{const f=e.target;if(!(f instanceof HTMLIFrameElement)||!f.matches('.m2-b-html'))return;grow.delete(f);if(f.dataset.m2Loaded&&f.getBoundingClientRect().top<0)scrollTo(0,f.getBoundingClientRect().top+scrollY);f.dataset.m2Loaded=1},true);
 const CSS=`.fx-hero .market-action [data-market-status]::before{background:var(--store-border)!important}.m2-b-html{width:100%;height:640px;border:0;display:block;background:#fff}.m2-b.m2-b-full{width:100vw;margin:0 0 0 calc(50% - 50vw)}.m2-pg.m2-pg-bare{max-width:none;padding:0}.m2-pg-bare>.m2-b.m2-b-full{width:100%;margin:0}main{overflow-x:clip}.m2-b{margin:0 0 38px}.m2-b h2{font-size:clamp(26px,3vw,36px);margin:0 0 14px}.m2-b p{margin:0 0 12px;line-height:1.8}.m2-b figure{margin:0}.m2-b figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}.m2-b figcaption{font-size:14px;color:var(--muted);margin-top:8px}.m2-b-grid,.m2-b-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.m2-b-grid img,.m2-b-cards img{aspect-ratio:16/9;object-fit:cover}.m2-b-cards article{border-top:1px solid var(--line);padding-top:14px}.m2-b-cards h3{margin:10px 0 6px;font-size:20px}.m2-b-video{aspect-ratio:16/9}.m2-b-video iframe{width:100%;height:100%;border:0}.m2-b-movie{width:100%;display:block}.m2-pg{max-width:1280px;margin:auto;padding:55px 40px}.m2-pg h1{font-size:clamp(34px,4.4vw,60px);margin:10px 0 14px}.m2-pg .m2-lead{font-size:18px;margin:0 0 40px;max-width:760px}@media(max-width:800px){.m2-b-grid,.m2-b-cards{grid-template-columns:1fr}.m2-pg{padding:35px 22px}}`;
 function css(){if(document.getElementById('m2-block-css'))return;const s=document.createElement('style');s.id='m2-block-css';s.textContent=CSS;document.head.append(s)}
 const lang=()=>new URLSearchParams(location.search).get('lang')==='en'?'en':'ko';
@@ -165,7 +180,7 @@ function renderProduct(){
  const bare=(g.blocks||[]).length&&g.blocks.every(b=>b.published===false||b.type==='html'&&b.full);
  main.innerHTML=`${g.hideIntro?'':`<section class="fx-hero"${heroStyle(g.heroColor)}><div class="wrap fx-layout"><div>${pick(g.kicker,l)?`<span class="kicker">${esc(pick(g.kicker,l))}</span>`:''}<h2>${BR.enabled===false?esc(pick(p.title,l)):brandHTML(pick(p.title,l))}</h2><div class="market-action store-action abyss-store" style="${storeStyle(color)}">${live(p)?`<a class="button store-button" href="${esc(p.store.url)}" target="_blank" rel="noopener noreferrer">${icon}${shop}</a>`:`<button class="button store-button" type="button" disabled>${icon}${shop}</button>`}<span data-market-status>${esc(s)}</span></div>${pick(g.headline,l)?`<h3>${esc(pick(g.headline,l))}</h3>`:''}<p>${esc(pick(g.description,l)||pick(p.summary,l)).replace(/\n/g,'<br>')}</p>${(g.specs||[]).length?`<div class="fx-meta">${g.specs.map(x=>`<span>${esc(pick(x,l))}</span>`).join('')}</div>`:''}${man?`<div class="fx-actions">${man}</div>`:''}</div>${safe(g.cover||p.thumbnail)?`<figure><img src="${esc(url(g.cover||p.thumbnail))}" alt="${esc(pick(p.title,l))}" data-lb-group="product-cover"></figure>`:''}</div></section>`}${(g.blocks||[]).length?`<div class="m2-pg${bare?' m2-pg-bare':''}">${blocks(g.blocks,l,'product')}</div>`:''}`;
 }
-window.M2Site={renderPage,refresh:run};
+window.M2Site={renderPage,refresh:run,styles:bindStyles};
 // 주소 끝의 #guide 같은 표시를 넣은 웹페이지에 전달하고 그 위치에서 시작한다
 function openAt(){if(!/^#[\w-]{1,80}$/.test(location.hash)||document.getElementById(location.hash.slice(1)))return;const f=document.querySelector('iframe.m2-b-html');if(!f)return;const go=()=>scrollTo(0,f.getBoundingClientRect().top+scrollY);f.addEventListener('load',()=>{go();setTimeout(go,250)},{once:true})}
 addEventListener('hashchange',()=>{if(document.querySelector('iframe.m2-b-html')&&/^#[\w-]{1,80}$/.test(location.hash)&&!document.getElementById(location.hash.slice(1)))location.reload()});

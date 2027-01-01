@@ -119,16 +119,6 @@
       "published": true
     },
     {
-      "id": "acquisition",
-      "type": "link",
-      "label": {
-        "ko": "게임 매입 문의",
-        "en": "Game Acquisition"
-      },
-      "href": "acquisition",
-      "published": true
-    },
-    {
       "id": "contact",
       "type": "link",
       "label": {
