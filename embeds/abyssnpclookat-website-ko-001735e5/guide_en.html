@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><script data-m2-embed>(()=>{const L=new URLSearchParams(location.search).get('lang');if(L==='en'||L==='ko')try{Object.defineProperty(navigator,'language',{get:()=>L});Object.defineProperty(navigator,'languages',{get:()=>[L]})}catch{}for(const k of['localStorage','sessionStorage'])try{window[k].length}catch{const m=new Map();Object.defineProperty(window,k,{value:{getItem:x=>m.has(String(x))?m.get(String(x)):null,setItem:(x,v)=>{m.set(String(x),String(v))},removeItem:x=>{m.delete(String(x))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}if(parent!==window){const f=()=>{const b=document.body;if(b)parent.postMessage({m2EmbedHeight:Math.max(b.scrollHeight,Math.ceil(b.getBoundingClientRect().height))},'*')};const say=y=>{if(navigator.userActivation&&navigator.userActivation.hasBeenActive){f();parent.postMessage({m2EmbedScroll:Math.max(0,y)},'*')}},own=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){let p=this.parentElement;while(p&&p!==document.body){const o=getComputedStyle(p);if(/auto|scroll/.test(o.overflowX+o.overflowY)&&(p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1))return own.apply(this,a);p=p.parentElement}say(this.getBoundingClientRect().top+scrollY)};const to=(x,y)=>say(typeof x==='object'&&x?x.top||0:y||0);window.scrollTo=to;window.scroll=to;addEventListener('load',()=>{f();new ResizeObserver(f).observe(document.body)});addEventListener('hashchange',()=>setTimeout(()=>{const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&t.getClientRects().length)say(t.getBoundingClientRect().top+scrollY)},60))}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABYSS NPC Look At &amp; Overhead Text | User Guide</title>
+<meta name="description" content="User guide for ABYSS NPC Look At &amp; Overhead Text, an Unreal Engine plugin that makes NPCs look at the player and show dialogue above their heads.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14171c);--ink:light-dark(#1d2230,#eceae6);--soft:light-dark(#4a5163,#b4b8c2);--line:light-dark(#dfdbd0,#343943);--tip:light-dark(#fbe9e3,#3a221c);--code:light-dark(#f0ede5,#20242b);--a:light-dark(#9c2d1b,#ff9c85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--a);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+img,svg{display:block;max-width:100%;width:100%;height:auto}
+nav{background:#7c2418;color:#fff;padding:26px 22px}nav b{display:block;font-size:18px;line-height:1.3}nav small{display:block;font-size:14px;color:#f3d3cb;margin:6px 0 14px}
+nav div{display:flex;gap:4px 18px;overflow-x:auto}nav a{color:#fff;flex:none;text-decoration:none;padding:7px 0;font-size:15px}nav a:hover{text-decoration:underline}
+main{padding:clamp(24px,4vw,56px) max(4vw,16px) 70px;max-width:980px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;margin:56px 0 12px;padding-top:22px;border-top:1px solid var(--line)}h3{font-size:19px;margin:28px 0 8px}
+p,li{max-width:44em}li{margin-bottom:7px}figure{margin:22px 0}figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.tip{background:var(--tip);padding:14px 18px;border-radius:6px;margin:18px 0}.tip p{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}td:first-child{font-weight:600;width:30%}td:nth-child(3){width:21%}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}pre{background:var(--code);padding:16px;border-radius:6px;overflow-x:auto}pre code{padding:0;overflow-wrap:normal}
+svg text{font:15px "Segoe UI",Arial,sans-serif;fill:var(--ink)}
+dt{font-weight:600;margin-top:18px}dd{margin:4px 0 0;max-width:44em}
+@media(min-width:1000px){body{display:grid;grid-template-columns:260px minmax(0,1fr)}nav{position:sticky;top:0;height:100vh;overflow-y:auto}nav div{display:block}nav a{display:block}main{padding-left:56px}}
+@media(max-width:600px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td,td:first-child,td:nth-child(3){display:block;width:auto;border:0;padding:1px 0}td:nth-child(3):not(:empty)::before{content:"Default: ";color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Contents"><b>ABYSS NPC Look At &amp; Overhead Text</b><small>User guide, version 1.0.0<br>UE 5.6, 5.7, 5.8, 5.9</small><div>
+<a href="#install">Installation</a><a href="#first">Your first NPC</a><a href="#lines">Overhead dialogue</a><a href="#sight">How an NPC notices you</a><a href="#look">Look At settings</a><a href="#text">Overhead Text settings</a><a href="#enemies">Enemies and combat</a><a href="#bones">Choosing the bones</a><a href="#bp">Blueprint</a><a href="#cpp">C++</a><a href="#trouble">Troubleshooting</a><a href="#limits">Good to know</a><a href="#support">Support</a><a href="index.html" lang="ko">소개 페이지 (한국어)</a></div></nav>
+<main>
+<h1>Make NPCs look at the player and talk</h1>
+<p>Add one component to a character. It turns its head and neck toward the player, and it can show lines of dialogue above its head. Your Animation Blueprints, animations and player class stay untouched.</p>
+<figure><img src="media/street_npc.webp" width="1280" height="720" alt="A street NPC turns its head to follow the player walking past"><figcaption>The NPC follows the player with its head while its lines change above it.</figcaption></figure>
+
+<h2 id="install">Installation</h2>
+<ol><li>Close the editor.</li><li>Copy the <code>AbyssNPCLookAt</code> folder into the <code>Plugins</code> folder of your project. Create the <code>Plugins</code> folder next to your <code>.uproject</code> file if there is none.</li><li>Open the project. Go to <b>Edit &gt; Plugins</b>, search for <b>ABYSS NPC Look At</b> and make sure it is ticked.</li><li>Restart the editor if it asks you to.</li></ol>
+<p>Use the plugin build that matches your engine version. Supported versions are 5.6, 5.7, 5.8 and 5.9 on Windows 64-bit.</p>
+
+<h2 id="first">Your first NPC</h2>
+<ol><li>Open the Blueprint of your NPC. Any actor with a skeletal mesh works.</li><li>Click <b>Add</b> in the Components panel and choose <b>ABYSS NPC Look At &amp; Overhead Text</b>.</li><li>Compile and save.</li><li>Place the NPC in the level, press <b>Play</b> and walk up to it. The head turns toward you when you are within 6 meters and inside its field of view.</li></ol>
+<p>Nothing needs to be set up on the player. Any pawn controlled by a person is recognized.</p>
+
+<h2 id="lines">Overhead dialogue</h2>
+<ol><li>Click the NPC in the level. You do not need to select the component.</li><li>In the Details panel, find <b>Overhead Text &gt; Lines</b>.</li><li>Type one line of dialogue per row. Press Enter for the next one.</li><li>Press <b>Play</b>. The lines appear one after another above the head.</li></ol>
+<figure><img src="media/details_panel.jpg" alt="The Lines box in the Details panel with three rows of dialogue" loading="lazy"><figcaption>Three rows, three lines of dialogue. The number of lines is shown under the label.</figcaption></figure>
+<ul><li>Every NPC in the level can have its own lines.</li><li>Select several NPCs to give them all the same lines.</li><li>Lines typed in the Blueprint are the starting lines for every NPC made from it.</li><li>Give neighbours different <b>Text Start Delay</b> values so they do not all speak at once.</li><li>Empty rows are skipped.</li></ul>
+
+<h2 id="sight">How an NPC notices you</h2>
+<p>The player has to be near enough, inside the field of view and not behind a wall. The head then turns, up to its own limit.</p>
+<figure><svg viewBox="0 -18 720 340" role="img" aria-label="Top view of an NPC with a 200 degree field of view, a 600 cm range and a head turn limit of 70 degrees to each side">
+<path d="M360 250 L104 295 A260 260 0 1 1 616 295 Z" fill="#a8331f" opacity=".16"/>
+<path d="M360 250 L116 161 A260 260 0 0 1 604 161 Z" fill="#a8331f" opacity=".3"/>
+<path d="M360 250V-10" stroke="var(--ink)" stroke-dasharray="5 6" fill="none"/>
+<ellipse cx="360" cy="252" rx="34" ry="17" fill="var(--ink)"/><circle cx="360" cy="248" r="14" fill="#d8553d"/><path d="M353 236 L360 224 L367 236Z" fill="#d8553d"/>
+<text x="372" y="22">Max Distance 600 cm</text><text x="372" y="120">Max Yaw 70° to each side</text><text x="490" y="236">View Angle 200°</text><text x="360" y="296" text-anchor="middle">NPC, seen from above</text></svg>
+<figcaption>Default values. In the lighter area the player is seen, but the head stops at its turn limit.</figcaption></figure>
+
+<h2 id="look">Look At settings</h2>
+<p>Select the component <b>ABYSS NPC Look At &amp; Overhead Text</b> to see these. They are grouped under <b>ABYSS NPC Look At</b>.</p>
+<div id="t1"></div>
+
+<h2 id="text">Overhead Text settings</h2>
+<div id="t2"></div>
+
+<h2 id="enemies">Enemies and combat</h2>
+<figure><img src="media/creature.webp" width="1280" height="720" alt="A creature keeps its head turned to the player moving around it"><figcaption>A four-legged creature keeps its head on the player.</figcaption></figure>
+<p>The head turn is added on top of the animation that is playing, including montages. An enemy can keep looking at the player while it walks, runs and attacks.</p>
+<ul><li>Raise <b>Max Distance</b> to the distance at which the enemy notices the player.</li><li>Lower <b>Max Yaw</b> if the head turns further to the side than you like.</li><li>Set <b>Look At Enabled</b> to false when the enemy dies. The head blends back to the animation.</li><li>Leave <b>Lines</b> empty if the enemy should not talk.</li></ul>
+
+<h2 id="bones">Choosing the bones</h2>
+<p>The head and neck are found automatically. Open <b>ABYSS NPC Look At &gt; Skeleton</b> and read <b>Bones In Use</b> to see which bones will turn.</p>
+<ol><li>If the wrong bone is listed, pick the right one in <b>Head Bone</b>.</li><li>Add bones to <b>Neck Bones</b> if you want more of the body to share the turn. Spine bones are allowed.</li><li>If the head turns in the wrong direction, set <b>Facing Axis</b> to the axis that points out of the chest in the mesh.</li></ol>
+<p>If the chosen Head Bone does not exist on a mesh, automatic detection is used and the Output Log says so. One Blueprint can therefore serve NPCs with different skeletons.</p>
+
+<h2 id="bp">Blueprint</h2>
+<p>Drag the component into the graph, then pull a wire from it.</p>
+<div id="t3"></div>
+<h3>Example: an enemy dies</h3><p>Your death event, then <b>Set Look At Enabled</b> with the box unticked, then <b>Set Show Overhead Text</b> with the box unticked.</p>
+<h3>Example: an NPC calls out when it sees the player</h3><p>Select the component, click the plus beside <b>On Started Looking</b>, and call <b>Show Overhead Line</b> with the sentence you want. It is shown at once, then the normal list carries on.</p>
+
+<h2 id="cpp">C++</h2>
+<p>Add <code>AbyssNPCLookAt</code> to the module dependencies in your <code>Build.cs</code> file.</p>
+<pre><code>#include "AbyssNPCLookAtComponent.h"
+
+if (UAbyssNPCLookAtComponent* LookAt = Npc-&gt;FindComponentByClass&lt;UAbyssNPCLookAtComponent&gt;())
+{
+    LookAt-&gt;MaxDistance = 1200.f;
+    LookAt-&gt;ShowOverheadLine(INVTEXT("Who goes there?"), 2.f);
+    LookAt-&gt;SetCustomTarget(SomeActor);   // nullptr returns to the nearest player
+}</code></pre>
+
+<h2 id="trouble">Troubleshooting</h2>
+<dl>
+<dt>The head does not turn</dt><dd>Check <b>Look At Enabled</b>, then walk closer than <b>Max Distance</b> and stand in front of the NPC. Read <b>Bones In Use</b>: if no head was found, pick <b>Head Bone</b>. Turn on <b>Draw Debug</b> to see the range and the sight line while playing.</dd>
+<dt>The NPC does not see me although nothing is between us</dt><dd>Something invisible may block the <b>Sight Channel</b>. Turn off <b>Require Line Of Sight</b> to test it. If the head turns now, change the channel or the collision of the blocking object.</dd>
+<dt>The head turns too far to the side</dt><dd>Lower <b>Max Yaw</b>. 45 is a calm value for townsfolk.</dd>
+<dt>The head turns too slowly or too sharply</dt><dd>Change <b>Smooth Time</b>. Smaller is quicker. <b>Max Turn Speed</b> limits the top speed.</dd>
+<dt>No text above the head</dt><dd>Check that <b>Show Overhead Text</b> is on and <b>Lines</b> is not empty. Text is hidden beyond <b>Text Max Distance</b>, behind walls and while a cinematic camera is active.</dd>
+<dt>The text sits too high or too low</dt><dd>Change <b>Text Height Offset</b> under <b>Overhead Text &gt; Look</b>.</dd>
+<dt>Letters of my language show as boxes</dt><dd>Choose a font that contains those letters in <b>Text Font</b>.</dd>
+</dl>
+
+<h2 id="limits">Good to know</h2>
+<ul><li>The turn is visual only. Physics bodies and hit boxes do not follow it.</li><li>Eyes are not moved separately.</li><li>Text is drawn for the first local player. Split screen is not supported for the text.</li><li>It runs on each client and is switched off on dedicated servers.</li><li>Lines entered in the Details panel can be localized as one text.</li><li>Draw Debug is not available in Shipping builds.</li></ul>
+
+<h2 id="support">Support</h2>
+<p>Write to m2club@m2games.kr. Please include your engine version, the plugin version, and a picture of the component's Details panel.</p>
+<p style="color:var(--soft)">Created by RAPPER_RYU, PROJECT M2 STUDIO. © 2027 PROJECT M2 STUDIO. All rights reserved.</p>
+</main>
+<script>{
+const T=(id,h,r)=>document.getElementById(id).innerHTML='<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const S=['Setting','What it does','Default'];
+T('t1',S,[
+['Look At Enabled','Turns the behaviour on or off. The head returns smoothly when it is turned off.','On'],
+['Target Mode','Nearest Player, or Custom Actor to look only at the actor you choose.','Nearest Player'],
+['Custom Target','The actor to look at when Target Mode is Custom Actor. Set it on an NPC placed in the level.','None'],
+['Look At Target Head','Aims at the target’s head bone. Without one, its eye height is used.','On'],
+['Target Offset','Moves the point being looked at, in world space.','0, 0, 0'],
+['Max Distance','How far the NPC notices the player.','600 cm'],
+['View Angle','Full width of the field of view.','200°'],
+['Require Line Of Sight','Walls block the view.','On'],
+['Sight Channel','The collision channel used for that check.','Visibility'],
+['Reaction Delay','Time the player must be in view before the head starts to turn.','0.2 s'],
+['Lose Interest Delay','Time the player must be out of view before the head turns back.','0.6 s'],
+['Max Yaw','Furthest turn to the left or right.','70°'],
+['Max Pitch Up, Max Pitch Down','Furthest tilt up and down.','35°, 35°'],
+['Smooth Time','Roughly how long the head takes to catch up. Smaller is snappier.','0.22 s'],
+['Max Turn Speed','Speed limit of the head.','240° per second'],
+['Blend In Time, Blend Out Time','Blending from the animation to looking, and back.','0.35 s, 0.7 s'],
+['Head Share','Part of the turn done by the head. The neck does the rest.','0.6'],
+['Mesh Component Name','Which skeletal mesh component to use, when the actor has several.','Automatic'],
+['Head Bone, Neck Bones','The bones that turn. Pick them from the list of the NPC’s own bones.','Automatic'],
+['Facing Axis','Which axis of the mesh points out of the chest.','Auto'],
+['Draw Debug','Shows the range and sight line while playing. Found under Advanced.','Off']]);
+T('t2',S,[
+['Show Overhead Text','Turns the text on or off. Works without the head turn too.','On'],
+['Lines','The dialogue, one line per row, any number of rows.','Empty'],
+['Seconds Per Line','How long each line stays.','3 s'],
+['Random Order','Picks lines at random, never the same one twice in a row.','Off'],
+['Loop Text','Starts again after the last line.','On'],
+['Pause Between Lines','Silence between two lines.','0 s'],
+['Text Start Delay','Wait before the first line.','0 s'],
+['Text Max Distance','Furthest distance from the camera at which the text is drawn.','1500 cm'],
+['Hide Text Behind Walls','Hides the text when a wall is in the way.','On'],
+['Hide Text In Cutscenes','Hides the text while a cinematic camera is being viewed.','On'],
+['Text Height Offset','Gap between the top of the head and the text.','12 cm'],
+['Text Font, Text Color','Font, size and color of the letters.','White'],
+['Text Background Color','Box behind the text. Set alpha to 0 for no box.','Black, 55%'],
+['Text Wrap Width','Long lines wrap at this width, in pixels. 0 never wraps.','420'],
+['Text Fade Time','Fade when a line appears or goes.','0.2 s']]);
+T('t3',['Node','What it does'],[
+['Set Custom Target','Look only at this actor. Pass nothing to go back to the nearest player.'],
+['Is Looking, Get Look Target','Whether the NPC is looking, and at whom.'],
+['Get Look Angles','Current head direction. X is left and right, Y is up and down.'],
+['Set Overhead Text','Replaces all lines. Put a line break between lines.'],
+['Show Overhead Line','Shows one line right now, then carries on with the list. 0 seconds uses Seconds Per Line.'],
+['Restart Overhead Text','Starts again from the first line.'],
+['Get Current Overhead Line, Is Overhead Text Visible','The line being shown, and whether it is really on screen.'],
+['Set Look At Bones, Get Look At Bones','Sets the head and neck bones while playing, or returns the ones in use.'],
+['Refresh Skeleton','Call it after changing the mesh component, bone names or facing axis while playing.'],
+['On Started Looking, On Stopped Looking','Events when the NPC starts and stops looking.'],
+['On Overhead Line','Event for every new line. Index is -1 for lines from Show Overhead Line.']]);
+}</script></body></html>

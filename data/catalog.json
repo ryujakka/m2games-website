@@ -339,6 +339,50 @@
           }
         ]
       }
+    },
+    {
+      "id": "abyssnpclookat",
+      "title": {
+        "ko": "AbyssNPCLookAt",
+        "en": "AbyssNPCLookAt"
+      },
+      "summary": {
+        "ko": "NPC의 플레이어 자동 응시 및 오버헤드 텍스트",
+        "en": ""
+      },
+      "thumbnail": "assets/uploads/abyss-npc-d96d7d63.png",
+      "detailPath": "",
+      "saleStatus": "coming_soon",
+      "store": {
+        "platform": "Fab",
+        "url": ""
+      },
+      "manuals": {},
+      "published": true,
+      "home": {
+        "show": false,
+        "order": 80,
+        "color": "#f2b5d6",
+        "title": {
+          "ko": "AbyssNPCLookAt",
+          "en": "AbyssNPCLookAt"
+        }
+      },
+      "page": {
+        "blocks": [
+          {
+            "type": "html",
+            "published": true,
+            "url": "embeds/abyssnpclookat-website-ko-001735e5/index.html",
+            "title": {
+              "ko": "",
+              "en": ""
+            },
+            "full": true
+          }
+        ],
+        "heroColor": "#bdb9df"
+      }
     }
   ]
 }

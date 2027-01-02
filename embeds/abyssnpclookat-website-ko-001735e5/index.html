@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko"><head><script data-m2-embed>(()=>{const L=new URLSearchParams(location.search).get('lang');if(L==='en'||L==='ko')try{Object.defineProperty(navigator,'language',{get:()=>L});Object.defineProperty(navigator,'languages',{get:()=>[L]})}catch{}for(const k of['localStorage','sessionStorage'])try{window[k].length}catch{const m=new Map();Object.defineProperty(window,k,{value:{getItem:x=>m.has(String(x))?m.get(String(x)):null,setItem:(x,v)=>{m.set(String(x),String(v))},removeItem:x=>{m.delete(String(x))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}if(parent!==window){const f=()=>{const b=document.body;if(b)parent.postMessage({m2EmbedHeight:Math.max(b.scrollHeight,Math.ceil(b.getBoundingClientRect().height))},'*')};const say=y=>{if(navigator.userActivation&&navigator.userActivation.hasBeenActive){f();parent.postMessage({m2EmbedScroll:Math.max(0,y)},'*')}},own=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){let p=this.parentElement;while(p&&p!==document.body){const o=getComputedStyle(p);if(/auto|scroll/.test(o.overflowX+o.overflowY)&&(p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1))return own.apply(this,a);p=p.parentElement}say(this.getBoundingClientRect().top+scrollY)};const to=(x,y)=>say(typeof x==='object'&&x?x.top||0:y||0);window.scrollTo=to;window.scroll=to;addEventListener('load',()=>{f();new ResizeObserver(f).observe(document.body)});addEventListener('hashchange',()=>setTimeout(()=>{const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&t.getClientRects().length)say(t.getBoundingClientRect().top+scrollY)},60))}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABYSS NPC Look At &amp; Overhead Text | PROJECT M2 STUDIO</title>
+<meta name="description" content="플레이어를 향한 NPC의 고개 움직임과 머리 위 대사 표시 기능을 제공하는 언리얼 엔진 플러그인입니다. 언리얼 엔진 5.6~5.9를 지원합니다.">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:dark;background:#101114;color:#f3f1ee;font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+img{display:block;width:100%;height:auto;max-width:100%}
+a{color:#ff9c85}a:focus-visible{outline:2px solid #ff9c85;outline-offset:3px}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header.band{padding-block:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px}
+header b{font-size:17px}header a{color:#f3f1ee}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;line-height:1.35;margin:0 0 6px}
+p{margin:0 0 14px;max-width:42em}.soft{color:#b9b6b2}
+.hero{padding-top:12px}.hero img{margin-top:28px;border-radius:6px}
+.name{font-weight:700;color:#ff8266;margin:0 0 10px}
+figure{margin:0}figcaption{font-size:15px;color:#b9b6b2;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(18px,2.5vw,36px)}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.red{background:#7c2418}.red figcaption,.red .soft{color:#f3d3cb}
+.night{background:#16212e}
+.paper{background:#f2ede4;color:#1c1a18}.paper .soft,.paper figcaption{color:#57514a}.paper a{color:#9c2d1b}
+ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+ol li{counter-increment:s;border-top:3px solid #a8331f;padding-top:14px}ol li::before{content:counter(s) "단계";font-weight:700;color:#9c2d1b}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;padding:0;margin:22px 0 0;list-style:none}
+.list li{padding:14px 0;border-top:1px solid #3a3d44}.list b{display:block}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);margin:20px 0 0;gap:12px 18px}dt{font-weight:700}dd{margin:0}
+footer{color:#b9b6b2;font-size:15px}
+@media(max-width:760px){.two,.side,ol,.list{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band"><b>PROJECT M2 STUDIO</b><a href="guide_en.html">영문 사용자 가이드</a></header>
+
+<section class="band hero"><div class="in">
+<p class="name">ABYSS NPC Look At &amp; Overhead Text</p>
+<h1>플레이어의 움직임에 반응하는 NPC</h1>
+<p>플레이어가 가까이 다가가면 NPC가 자연스럽게 고개를 돌려 바라봅니다. NPC의 머리 위에는 상인들의 호객 대사나 일상적인 혼잣말도 표시할 수 있습니다. NPC 블루프린트에 컴포넌트 하나만 추가하면 기존 애니메이션을 수정하지 않고도 이러한 연출을 구현할 수 있습니다.</p>
+<img src="media/street_npc.webp" width="1280" height="720" alt="거리에서 지나가는 플레이어를 바라보는 NPC">
+<p class="soft" style="margin:10px 0 0;font-size:15px">개발 중인 게임 《서생전》 플레이 화면</p>
+</div></section>
+
+<section class="band red"><div class="in">
+<h2>거리와 마을에 생동감을 더합니다</h2>
+<p>행인과 상인, 경비원 등 다양한 NPC에 활용할 수 있습니다. 플레이어가 지나갈 때는 고개를 돌려 바라보고, 인식 범위를 벗어나면 자연스럽게 원래 자세로 돌아갑니다.</p>
+<div class="two" style="margin-top:26px">
+<figure style="grid-column:1/-1"><img src="media/two_npcs.webp" width="1280" height="720" alt="노점 앞의 두 NPC가 지나가는 플레이어를 바라보는 장면" loading="lazy"><figcaption>플레이어가 노점 앞을 지나가자 두 NPC가 차례로 반응합니다.</figcaption></figure>
+<figure><img src="media/street_look.jpg" alt="플레이어를 바라보는 흰 티셔츠 차림의 NPC" loading="lazy"><figcaption>기존 자세를 유지한 채 고개를 돌려 플레이어를 바라봅니다.</figcaption></figure>
+<figure><img src="media/market_close.jpg" alt="과일 가게의 상인 NPC" loading="lazy"><figcaption>상인 NPC의 머리 위에 손님을 부르는 대사를 표시한 모습입니다.</figcaption></figure>
+</div></div></section>
+
+<section class="band night"><div class="in">
+<h2>전투와 크리처 연출에도 활용</h2>
+<p>몬스터가 플레이어를 추격하거나 공격하는 도중에도 고개를 돌려 대상을 바라보도록 설정할 수 있습니다. 기존 애니메이션에 머리와 목의 움직임을 더하는 방식이므로 애니메이션 블루프린트를 별도로 수정할 필요가 없습니다.</p>
+<div class="two" style="margin-top:26px">
+<figure style="grid-column:1/-1"><img src="media/creature.webp" width="1280" height="720" alt="주변을 이동하는 플레이어를 바라보는 몬스터" loading="lazy"><figcaption>플레이어의 이동에 따라 몬스터가 설정된 각도 범위 내에서 고개를 돌립니다.</figcaption></figure>
+<figure><img src="media/creature_side.jpg" alt="네 발로 선 몬스터가 플레이어를 올려다보는 모습" loading="lazy"><figcaption>인간형 캐릭터뿐 아니라 네 발로 움직이는 크리처에도 적용할 수 있습니다.</figcaption></figure>
+<figure><img src="media/creature_close.jpg" alt="고개를 돌린 몬스터의 얼굴" loading="lazy"><figcaption>머리와 목에 해당하는 본을 자동으로 감지하며, 필요에 따라 직접 지정할 수도 있습니다.</figcaption></figure>
+</div></div></section>
+
+<section class="band paper"><div class="in">
+<div class="side"><div>
+<h2>디테일 패널에서 간편하게 대사 설정</h2>
+<p>레벨에 배치된 NPC를 선택한 뒤 디테일 패널의 Lines 항목에 대사를 입력하면 됩니다. 줄바꿈으로 개별 대사를 구분할 수 있으며, 입력할 대사의 개수에는 제한이 없습니다.</p>
+<p class="soft">NPC마다 서로 다른 대사를 지정하거나, 여러 NPC를 동시에 선택해 같은 대사를 일괄 적용할 수도 있습니다.</p>
+</div><figure><img src="media/details_panel.jpg" alt="디테일 패널의 Lines 항목에 대사를 입력한 화면" loading="lazy"></figure></div>
+<ol>
+<li><h3>설치</h3><p>프로젝트의 Plugins 폴더에 플러그인을 설치한 뒤 에디터를 실행합니다.</p></li>
+<li><h3>컴포넌트 추가</h3><p>NPC 블루프린트의 컴포넌트 패널에서 Add를 눌러 ABYSS NPC Look At &amp; Overhead Text를 추가합니다.</p></li>
+<li><h3>동작 확인</h3><p>블루프린트를 컴파일하고 저장한 뒤 플레이 모드에서 NPC의 반응을 확인합니다.</p></li>
+</ol></div></section>
+
+<section class="band"><div class="in">
+<h2>프로젝트에 맞춰 세밀하게 설정</h2>
+<ul class="list">
+<li><b>인식 거리와 시야각</b><span class="soft">NPC가 대상을 인식할 거리와 시야각을 설정할 수 있으며, 장애물에 가려진 대상의 인식 여부도 제어할 수 있습니다.</span></li>
+<li><b>고개 회전 각도와 속도</b><span class="soft">상하좌우 회전 범위와 움직임의 속도를 조절해 캐릭터마다 다른 반응을 연출할 수 있습니다.</span></li>
+<li><b>반응 시간</b><span class="soft">대상을 인식한 후 고개를 돌리기까지의 시간과 원래 자세로 돌아가기까지의 대기 시간을 설정할 수 있습니다.</span></li>
+<li><b>추적 대상 지정</b><span class="soft">플레이어뿐 아니라 특정 캐릭터나 액터를 추적 대상으로 지정할 수 있습니다.</span></li>
+<li><b>대사 표시 방식</b><span class="soft">대사가 화면에 머무는 시간을 설정하고, 입력 순서 또는 무작위 순서로 대사를 표시할 수 있습니다.</span></li>
+<li><b>대사 스타일</b><span class="soft">글꼴과 글자색, 배경색, 대사가 표시되는 높이를 설정할 수 있습니다.</span></li>
+<li><b>대사 자동 숨김</b><span class="soft">일정 거리 밖에 있거나 장애물에 가려졌을 때, 또는 시네마틱 카메라가 활성화되었을 때 대사를 자동으로 숨기도록 설정할 수 있습니다.</span></li>
+<li><b>블루프린트와 C++</b><span class="soft">게임 진행 중 대사를 변경하거나 NPC가 대상을 바라보기 시작하고 멈추는 시점에 이벤트를 실행할 수 있습니다.</span></li>
+</ul></div></section>
+
+<section class="band night"><div class="in side">
+<div><h2>지원 환경</h2>
+<dl><dt>엔진 버전</dt><dd>언리얼 엔진 5.6 ~ 5.9</dd><dt>운영체제</dt><dd>Windows 64비트</dd><dt>캐릭터</dt><dd>머리에 해당하는 본이 있는 스켈레탈 메시</dd><dt>플러그인 버전</dt><dd>1.0.0</dd></dl></div>
+<div><h3>사용 시 참고 사항</h3>
+<p class="soft">머리와 목의 회전은 시각적 연출에 적용되며, 눈동자 애니메이션이나 물리·피격 판정에는 영향을 주지 않습니다. 화면 분할 플레이에서는 머리 위 대사가 첫 번째 로컬 플레이어의 화면에만 표시됩니다.</p>
+<p><a href="guide_en.html">설치 및 상세 설정 방법 (영문 사용자 가이드)</a></p></div>
+</div></section>
+
+<footer class="band"><div class="in">PROJECT M2 STUDIO · 개발: RAPPER_RYU · 기술 지원: m2club@m2games.kr<br>© 2027 PROJECT M2 STUDIO. All rights reserved.</div></footer>
+</body></html>
