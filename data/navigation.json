@@ -15,8 +15,8 @@
       "id": "games",
       "type": "link",
       "label": {
-        "ko": "프로젝트",
-        "en": "Projects"
+        "ko": "게임",
+        "en": "GAMES"
       },
       "href": "games",
       "published": true
